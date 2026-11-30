@@ -1,0 +1,107 @@
+
+================ Claude artifacts → 데스크톱 앱 (원문 11-24 발송 → 재보도 11-25 발송)
+  원문 Claude Blog: 자기 키 = claude.com/resources/articles/install-as-app
+     인용 키 6개 · 호스트 ['claude.ai']
+       - claude.ai/artifact/7QjDeZEKPQUsDUCmFEjvyy
+       - claude.ai/artifact/9j53nCVcrSdZyCHtxUZkWJ
+       - claude.ai/artifact/BDCr8b2L6rbJQXhsztAL2x
+       - claude.ai/artifact/HPtmhTpoSdHmRKNCJEUsoS
+       - claude.ai/artifact/NSkw2jaPZdkdqkrVfswSGc
+       - claude.ai/artifact/UtJhPrH24ejRTTWRtohwbx
+  재보도 The Decoder: 자기 키 = the-decoder.com/anthropic-turns-claude-artifacts-into-standalone-desktop-apps-for-macos-and-windows
+     인용 키 2개 · 호스트 ['claude.ai', 'x.com']
+       - claude.ai/artifact/9j53nCVcrSdZyCHtxUZkWJ
+       - x.com/felixrieseberg/status/2125310111149416682
+  → '재보도 The Decoder' 가 '원문 Claude Blog' 를 정확히 링크: False · 같은 사이트 링크: False
+  → '원문 Claude Blog' 가 '재보도 The Decoder' 를 정확히 링크: False
+  → 두 글이 함께 링크한 주소: ['claude.ai/artifact/9j53nCVcrSdZyCHtxUZkWJ']
+  → 두 글이 함께 링크한 사이트: ['claude.ai']
+
+================ Z.ai GLM-5.4 (재보도 둘, 원문 미수집)
+  The Decoder 11-23: 자기 키 = the-decoder.com/z-ai-follows-openai-into-loop-transformer-territory-with-its-new-750b-flagship-model
+     인용 키 0개 · 호스트 []
+  PyTorch Korea 11-24: 자기 키 = discuss.pytorch.kr/t/z-ai-750b-28-glm-5-4-coding-plan/12632
+     인용 키 16개 · 호스트 ['arxiv.org', 'chat.z.ai', 'discuss-noti.pytorch.kr', 'docs.z.ai', 'freecad.org', 'huggingface.co', 'pytorch.kr', 't.me', 'z.ai', 'zcode.z.ai']
+       - arxiv.org/abs/1807.03819
+       - chat.z.ai
+       - discuss-noti.pytorch.kr
+       - docs.z.ai/devpack/latest-model
+       - docs.z.ai/devpack/overview
+       - docs.z.ai/guides/llm/glm-5.4
+       - freecad.org
+       - huggingface.co/zai-org/GLM-5
+       - huggingface.co/zai-org/GLM-5.3
+       - pytorch.kr
+       - t.me/pytorchkr
+       - z.ai
+       - z.ai/blog/glm-5.4
+       - z.ai/model-api
+       - z.ai/subscribe
+       - zcode.z.ai
+  → 'PyTorch Korea 11-24' 가 'The Decoder 11-23' 를 정확히 링크: False · 같은 사이트 링크: False
+  → 'The Decoder 11-23' 가 'PyTorch Korea 11-24' 를 정확히 링크: False
+  → 두 글이 함께 링크한 주소: []
+  → 두 글이 함께 링크한 사이트: []
+
+================ PrismML Ternary Bonsai 2.5 (재보도 둘, 원문 미수집)
+  The Decoder 11-25: 자기 키 = the-decoder.com/prismml-squeezes-an-agent-based-coding-model-with-27-billion-parameters-into-5-9-gb
+     인용 키 2개 · 호스트 ['huggingface.co', 'the-decoder.de']
+       - huggingface.co/collections/prism-ml/bonsai-25-27b
+       - the-decoder.de/alibabas-qwen-team-veroeffentlicht-qwen3-8-modelle-mit-offenen-gewichten-unter-apache-2-0-lizenz
+  PyTorch Korea 11-26: 자기 키 = discuss.pytorch.kr/t/prismml-fp16-90-5-93gb-ternary-bonsai-2-5-27b/12653
+     인용 키 33개 · 호스트 ['anthropic.com', 'appworld.dev', 'arxiv.org', 'discuss-noti.pytorch.kr', 'github.com', 'huggingface.co', 'lmstudio.ai', 'openai.com', 'prismml.com', 'pytorch.kr', 't.me', 'tbench.ai']
+       - anthropic.com/claude-code
+       - appworld.dev
+       - arxiv.org/abs/2211.17192
+       - arxiv.org/abs/2410.07095
+       - arxiv.org/abs/2502.15840
+       - arxiv.org/abs/2506.07982
+       - arxiv.org/abs/2509.16941
+       - discuss-noti.pytorch.kr
+       - github.com/PrismML-Eng/Bonsai-demo
+       - github.com/PrismML-Eng/Bonsai-demo/blob/main/bonsai-2-5-27b-whitepaper.pdf
+       - github.com/PrismML-Eng/llama.cpp
+       - github.com/datacurve-ai/deep-swe
+       - github.com/ggml-org/llama.cpp/pull/29600
+       - github.com/ggml-org/llama.cpp/pull/29672
+       - github.com/ggml-org/llama.cpp/pull/29676
+       - github.com/ggml-org/llama.cpp/releases/tag/b11556
+       - github.com/pytest-dev/pytest/issues/14635
+       - github.com/vllm-project/vllm
+       - huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF
+       - huggingface.co/Qwen/Qwen3.8-27B
+       - huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF
+       - huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/blob/main/LICENSE
+       - huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/discussions/1
+       - huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/discussions/6
+       - huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-mlx-2bit
+       - huggingface.co/unsloth/Qwen3.8-27B-GGUF
+       - lmstudio.ai
+       - openai.com/index/introducing-swe-bench-verified
+       - prismml.com
+       - prismml.com/news/bonsai-2-5-27b
+       - pytorch.kr
+       - t.me/pytorchkr
+       - tbench.ai/news/terminal-bench-2-1
+  → 'PyTorch Korea 11-26' 가 'The Decoder 11-25' 를 정확히 링크: False · 같은 사이트 링크: False
+  → 'The Decoder 11-25' 가 'PyTorch Korea 11-26' 를 정확히 링크: False
+  → 두 글이 함께 링크한 주소: []
+  → 두 글이 함께 링크한 사이트: ['huggingface.co']
+
+================ Claude Ship (재보도 11-24 → 공식 안내서 11-25)
+  The Decoder 11-24: 자기 키 = the-decoder.com/anthropics-claude-ship-lets-ai-agents-review-fix-and-approve-pull-requests-on-their-own
+     인용 키 3개 · 호스트 ['claude.com', 'code.claude.com']
+       - claude.com/product/claude-ship
+       - claude.com/resources/articles/introducing-claude-ship
+       - code.claude.com/docs/de/claude-ship
+  Claude Developer Blog 11-25: 자기 키 = claude.dev/blog/the-work-after-you-open-a-pr
+     인용 키 5개 · 호스트 ['claude.com', 'code.claude.com']
+       - claude.com/resources/articles/introducing-claude-ship
+       - code.claude.com/docs/en/approvals-classifiers
+       - code.claude.com/docs/en/claude-ship
+       - code.claude.com/docs/en/permission-modes
+       - code.claude.com/docs/en/ship-command
+  → 'Claude Developer Blog 11-25' 가 'The Decoder 11-24' 를 정확히 링크: False · 같은 사이트 링크: False
+  → 'The Decoder 11-24' 가 'Claude Developer Blog 11-25' 를 정확히 링크: False
+  → 두 글이 함께 링크한 주소: ['claude.com/resources/articles/introducing-claude-ship']
+  → 두 글이 함께 링크한 사이트: ['claude.com', 'code.claude.com']

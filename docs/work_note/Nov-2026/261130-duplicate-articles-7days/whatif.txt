@@ -1,0 +1,30 @@
+
+artifacts 앱: 원문(Claude Blog, 11-24 발송) ← The Decoder(11-25 발송)
+   A 3593자 · B 848자 · '같은 발표' 3/3 · 읽기 실패 0
+   - True: Article B reports on the same announcement (Claude Artifacts becoming installable Mac/Windows apps in beta), summarizing it with added quotes and details, so it is the same news.
+   - True: Article B's main news is the same announcement as A, the beta rollout of installing Claude Artifacts as Mac and Windows apps, and it adds reactions and details like the Rieseberg quote.
+   - True: Article B reports the same Anthropic announcement (Claude Artifacts can be installed as Mac/Windows desktop apps in beta), summarizing it with extra details and a quote, so it covers A's announcement 
+
+Claude Ship: 원문(미수집, 지금 받은 본문) ← The Decoder(11-24 발송)
+   A 7186자 · B 1241자 · '같은 발표' 3/3 · 읽기 실패 0
+   - True: Article B's main subject is the Claude Ship announcement itself, summarizing and commenting on the same launch (Code Review, PR Steward, Claude Approvals) that Article A announced, even though it adds
+   - True: B's main subject is the Claude Ship announcement itself (review, fix, approve agents, beta launch), which is exactly what A announces, even though B summarizes it with its own framing.
+   - True: Article B is a news write-up of the same Claude Ship announcement (review, fix, approve agents, beta, pricing, availability), summarizing and adding commentary rather than covering a different product
+
+Claude Ship: 원문(미수집) ← Claude Developer Blog 안내서(11-25 발송)
+   A 7186자 · B 19840자 · '같은 발표' 3/3 · 읽기 실패 0
+   - True: B is a how-to guide about using the /ship command and Claude Ship agents, which are the subject of article A's announcement; it covers the same product launch, though it focuses on setup and usage rat
+   - True: B is a how-to guide about using the /ship command and Claude Ship agents, which are the subject of A's announcement; it covers the same product launch, adding setup instructions and practical details 
+   - True: B is a how-to guide about using the /ship command, /code-review, and /steward from the Claude Ship launch; its main subject is practical setup and usage of Claude Ship's features, which A announces, s
+
+Z.ai GLM-5.4: The Decoder(11-23 발송) ← PyTorch Korea(11-24 발송)
+   A 6273자 · B 10278자 · '같은 발표' 3/3 · 읽기 실패 0
+   - True: B is a Korean write-up whose main subject is Z.ai's GLM-5.4 announcement (the same loop-transformer model A covers), adding details, benchmarks, and comparisons, so it is mainly about the same announc
+   - True: B is a Korean write-up whose main subject is Z.ai's GLM-5.4 announcement that A covers, with added detail, benchmarks, and comparisons, rather than a different product or event.
+   - True: B is a Korean write-up whose main subject is the same GLM-5.4 announcement (loop transformer architecture, availability, benchmarks, demos) that A covers, adding translation, extra details and compari
+
+PrismML: The Decoder(11-25 발송) ← PyTorch Korea(11-26 발송)
+   A 1636자 · B 16416자 · '같은 발표' 3/3 · 읽기 실패 0
+   - True: B is a Korean write-up covering the same Ternary Bonsai 2.5 27B release and its announcement/benchmarks as A, adding details, comparisons, and caveats, so its main subject is the same announcement.
+   - True: B is a Korean write-up of the same Ternary Bonsai 2.5 27B release that A covers, summarizing its benchmarks, specs, and runtime details, so its main subject is A's announcement.
+   - True: B is a Korean write-up covering the same Ternary Bonsai 2.5 27B release (benchmarks, format, runtime details) that A announces, so it is mainly about A's announcement with added analysis and compariso

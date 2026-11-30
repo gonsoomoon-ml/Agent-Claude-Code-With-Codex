@@ -1,0 +1,40 @@
+== 1) sent-log ==
+2026-11-23: 7건 status={'sent': 7} published=[17, 17, 17, 17, 17, 17, 17]
+2026-11-24: 7건 status={'sent': 7} published=[17, 17, 17, 17, 17, 17, 17]
+2026-11-25: 7건 status={'sent': 7} published=[14, 14, 14, 14, 14, 14, 14]
+2026-11-26: 7건 status={'sent': 7} published=[15, 15, 15, 15, 15, 15, 15]
+2026-11-27: 7건 status={'sent': 7} published=[12, 12, 12, 12, 12, 12, 12]
+2026-11-28: 8건 status={'sent': 7, None: 1} published=[0, 8, 9, 9, 9, 9, 9, 9]
+2026-11-29: 7건 status={'sent': 7} published=[7, 7, 7, 7, 7, 7, 7]
+
+원장 발송 행(PUBLISH+QUARANTINE, 전 기간): 9662
+
+== 2) 신원 중복(같은 사용자·같은 기사 두 번, 전 기간 기록과 대조) ==
+중복 0장
+
+== 2b) 같은 run 안 같은 기사(사용자별) ==
+같은 run 중복 키 0
+
+== 3) CloudWatch ==
+-- "pipeline rereport": 110줄
+  11-23 x2  새 판정 2쌍 · 제외 1건
+  11-23 x14  재보도 제외 — Thinking Machines Lab, 32GB Mac에서 돌아가는 루프 트랜스포머 In ← Welcome Inkling 2 Mini, Cutting-edge Performance f (B is a Korean write-up whose main subject is the Inkling 2 Mini announcement des)
+  11-24 x2  새 판정 30쌍 · 제외 3건
+  11-24 x14  재보도 제외 — Anthropic tops 700 million monthly MCP SDK downloa ← MCP servers can now ship skills, run tasks, and mo (B is a news write-up covering the same MCP announcement as A (Skills over MCP, T)
+  11-24 x14  재보도 제외 — Thinking Machines Lab, 32GB Mac에서 돌아가는 루프 트랜스포머 In ← Welcome Inkling 2 Mini, Cutting-edge Performance f (B is a Korean-language article whose main subject is the Inkling 2 Mini announce)
+  11-24 x14  재보도 제외 — 하네스 기반, RL로 학습한 Qwen3.8-27B LoRA 어댑터 공개: 정확도는 상승하면 ← Introducing harness adapters: adapt your favorite  (Article B is a Korean write-up (translation plus summary, extra details, and com)
+  11-25 x2  새 판정 43쌍 · 제외 2건
+  11-25 x14  재보도 제외 — Anthropic study shows the hardest part of adopting ← Working with AI (Article B's main subject is the same Anthropic 'Working with AI' interview study)
+  11-25 x14  재보도 제외 — DeepCrossAttention(DCA): 이전 층의 출력을 골라 읽는 잔차 연결로 같은 ← Supercharging transformer residual connections (B is a Korean write-up that covers the same Google Research DeepCrossAttention a)
+  11-26 x2  새 판정 27쌍 · 제외 1건
+  11-26 x14  재보도 제외 — Hugging Face가 공개한 에이전트 평가를 위한 구축 가이드 ← How to build and maintain an agentic evaluation (B is a Korean write-up whose main subject is the Hugging Face agentic evaluation)
+  11-27 x2  새 판정 15쌍 · 제외 0건
+  11-29 x2  새 판정 18쌍 · 제외 0건
+-- "pipeline dedup": 28줄
+  11-24 x14  url 키 일치 — 이전 발행 기사 제외: KPMG's Todd Lohr on AI when your data is also your
+  11-26 x14  url 키 일치 — 이전 발행 기사 제외: An Indic Voice Agent with CUGA
+-- "fetch non-article": 0줄
+
+== 4) 관리자 카드 덤프 ==
+관리자 카드 91장 → ./cards.tsv | 날짜별 {'2026-11-23': 17, '2026-11-24': 17, '2026-11-25': 15, '2026-11-26': 15, '2026-11-27': 12, '2026-11-28': 8, '2026-11-29': 7}
+관리자 외 사용자만 받은 기사 1건 (기간 안 전체 고유 기사 92)

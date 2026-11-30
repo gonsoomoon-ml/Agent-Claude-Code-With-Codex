@@ -1,0 +1,57 @@
+source-store 주소 2344개
+
+=== Anthropic News (anthropic) · 상한 5 · 목록 링크 24 · 날짜 2026-10-20 이후 글 10 · 그중 미수집 1
+   1. 2026-11-09 미수집 ◀ · Introducing Claude Fable 5.2 and Claude Mythos 5.2
+   3. 2026-10-26 수집 · Anthropic files S-1 with the SEC for proposed initial public offering
+   6. 2026-11-20 수집 · Anthropic announces closing of initial public offering, including full
+   7. 2026-11-18 수집 · Anthropic prices initial public offering
+   8. 2026-11-10 수집 · Anthropic launches roadshow for proposed initial public offering
+   9. 2026-10-28 수집 · AI for Science expands to foundations and institutions
+  10. 2026-10-27 수집 · Expanding our partnership with GSA to bring Claude to all levels of go
+  11. 2026-10-22 수집 · Donating Agent Skills to the Agentic AI Foundation
+  12. 2026-10-22 수집 · Open call for guest investigators in the life sciences
+  13. 2026-10-21 수집 · Physicist Christopher Stubbs joins Anthropic's Long-Term Benefit Trust
+     ↳ 미수집 'Introducing Claude Fable 5.2 and Claude Mythos 5.2' — run 11-09: 앞선 창 안 글 0개(그중 이미 수집된 글 0) · run 11-10: 앞선 창 안 글 0개(그중 이미 수집된 글 0)
+
+=== Anthropic Engineering (anthropic-eng) · 상한 5 · 목록 링크 24 · 날짜 2026-10-20 이후 글 3 · 그중 미수집 0
+   1. 2026-11-25 수집 · Migrating our Messages API to Rust
+   2. 2026-11-06 수집 · The components of agent memory
+   4. 2026-11-13 수집 · Building strong safety evaluations
+
+=== Claude Blog (claude-blog) · 상한 5 · 목록 링크 10 · 날짜 2026-10-20 이후 글 9 · 그중 미수집 1
+   2. 2026-11-10 수집 · Open your apps in Claude and work in them together
+   3. 2026-11-24 수집 · Turn artifacts into Mac and Windows apps
+   4. 2026-11-24 수집 · MCP servers can now ship skills, run tasks, and more with Claude
+   5. 2026-11-23 수집 · KPMG's Todd Lohr on AI when your data is also your clients' data
+   6. 2026-11-23 수집 · Zero data retention with Enterprise Frontier Safeguards is now in beta
+   7. 2026-11-23 수집 · The enterprise guide to securing coding agents
+   8. 2026-11-23 미수집 ◀ · Introducing Claude Ship
+   9. 2026-11-17 수집 · Linked billing on the Claude Platform
+  10. 2026-11-13 수집 · Building always-on agents
+     ↳ 미수집 'Introducing Claude Ship' — run 11-23: 앞선 창 안 글 3개(그중 이미 수집된 글 3) · run 11-24: 앞선 창 안 글 5개(그중 이미 수집된 글 5)
+
+=== Google Developers Blog (google-dev) · 상한 5 · 목록 링크 35 · 날짜 2026-10-20 이후 글 21 · 그중 미수집 2
+   4. 2026-11-20 수집 · How to handle user, connector, and agent auth in Gemini Enterprise wit
+   5. 2026-11-11 수집 · A2UI 1.0: Build delightful, fast, reliable, agentic experiences
+   6. 2026-11-17 수집 · Build full-stack Android apps with Gemini in Google AI Studio
+   7. 2026-11-17 수집 · Gemini 4 Hydrogen: a faster model for general purpose robotics
+   8. 2026-11-10 수집 · On-Device Speech Recognition and Text-to-Speech in Google AI Edge Gall
+   9. 2026-11-09 수집 · What is Pathways? Single-controller training for large models
+  10. 2026-11-09 미수집 ◀ · From prompt to app: Build with Google Maps in AI Studio
+  11. 2026-10-27 수집 · Fast, reliable A2UI, with swappable inference formats
+  12. 2026-11-24 수집 · From Files to Cited Answers in One API Call: Managed Ingestion and Sea
+  13. 2026-11-23 수집 · Did the user ask for this? Securing AI agents against intent hijacking
+  14. 2026-11-20 수집 · How to securely connect internal Cloud Run MCP servers to Gemini Enter
+  15. 2026-11-20 수집 · Agent Anomaly Detection: Safeguarding agents across other clouds
+  16. 2026-11-20 수집 · Check what your AI agents do before they do it, with Semantic governan
+  17. 2026-11-19 수집 · Distributed LLM Training Across Metros: Streaming DiLoCo in MaxText
+  18. 2026-11-19 수집 · Multi-Turn Agentic Reinforcement Learning with Tunix and Gemma 4 on Go
+  19. 2026-11-17 미수집 ◀ · Accelerating development for massive Git repositories
+  20. 2026-10-29 수집 · Build Generative UI Apps with A2UI & CopilotKit Agents
+  21. 2026-10-28 수집 · Smaller apps and faster GPU inference with LiteRT in Google Play servi
+  22. 2026-10-27 수집 · Building Conversational Commerce with Multi-Agent Swarms on GCP: A Wor
+  23. 2026-10-20 수집 · Bringing Visual Graph Debugging to Custom Edge Compilers with Model Ex
+  24. 2026-10-26 수집 · Preview, edit, and collaborate on markdown (.md) files natively in Goo
+     ↳ 미수집 'From prompt to app: Build with Google Maps in AI S' — run 11-09: 앞선 창 안 글 1개(그중 이미 수집된 글 1) · run 11-10: 앞선 창 안 글 2개(그중 이미 수집된 글 2)
+     ↳ 미수집 'Accelerating development for massive Git repositor' — run 11-17: 앞선 창 안 글 2개(그중 이미 수집된 글 2) · run 11-18: 앞선 창 안 글 2개(그중 이미 수집된 글 2)
+

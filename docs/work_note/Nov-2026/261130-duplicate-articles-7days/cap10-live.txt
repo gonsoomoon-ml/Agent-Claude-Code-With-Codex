@@ -1,0 +1,13 @@
+상한 5: 5건 · 'Introducing Claude Ship' 포함 = False
+   2026-11-24 · Turn artifacts into Mac and Windows apps
+   2026-11-24 · MCP servers can now ship skills, run tasks, and more with Claude
+   2026-11-23 · KPMG's Todd Lohr on AI when your data is also your clients' data
+   2026-11-23 · Zero data retention with Enterprise Frontier Safeguards is now in beta
+   2026-11-23 · The enterprise guide to securing coding agents
+상한 10: 6건 · 'Introducing Claude Ship' 포함 = True
+   2026-11-24 · Turn artifacts into Mac and Windows apps
+   2026-11-24 · MCP servers can now ship skills, run tasks, and more with Claude
+   2026-11-23 · KPMG's Todd Lohr on AI when your data is also your clients' data
+   2026-11-23 · Zero data retention with Enterprise Frontier Safeguards is now in beta
+   2026-11-23 · The enterprise guide to securing coding agents
+   2026-11-23 · Introducing Claude Ship

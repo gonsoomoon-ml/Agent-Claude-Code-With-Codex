@@ -41,6 +41,22 @@ def test_catalog_max_items_and_select():
     assert by_key["aws-ml"].max_items == 0 and by_key["aws-ml"].select == ""   # 기존 소스 무변경
 
 
+def test_catalog_anthropic_and_google_cap_is_10():
+    """Anthropic · Google 분야 소스의 run 당 상한 = 10(사용자 결정 2026-11-30, 백로그 B-013).
+
+    상한은 목록 순서 앞에서부터 세고, 날짜 창이 48시간인 소스는 전날 이미 보낸 글도 자리를 차지한다 — 기본 5 에서는
+    2026-11-24 Claude Blog 의 창 안 글이 6건이라 6번째였던 출시 글 "Introducing Claude Ship" 이 한 번도 수집되지 않았다
+    (앞 5건 중 2건은 전날 보낸 글 · 잘림은 로그에 남지 않는다). 이 분야에 새 소스를 넣을 때도 10 을 준다.
+    """
+    by_key = {s.key: s for s in CATALOG}
+    expected = {"anthropic", "anthropic-eng", "claude-blog", "claude-dev", "anthropic-research",
+                "deepmind", "google-research", "google-ai", "google-dev", "gcloud-ai"}
+    in_scope = {s.key for s in CATALOG if s.category in ("Anthropic", "Google")}
+    assert expected <= in_scope   # 분야 이름이 바뀌어 아래 검사가 빈 목록을 도는 일을 막는다
+    assert {k: by_key[k].max_items for k in sorted(in_scope)} == {k: 10 for k in sorted(in_scope)}
+    assert by_key["gcloud-ai"].select == "llm" and by_key["anthropic-research"].select == "llm"   # 선별 방식은 그대로
+
+
 def test_catalog_independent_voices_and_english_category_names():
     """섹션 값 = 바뀌지 않는 영문 이름(한국어판·영어판 공통 키 — 한국어 표시 이름은 두 언어판 때 표로 붙인다).
     개인 이름으로 쓰는 블로그·뉴스레터 = Independent Voices, 공식성 순서상 Google 뒤·Community(맨 끝) 앞."""
@@ -79,7 +95,7 @@ def test_catalog_meta_research_and_gcloud_ai():
     assert (mr.kind, mr.url, mr.category) == ("html", "https://research.meta.ai/blog", "AI Labs")
     assert (mr.window_hours, mr.max_items, mr.select) == (48, 6, "llm")   # 날짜만 → 48h, 선별 회피
     gc = by_key["gcloud-ai"]
-    assert (gc.kind, gc.category, gc.max_items, gc.select) == ("rss", "Google", 5, "llm")
+    assert (gc.kind, gc.category, gc.max_items, gc.select) == ("rss", "Google", 10, "llm")   # 상한 5→10(2026-11-30, 분야 상한 10)
     assert gc.homepage == "https://cloud.google.com/blog/products/ai-machine-learning"   # 피드 호스트는 사람용이 아님
     order = list(dict.fromkeys(s.category for s in CATALOG))
     assert order.index("Google") < order.index("AI Labs") < order.index("Engineering Blogs")

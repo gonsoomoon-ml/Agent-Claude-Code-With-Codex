@@ -45,6 +45,7 @@
 | B-010 | 날짜 없는 목록 소스가 매일 같은 옛 글을 다시 연다(독자 영향 0) | 하 | 정의됨 | 사용자 검토 | `docs/work_note/Oct-2026/261030-improve-today-briefing/problem-7-html-listing-rewalk.md` |
 | B-011 | 본 발표 글이 형제 글의 재보도로 빠진다(Gemini 4 Hydrogen, 2026-11-12) | — | 건너뜀 | 같은 유형이 다시 보이면 보고 | `docs/work_note/Nov-2026/261114-duplicate-articles-7days/README.md` 사례 5 |
 | B-012 | 재보도 판정 응답 JSON 이 이유 문장의 큰따옴표로 깨진다 | — | 건너뜀 | 다른 쌍에서 보이면 보고 | 같은 README 사례 6 |
+| B-013 | 공식 출시 글이 소스별 상한에 밀려 수집되지 않는다(Claude Blog "Introducing Claude Ship", 2026-11-24 — 전날 보낸 글이 상한 자리를 차지) | 중 | 구현됨 | 사용자의 commit · push · deploy 지시 | `docs/work_note/Nov-2026/261130-duplicate-articles-7days/README.md` 문제 2(사용자 결정 2026-11-30: Anthropic · Google 분야 상한 5→10) · `src/briefing/core/retrieval/catalog.yaml` anthropic 항목 주석 · 남은 한계: 잘린 글은 여전히 로그에 남지 않는다 · 다른 분야 상한은 그대로 |
 
 메모: 10-30 목록의 #8(`fetch stub` 노이즈)은 허브 관문으로 해소됐고, 남은 반복 경고는 B-007(스텁 3 · offsite 1)과 B-008(Muse offsite 2)이 맡는다.
 

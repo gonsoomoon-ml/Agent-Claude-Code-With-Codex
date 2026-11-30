@@ -53,6 +53,10 @@
   lang: en
   category: Anthropic
   window_hours: 48   # date-only 메타데이터(W≥U+P) — 오후 PT 발행 글 유실 보정(2026-07-11 reflect-with-claude 등 4건 실증). dedup=ledger
+  max_items: 10      # 2026-11-30(사용자 결정, 백로그 B-013): Anthropic · Google 분야 소스는 run 당 상한 10(기본 5).
+                     #   상한은 목록 순서 앞에서부터 세고, 48시간 창에서는 전날 이미 보낸 글도 자리를 차지한다 — 기본 5 로는
+                     #   11-24 Claude Blog 의 창 안 6번째 글(출시 글 "Introducing Claude Ship")이 한 번도 수집되지 않았다.
+                     #   최근 30 run(10-31~11-29)에서 이 분야 소스가 하루 5건을 넘긴 날은 그 하루뿐 — 메일 길이는 거의 그대로.
   page_type: article # 2026-11-01(work_note 261030 +a): 페이지가 og:type/JSON-LD 로 기사가 아니라고 선언하면 제외+경고(`fetch non-article`).
                      #   anthropic.com 은 기사 19 = article·NewsArticle, 허브 7 = website 로 일관(26쪽 실측) → 모르는 새 허브도 잡힌다
   exclude_paths:     # 아는 허브(기사 모음) 7개 — 목록 단계에서 제거(요청·경고 없음). 허브는 본문이 최신 글 리드 모음(≥500자)이고 추출 날짜가
@@ -80,6 +84,7 @@
   lang: en
   category: Anthropic
   window_hours: 48   # date-only 메타데이터 — late-post 보정(anthropic 과 동일)
+  max_items: 10      # Anthropic · Google 분야 상한 10(2026-11-30, anthropic 항목 주석)
   article_path: /research/  # 2026-11-01(work_note 261030 +b): 10-13 이후 엔지니어링 글이 /research/<slug> 로 이동(옛 /engineering/<slug> 는 308).
                             #   /engineering 은 JS 모음 페이지지만 정적 HTML 에 /research/ 글 링크 24편이 있어 이 접두로 읽힌다(운영 함수 29링크, 맨 앞 = 최신).
                             #   anthropic-research 가 같은 글을 받아도 curate 가 source_id(본문 해시)로 접어 카드 1장(카탈로그 순 = 이 소스가 남음).
@@ -104,6 +109,7 @@
   lang: en
   category: Anthropic
   window_hours: 48   # date-only 메타데이터 — late-post 보정(claude-model-and-effort 유실 실증)
+  max_items: 10      # Anthropic · Google 분야 상한 10(2026-11-30, anthropic 항목 주석) — 이 소스가 그 실증(11-24: 창 안 6건)
   # 공식 RSS 없음(표준 경로 404) → 리스팅+trafilatura 평문(anthropic 소스 동형, fragile 아님).
   # robots Allow:/ · 제품 아닌 공개 블로그. last-verified: 2026-10-17
 
@@ -116,6 +122,7 @@
   lang: en
   category: Anthropic
   window_hours: 48   # pubDate 가 12:00 GMT 고정(사실상 날짜만) — late-post 보정
+  max_items: 10      # Anthropic · Google 분야 상한 10(2026-11-30, anthropic 항목 주석)
 
 - key: anthropic-research
   name: Anthropic Research
@@ -165,6 +172,7 @@
   kind: rss
   lang: en
   category: Google
+  max_items: 10      # Anthropic · Google 분야 상한 10(2026-11-30, anthropic 항목 주석)
 
 - key: google-research
   name: Google Research
@@ -172,6 +180,7 @@
   kind: rss
   lang: en
   category: Google
+  max_items: 10      # Anthropic · Google 분야 상한 10(2026-11-30, anthropic 항목 주석)
   # ai.googleblog.com("Google AI Blog") 후신 — 기초 AI/ML 연구. 평문 200·robots Allow
 
 - key: google-ai
@@ -180,6 +189,7 @@
   kind: rss
   lang: en
   category: Google
+  max_items: 10      # Anthropic · Google 분야 상한 10(2026-11-30, anthropic 항목 주석)
   # Google 공식 AI 발표 채널(Gemini 대형 발표 포함) — RSS+기사 전문 평문 200. last-verified: 2026-07-06
   # ⚠️ blog.google/products/gemini 피드와 기사 중복(월간 리캡 동시 게재 확인) → 그쪽은 의도적 미채택(카드 중복 방지).
 
@@ -191,6 +201,7 @@
   category: Google
   require_ai: true   # 종합 개발 블로그(Android·Chrome 등 혼재) → AI 관련만 통과(Gemini API·ADK·에이전트)
   window_hours: 48   # date-only 메타데이터(리스팅+trafilatura) — late-post 보정
+  max_items: 10      # Anthropic · Google 분야 상한 10(2026-11-30, anthropic 항목 주석)
   exclude_paths: [/search]  # 검색 페이지(본문 4,600자·날짜 08-17) — 날짜가 바뀌면 카드가 되는 허브 유형(2026-11-01 +a). og:type 없는 사이트라 page_type 불가
   # 피드 자동발견 없음 → 리스팅+trafilatura 전문 200. RSS(/rss)는 있으나 날짜 태그가 없어 창을 못 씀(2026-11-01). last-verified: 2026-07-06
 
@@ -201,8 +212,9 @@
   lang: en
   category: Google
   homepage: https://cloud.google.com/blog/products/ai-machine-learning   # 피드 호스트(cloudblog.withgoogle.com)는 사람용 페이지가 아님
-  max_items: 5       # 주 4건·하루 최대 2건 → 사실상 전부(사용자 결정 2026-10-18)
-  select: llm        # 학회 주간처럼 하루 6건 이상 몰리는 날에만 작동
+  max_items: 10      # 2026-11-30 5→10(사용자 결정 — Anthropic · Google 분야 상한 10, anthropic 항목 주석). 5 는 2026-10-18 결정이었다
+                     #   (주 4건·하루 최대 2건 → 사실상 전부). 최근 30 run 하루 최대 3장.
+  select: llm        # 하루 11건 이상 몰리는 날에만 작동(후보는 12건까지 받는다 — curation._SELECT_POOL)
   # 에이전트 설계·평가 실무 + 고객 사례·제품 홍보. 적법성 A(Google ToS = robots 위반 자동 접근만 금지, robots 허용).
   # 피드 시각 대부분 16:00 UTC(미 서부 오전 9시 정기 게시) → 05:00 KST 발송 전이라 기본 24h 창.
   # ⚠️ 받는 사람(AWS 직원)에겐 경쟁사 클라우드 소식. Gemini 출시 글은 DeepMind·google-ai 와 같은 소식이 겹친다.
