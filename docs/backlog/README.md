@@ -35,7 +35,7 @@
 |---|---|---|---|---|---|
 | B-001 | 평일 메일이 카드 21장 안팎이라 끝까지 읽기 무겁다 | 상 | 아이디어 | 문제 정의 — 카드별 중요도 분포 측정부터 | 측정 메모 2026-11-18 · 「보류」 압축 문턱 · `docs/deliveries/2026-07-08-form-two-stage-delivery.md`(깊이 full = summary) |
 | B-002 | 독자가 무엇을 여는지 재지 않는다(열람·클릭 데이터 없음) | 상 | 아이디어 | 문제 정의 | `docs/README.md` 색인 summary-quality 행의 OPEN "독자계측" |
-| B-003 | 수집 구멍을 우연히만 발견한다(최근 3건) — 자동 탐지 | 중 | 아이디어 | 문제 정의 | `docs/work_note/Oct-2026/261030-improve-today-briefing/README.md`(+ 행: anthropic-eng 0건 · research 목록 일부 노출) · `docs/work_note/Nov-2026/261114-duplicate-articles-7days/README.md`(문제 4와 한계) |
+| B-003 | 수집 구멍을 우연히만 발견한다(최근 4건) — 자동 탐지 | 중 | 아이디어 | 문제 정의 | `docs/work_note/Oct-2026/261030-improve-today-briefing/README.md`(+ 행: anthropic-eng 0건 · research 목록 일부 노출) · `docs/work_note/Nov-2026/261114-duplicate-articles-7days/README.md`(문제 4와 한계) · `docs/work_note/Nov-2026/261130-duplicate-articles-7days/README.md`(문제 2: 상한에서 잘린 글은 로그에 남지 않는다) |
 | B-004 | OpenAI 공식 발표가 재보도로만 들어온다(1차 소스 없음) | 중 | 아이디어 | 문제 정의 — 제목 전용 칸의 적법성 등급 확인 먼저 | `src/briefing/core/retrieval/catalog.yaml` openai 주석(2026-07-17) |
 | B-005 | 해석 단락이 하루 약 2장 폴백으로 사라진다(미검증 수치 lint) | 중 | 정의됨 | 사용자 검토 → 승인하면 원인·선택지 | `docs/work_note/Oct-2026/261030-improve-today-briefing/problem-6-interp-lint-fallback.md` · 측정 메모 2026-11-18 |
 | B-006 | 발송 실패·빈 발송을 알리는 장치가 없다 | 중 | 아이디어 | 문제 정의 | `docs/deliveries/2026-08-10-fetch-timeout-delivery.md`(OPEN: 무통보 실패, 증거 2건) · 측정 메모 2026-11-18 |
@@ -45,8 +45,11 @@
 | B-010 | 날짜 없는 목록 소스가 매일 같은 옛 글을 다시 연다(독자 영향 0) | 하 | 정의됨 | 사용자 검토 | `docs/work_note/Oct-2026/261030-improve-today-briefing/problem-7-html-listing-rewalk.md` |
 | B-011 | 본 발표 글이 형제 글의 재보도로 빠진다(Gemini 4 Hydrogen, 2026-11-12) | — | 건너뜀 | 같은 유형이 다시 보이면 보고 | `docs/work_note/Nov-2026/261114-duplicate-articles-7days/README.md` 사례 5 |
 | B-012 | 재보도 판정 응답 JSON 이 이유 문장의 큰따옴표로 깨진다 | — | 건너뜀 | 다른 쌍에서 보이면 보고 | 같은 README 사례 6 |
-| B-013 | 공식 출시 글이 소스별 상한에 밀려 수집되지 않는다(Claude Blog "Introducing Claude Ship", 2026-11-24 — 전날 보낸 글이 상한 자리를 차지) | 중 | 배포됨 | 첫 정기 run 확인됨(2026-11-30: 7명 발송 · 관리자 19장 · 중복 0 · 두 분야 카드 6장) — 남은 확인 = 창 안 6건 이상인 날에 6번째 글이 들어오는지 | `docs/work_note/Nov-2026/261130-duplicate-articles-7days/README.md` 문제 2(사용자 결정 2026-11-30: Anthropic · Google 분야 상한 5→10 · main `60ce549` · runtime v74) · `src/briefing/core/retrieval/catalog.yaml` anthropic 항목 주석 · 남은 한계: 잘린 글은 여전히 로그에 남지 않는다 · 다른 분야 상한은 그대로 |
-| B-014 | 재보도가 원문 사이트 대신 같은 회사의 다른 도메인을 링크하면 걸러지지 않는다(Claude artifacts 앱, 2026-11-25 — claude.com 원문 ← claude.ai 만 링크한 The Decoder 글) | 중 | 배포됨 | 첫 정기 run(2026-12-01 20:00 UTC) 확인 — `재보도 제외(같은 회사 도메인)` 줄이 정말 재보도인지 · `새 판정 N쌍` 이 75 를 크게 넘지 않는지 | `docs/work_note/Nov-2026/261130-duplicate-articles-7days/README.md` 문제 1(사용자 결정 2026-12-01: 같은 회사의 다른 도메인을 링크한 글도 비교 — Anthropic · Google · 원문 당일·전날 기사만 · main `0b5b024` · runtime v75) · `docs/deliveries/2026-10-28-cited-rereport-dedup-delivery.md` §9 · `src/briefing/core/rereport_dedup.py` `COMPANY_DOMAINS` |
+| B-013 | 공식 출시 글이 소스별 상한에 밀려 수집되지 않는다(Claude Blog "Introducing Claude Ship", 2026-11-24) | 중 | 배포됨 | 창 안 글이 6건 이상인 날에 6번째 글이 들어오는지 확인(첫 run 11-30 은 정상) | `docs/work_note/Nov-2026/261130-duplicate-articles-7days/README.md` 문제 2(Anthropic · Google 분야 상한 5→10 · main `60ce549` · runtime v74) |
+| B-014 | 재보도가 원문 사이트 대신 같은 회사의 다른 도메인을 링크하면 걸러지지 않는다(Claude artifacts 앱, 2026-11-25) | 중 | 배포됨 | 첫 정기 run(2026-12-01 20:00 UTC) 로그 확인 — 확인 항목은 근거 문서 | 같은 README 문제 1(Anthropic · Google · 원문 당일·전날 기사만 · main `0b5b024` · runtime v75) · `docs/deliveries/2026-10-28-cited-rereport-dedup-delivery.md` §9 |
+| B-015 | 원문을 수집하지 않는 발표를 2차 매체 둘이 차례로 다뤄 두 장이 나간다(Z.ai GLM-5.4 · PrismML, 2026-11-23~26) | — | 건너뜀 | 다음 중복 점검에서는 건수만 적는다 | 같은 README 문제 3(33회 발송에서 확인된 것 8건) |
+| B-016 | 재보도 판정자가 관계없는 두 글에 드물게 "같은 발표"라고 답한다(한 쌍에 32회 중 2회) | 하 | 아이디어 | 문제 정의 — 운영 로그의 `재보도 제외` 줄에서 오답이 실제로 나오는지부터 | 같은 README 문제 1(측정의 갈림 1쌍) |
+| B-017 | 전달 기록 · 색인의 "미병합 · 미배포" 표기가 실제(2026-11-15 병합 · runtime v73 배포)와 다르다 | 하 | 구현 승인 대기 | 사용자 "go" → 표기만 수정 | `docs/deliveries/2026-10-28-cited-rereport-dedup-delivery.md` §6 · §7 · §8 · `docs/README.md` cited-rereport-dedup 행 |
 
 메모: 10-30 목록의 #8(`fetch stub` 노이즈)은 허브 관문으로 해소됐고, 남은 반복 경고는 B-007(스텁 3 · offsite 1)과 B-008(Muse offsite 2)이 맡는다.
 
