@@ -48,8 +48,6 @@
 | B-013 | 공식 출시 글이 소스별 상한에 밀려 수집되지 않는다(Claude Blog "Introducing Claude Ship", 2026-11-24) | 중 | 배포됨 | 창 안 글이 6건 이상인 날에 6번째 글이 들어오는지 확인(첫 run 11-30 은 정상) | `docs/work_note/Nov-2026/261130-duplicate-articles-7days/README.md` 문제 2(Anthropic · Google 분야 상한 5→10 · main `60ce549` · runtime v74) |
 | B-014 | 재보도가 원문 사이트 대신 같은 회사의 다른 도메인을 링크하면 걸러지지 않는다(Claude artifacts 앱, 2026-11-25) | 중 | 배포됨 | 첫 정기 run(2026-12-01 20:00 UTC) 로그 확인 — 확인 항목은 근거 문서 | 같은 README 문제 1(Anthropic · Google · 원문 당일·전날 기사만 · main `0b5b024` · runtime v75) · `docs/deliveries/2026-10-28-cited-rereport-dedup-delivery.md` §9 |
 | B-015 | 원문을 수집하지 않는 발표를 2차 매체 둘이 차례로 다뤄 두 장이 나간다(Z.ai GLM-5.4 · PrismML, 2026-11-23~26) | — | 건너뜀 | 다음 중복 점검에서는 건수만 적는다 | 같은 README 문제 3(33회 발송에서 확인된 것 8건) |
-| B-016 | 재보도 판정자가 관계없는 두 글에 드물게 "같은 발표"라고 답한다(한 쌍에 32회 중 2회) | 하 | 아이디어 | 문제 정의 — 운영 로그의 `재보도 제외` 줄에서 오답이 실제로 나오는지부터 | 같은 README 문제 1(측정의 갈림 1쌍) |
-| B-017 | 전달 기록 · 색인의 "미병합 · 미배포" 표기가 실제(2026-11-15 병합 · runtime v73 배포)와 다르다 | 하 | 구현 승인 대기 | 사용자 "go" → 표기만 수정 | `docs/deliveries/2026-10-28-cited-rereport-dedup-delivery.md` §6 · §7 · §8 · `docs/README.md` cited-rereport-dedup 행 |
 
 메모: 10-30 목록의 #8(`fetch stub` 노이즈)은 허브 관문으로 해소됐고, 남은 반복 경고는 B-007(스텁 3 · offsite 1)과 B-008(Muse offsite 2)이 맡는다.
 
