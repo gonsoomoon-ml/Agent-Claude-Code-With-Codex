@@ -33,7 +33,7 @@
 
 | ID | 제목 | 중요도 | 상태 | 다음 행동 | 근거 |
 |---|---|---|---|---|---|
-| B-001 | 평일 메일이 카드 21장 안팎이라 끝까지 읽기 무겁다 | 상 | 아이디어 | 문제 정의 — 카드별 중요도 분포 측정부터 | 측정 메모 2026-11-18 · 「보류」 압축 문턱 · `docs/deliveries/2026-07-08-form-two-stage-delivery.md`(깊이 full = summary) |
+| B-001 | 평일 메일이 카드 18~21장(약 35분 분량)이고 모든 카드가 같은 크기라 끝까지 읽기 무겁다 | 상 | 정의됨 | 사용자 검토 → 승인하면 원인·선택지(중요도 점수의 안정성 측정부터) | `docs/work_note/Oct-2026/261030-improve-today-briefing/b001-reading-load/README.md`(정의 · 측정 2026-12-01) · 측정 메모 2026-11-18 · 「보류」 압축 문턱 |
 | B-002 | 독자가 무엇을 여는지 재지 않는다(열람·클릭 데이터 없음) | 상 | 아이디어 | 문제 정의 | `docs/README.md` 색인 summary-quality 행의 OPEN "독자계측" |
 | B-003 | 수집 구멍을 우연히만 발견한다(최근 4건) — 자동 탐지 | 중 | 아이디어 | 문제 정의 | `docs/work_note/Oct-2026/261030-improve-today-briefing/README.md`(+ 행: anthropic-eng 0건 · research 목록 일부 노출) · `docs/work_note/Nov-2026/261114-duplicate-articles-7days/README.md`(문제 4와 한계) · `docs/work_note/Nov-2026/261130-duplicate-articles-7days/README.md`(문제 2: 상한에서 잘린 글은 로그에 남지 않는다) |
 | B-004 | OpenAI 공식 발표가 재보도로만 들어온다(1차 소스 없음) | 중 | 아이디어 | 문제 정의 — 제목 전용 칸의 적법성 등급 확인 먼저 | `src/briefing/core/retrieval/catalog.yaml` openai 주석(2026-07-17) |
