@@ -1,0 +1,9 @@
+'one AI agent beats many subagents': html 145745자 · 인용 키 0
+    https://the-decoder.com/anthropic-says-one-ai-agent-beats-many-subagents-now-that-models-can-handle-complexity-alone/
+    []
+'Nvidia open-sources Flora': html 146774자 · 인용 키 0
+    https://the-decoder.com/nvidia-open-sources-flora-to-make-robot-video-labeling-125x-cheaper-than-gpt-6-astra/
+    []
+"Alibaba's latest Qwen models": html 146028자 · 인용 키 1
+    https://the-decoder.com/alibabas-latest-qwen-models-routed-some-requests-through-company-servers-researchers-find/
+    ['cohere.com/blog/concerning-behaviour-popular-open-weight-ai-model']

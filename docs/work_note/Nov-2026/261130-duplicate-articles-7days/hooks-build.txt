@@ -1,0 +1,39 @@
+기사 659편 다시 받음 · 인용 키 있는 글 590편
+2026-10-28: 2차 매체 글 7 · 새 후보 F 33 · S 1
+2026-10-29: 2차 매체 글 10 · 새 후보 F 9 · S 2
+2026-10-30: 2차 매체 글 7 · 새 후보 F 0 · S 0
+2026-10-31: 2차 매체 글 6 · 새 후보 F 48 · S 0
+2026-11-01: 2차 매체 글 8 · 새 후보 F 12 · S 1
+2026-11-02: 2차 매체 글 7 · 새 후보 F 7 · S 1
+2026-11-03: 2차 매체 글 7 · 새 후보 F 0 · S 1
+2026-11-04: 2차 매체 글 7 · 새 후보 F 11 · S 1
+2026-11-05: 2차 매체 글 7 · 새 후보 F 12 · S 0
+2026-11-06: 2차 매체 글 9 · 새 후보 F 9 · S 1
+2026-11-07: 2차 매체 글 7 · 새 후보 F 0 · S 2
+2026-11-08: 2차 매체 글 5 · 새 후보 F 11 · S 0
+2026-11-09: 2차 매체 글 7 · 새 후보 F 16 · S 1
+2026-11-10: 2차 매체 글 7 · 새 후보 F 28 · S 0
+2026-11-11: 2차 매체 글 8 · 새 후보 F 42 · S 0
+2026-11-12: 2차 매체 글 5 · 새 후보 F 20 · S 0
+2026-11-13: 2차 매체 글 7 · 새 후보 F 68 · S 0
+2026-11-14: 2차 매체 글 7 · 새 후보 F 36 · S 2
+2026-11-15: 2차 매체 글 6 · 새 후보 F 1 · S 0
+2026-11-16: 2차 매체 글 6 · 새 후보 F 38 · S 0
+2026-11-17: 2차 매체 글 8 · 새 후보 F 0 · S 4
+2026-11-18: 2차 매체 글 6 · 새 후보 F 0 · S 0
+2026-11-19: 2차 매체 글 7 · 새 후보 F 22 · S 0
+2026-11-20: 2차 매체 글 8 · 새 후보 F 19 · S 0
+2026-11-21: 2차 매체 글 5 · 새 후보 F 0 · S 0
+2026-11-22: 2차 매체 글 8 · 새 후보 F 0 · S 0
+2026-11-23: 2차 매체 글 7 · 새 후보 F 0 · S 0
+2026-11-24: 2차 매체 글 6 · 새 후보 F 6 · S 0
+2026-11-25: 2차 매체 글 6 · 새 후보 F 12 · S 2
+2026-11-26: 2차 매체 글 8 · 새 후보 F 6 · S 1
+2026-11-27: 2차 매체 글 7 · 새 후보 F 15 · S 0
+2026-11-28: 2차 매체 글 7 · 새 후보 F 13 · S 0
+2026-11-29: 2차 매체 글 7 · 새 후보 F 6 · S 1
+
+run 33회 · 운영이 이미 비교하던 쌍: 정확히 링크 6 · 같은 호스트 593
+새 후보: F 500쌍(run 당 15.2 · 하루 최대 68) · S 21쌍(run 당 0.6 · 하루 최대 4) · 둘 다 4 · 합 517
+F 의 회사별: {'google': 287, 'anthropic': 212, 'meta': 1}
+S 가 함께 링크한 주소 상위: [('docs.astral.sh/uv', 1), ('github.com/ag-ui-protocol/ag-ui', 1), ('claude.com/resources/articles/claude-duet', 1), ('arena.ai/leaderboard/code/webdev', 1), ('deepmind.google/fairwind-program', 1), ('github.com/sunblaze-ucb/exploitgym', 1), ('whitehouse.gov/presidential-actions/2026/09/inaugurating-the-era-of-super-intelligence', 1), ('huggingface.co/mistralai/Mistral-Large-4-1T-A52B', 1), ('huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/main/LICENSE', 1), ('mistral.ai/news/mistral-large-4-oss', 1), ('openai.com/index/scaling-git-at-openai', 1), ('github.com/RikiyaT/lm_understand-logs', 1)]

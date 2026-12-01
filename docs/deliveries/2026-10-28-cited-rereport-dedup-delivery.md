@@ -91,7 +91,7 @@ CloudWatch `/aws/bedrock-agentcore/runtimes/briefing_agent-b9uh7rDAqL-DEFAULT`:
   10쌍의 A 와의 날짜 차는 0~5일이다(3일 이내 8쌍 · 4일 이내 9쌍) → 후보 기간은 7일.
 - **고친 것**(`9fbf572`):
   - `rereport_dedup.drop_rereports` 에 (c) 단계를 더했다. B 가 News & Media·Community 매체 글이고(`SAME_SITE_B_CATEGORIES`), B 가 링크한 호스트가 최근 7일 안에 보냈거나 오늘 함께 보낼 기사(A)의 호스트와 같으면 판정한다.
-  - 호스트는 정확히 같아야 한다 — `anthropic.com` 과 `claude.com` 은 다른 사이트로 본다.
+  - 호스트는 정확히 같아야 한다 — `anthropic.com` 과 `claude.com` 은 다른 사이트로 본다. (→ 2026-12-01 §9 에서 바뀌었다: 같은 회사의 도메인은 한 사이트로 묶는다.)
   - 정확히 걸린 링크는 기존 (a)(b) 가 맡는다. B 가 정확히 인용한 기사는 (c) 후보에서 뺀다(서로 인용해 일부러 판정하지 않은 쌍을 다시 묶지 않게).
   - 같은 매체끼리는 묻지 않는다. 후보는 오늘 기사 먼저, 다음에 최근에 보낸 순서이고 첫 "같음"에서 멈춘다.
   - `article_identity`: `cite_host` · `SAME_SITE_WINDOW_DAYS = 7` · `published_keys(recent_hosts=)`. `pipeline`: 사용자별 `recent_hosts` 연결.
@@ -155,3 +155,48 @@ CloudWatch `/aws/bedrock-agentcore/runtimes/briefing_agent-b9uh7rDAqL-DEFAULT`:
   - [ ] 다음 Anthropic 모델 출시 때 원문 카드가 실리는지, 뒤따르는 재보도가 `재보도 제외` 줄로 빠지는지.
   - [ ] 옛 출시 글(목록에 걸린 Opus 5.5 · Sonnet 5.5 · Haiku 5.5)이 카드가 되지 않는지, `/claude-` 경로의 `fetch stub` 경고가 없는지.
   - [ ] Anthropic News 수집 시간 — run 마다 페이지 요청이 4건 는다.
+
+## 9. 후속 (2026-12-01) — 같은 회사의 다른 도메인을 링크한 재보도도 판정
+
+> **상태: 구현·검증 완료 · 미병합 · 미배포** — 브랜치 `worktree-rereport-company-domains`(worktree `.claude/worktrees/rereport-company-domains`) · 백로그 B-014
+
+- **관찰(최근 7회 발송 점검, 2026-11-30):** 11-24 Claude Blog "Turn artifacts into Mac and Windows apps" 와 11-25 The Decoder 재보도가 둘 다 나갔다. 재보도는 원문 사이트(`claude.com`)가 아니라 데모 페이지(`claude.ai/artifact/…`)와 X 글만 링크했다 — §7 의 같은 사이트 규칙은 호스트(주소의 사이트 이름)가 정확히 같을 때만 쌍을 만들어서 비교 대상에 오르지 못했다.
+- **사용자 결정(2026-12-01):** ① 같은 회사의 다른 도메인을 링크한 재보도도 비교한다 — 범위는 Anthropic · Google. ② 이 경로에서 비교할 원문은 **당일 · 전날 기사까지만**(7일로 두는 안 대신 고름 — 아래 측정).
+- **측정**(`hooks_measure.py`, 관리자 발송 33회 10-28~11-29, 쌍마다 판정 2회) — 호스트는 다르고 회사 도메인만 같은 후보:
+
+  | 원문과의 날짜 차 | 후보 쌍 | 2회 모두 "같은 발표" | 그 밖 |
+  |---|---|---|---|
+  | 7일 안 | 460 (run 당 13.9 · 하루 최대 48) | 3 | 2회 모두 다름 456 · 갈림 1 · 판정 실패 0 |
+  | **당일 · 전날(운영에 넣은 범위)** | **115 (run 당 3.5 · 하루 최대 23)** | **3** | 2회 모두 다름 112 · 갈림 0 · 판정 실패 0 |
+
+  - 3쌍(모두 The Decoder, 원문 당일이나 다음 날): 11-05 Gemini Omni 1.2 Flash ← Google Cloud AI & ML · 11-19 Gemini 4 Neon ← Google DeepMind · 11-25 Claude artifacts 앱 ← Claude Blog.
+  - ★ **갈림 1쌍은 판정자의 오답이다:** 관계없는 두 글(11-14 PyTorch Korea 의 Google A2UI 1.0 소개 ← 7일 전 Anthropic Engineering "The components of agent memory"). 같은 쌍을 30회 더 물으면 "같은 발표" 1회 — 측정 2회를 더해 32회 중 2회다(`pair-reps-a2ui.txt`). 틀린 응답은 JSON 을 먼저 쓰고 뒤에 "Wait — correction" 을 덧붙였다(파서는 첫 JSON 만 읽는다). 운영은 쌍마다 한 번만 묻는다 — 판정 호출이 느는 만큼 관계없는 2차 매체 글이 빠질 길도 는다. 후보 기간을 전날까지로 줄인 이유다.
+  - youtube.com 으로만 걸리거나 다른 회사(Meta)인 40쌍(7일 기준)에는 같은 발표가 없다 — youtube.com 은 목록에 넣지 않았다.
+  - 함께 잰 대안 "두 글이 같은 주소를 함께 링크하면 비교"는 후보 21쌍 중 같은 발표 9쌍인데 이 유형은 1쌍뿐이다. 나머지 8쌍은 2차 매체가 먼저 다룬 발표를 PyTorch Korea 가 뒤에 소개한 글(원문 사이트가 수집 대상이 아닌 유형)이라 여기서 다루지 않았다.
+- **고친 것:**
+  - `rereport_dedup.COMPANY_DOMAINS`(Anthropic = anthropic.com · claude.com · claude.ai · claude.dev / Google = google.com · 최상위 도메인 `.google` · googleblog.com · withgoogle.com · google.dev) · `site_of(호스트)` — 회사 도메인이면 `org:<회사>`, 아니면 호스트 그대로.
+  - (c) 가 같은 호스트의 후보(오늘 + 최근 7일 — §7 그대로)를 먼저 묻고, 그래도 남으면 같은 회사의 다른 도메인에 있는 후보(오늘 함께 보낼 기사 + 전날 보낸 기사)를 묻는다.
+  - `article_identity.COMPANY_SITE_WINDOW_DAYS = 1` · `published_keys(company_hosts=)` — 전날 보낸 기사를 `{호스트: [source_id]}` 로 채운다(7일 색인 `recent_hosts` 와 같은 모양, 회사로 묶는 일은 `drop_rereports` 가 한다). `pipeline` 이 사용자별로 연결한다. `drop_rereports(company_hosts=None)` 이면 이 경로는 꺼진다.
+  - 그대로인 것: B 는 News & Media · Community 매체 글일 때만 · 같은 호스트 쌍의 후보 기간 7일 · 같은 매체끼리는 묻지 않는다 · 판정자 · 프롬프트 · 파서.
+  - `hook_kind(A, B 의 인용 키)` = 쌍이 걸린 경로(`link` · `site` · `company`). 로그와 재생 도구가 이 함수로 표기한다.
+- **관측(새 로그 줄):** `[WARN pipeline rereport] <user>: 재보도 제외(같은 회사 도메인) — <B> ← <A> (<reason>)`. 재생 도구는 `ORG` 로 표기하고 요약 줄에 경로별 수를 적는다.
+- **재생**(바꾼 코드 + 운영 판정자, 2026-12-01):
+
+  | 범위 | 판정한 쌍 | 제외 | 확인 |
+  |---|---|---|---|
+  | 11-05 | 4 (정확히 링크 1 · 같은 사이트 1 · 회사 도메인 2) | 2 (회사 도메인 1) | Gemini Omni 1.2 Flash 가 빠진다 |
+  | 11-19 | 16 (같은 사이트 11 · 회사 도메인 5) | 1 (회사 도메인 1) | Gemini 4 Neon 이 빠진다 |
+  | 11-23~11-29 (최근 7회) | 133 (정확히 링크 3 · 같은 사이트 124 · 회사 도메인 6) | 1 (회사 도메인 1) | artifacts 앱이 빠진다 — 바꾸기 전 127쌍 · 제외 0 |
+  | 10-21~10-27 (게이트 주간) | 212 (정확히 링크 12 · 같은 사이트 173 · 회사 도메인 27) | 9 (정확히 링크 9) | gitai · AAIF 묶음 유지 · 회사 도메인 27쌍은 모두 "다름" |
+
+- ★ **게이트 기대값이 다시 바뀌었다(§7 의 "10"을 대체한다): 기본 실행 제외 9.** 코드가 아니라 페이지가 바뀌어서다 — 10-25 The Decoder "one AI agent beats many subagents" 페이지가 지금은 본문 링크 없이 내려와(인용 키 0) §7 에서 같은 사이트 경로로 잡히던 쌍이 만들어지지 않는다. 11-14 재생과 쌍별로 대조하면 겹치는 185쌍은 경로 표기와 판정이 모두 같고, 사라진 37쌍은 링크가 없어진 The Decoder 글 3편의 쌍이며, 새로 생긴 27쌍은 전부 회사 도메인 경로다(`gate_diff.py` → `gate-diff-20261201.txt`). `run_gate.sh` 기본값과 `rereport_replay.py` docstring 예시도 9 로 고쳤다.
+- **판정 호출 수:** run 당 평균 약 23쌍 → 약 27쌍(회사 도메인 +3.5 · 하루 최대 +23). §7 과 같이 호출은 순차이고 대부분 run 의 첫 사용자 차례에 몰린다.
+- **한계:** 이틀 넘게 지나 나오는 재보도가 원문 사이트 대신 같은 회사의 다른 도메인만 링크하면 놓친다(33회에서 관측 0건). 판정자의 드문 오답은 같은 호스트 경로(run 당 약 23쌍)에도 같은 정도로 있다.
+- **스펙·플랜은 고치지 않았다**(규칙 ②). 현재 진실 = 이 절 + `rereport_dedup.py` 머리말 + `docs/README.md` 색인.
+- **도구·데이터:** `docs/work_note/Nov-2026/261130-duplicate-articles-7days/` 문제 1 — `tools/hooks_measure.py` · `hooks-*.txt/json` · `company-replay-*.txt` · `gate-20261201*` · `gate-diff-20261201.txt` · `page-keys-20261201.txt` · `pair-reps-a2ui.txt`.
+- **테스트:** `tests/test_rereport_dedup.py`(회사 도메인 쌍 — 전날 · 같은 날 · 이틀 넘으면 묻지 않음 · `site_of` · `hook_kind` · 카탈로그의 두 분야 소스가 분야마다 한 묶음인지) · `tests/test_article_identity.py`(전날 색인) · `tests/test_pipeline.py`(로그 표기까지)(RED → GREEN). `uv run pytest` 전체 통과 · ruff clean.
+- **배포:** 판정 코드는 런타임 컨테이너에 실린다 — 런타임 재배포가 필요하다. 소급되지 않는다.
+- **배포 뒤 볼 것(첫 run):**
+  - [ ] `재보도 제외(같은 회사 도메인)` 줄마다 B 가 정말 A 의 재보도인지 — 관계없는 글이 빠졌으면 위 오답 유형이다.
+  - [ ] `새 판정 N쌍` 이 75 를 크게 넘지 않는지(같은 사이트 최대 50 + 회사 도메인 최대 23).
+  - [ ] run 소요 시간(첫 사용자) — 판정 호출이 순차로 약 3~4회 더 는다.

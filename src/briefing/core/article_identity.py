@@ -23,6 +23,9 @@ TITLE_KEY_WINDOW_DAYS = 14  # 제목 키는 이 기간 안의 이전 발행에�
 #                            실측 제목 일치는 slug 수정 1일 간격뿐(2026-10 감사). 해시·URL 키는 lookback 전체(90일).
 SAME_SITE_WINDOW_DAYS = 7  # 재보도 "같은 사이트 다른 페이지" 후보는 이 기간 안에 보낸 기사만 — 실측(2026-11-14, 17회 발송)
 #                            중복 10쌍의 날짜 차는 0~5일. 3일로 줄이면 8쌍, 4일이면 9쌍만 잡힌다. 넓힐수록 판정 호출이 는다.
+COMPANY_SITE_WINDOW_DAYS = 1  # 재보도 "같은 회사의 다른 도메인" 후보는 전날 보낸 기사까지만(오늘 함께 보낼 기사는 늘 후보) —
+#                               사용자 결정 2026-12-01. 실측(33회 발송): 놓친 3쌍 모두 원문 당일이나 다음 날. 7일이면 후보 460쌍,
+#                               1일이면 115쌍으로 같은 3쌍을 잡는다 — 판정 호출과 판정자의 드문 오답에 노출되는 쌍이 4분의 1.
 
 _NON_WORD = re.compile(r"\W+")
 # 첫 경로 조각이 언어 코드인 번역판 URL(`/de/`·`/ko/`·`/zh-cn/`·`/es-419/`) — 같은 글의 다른 언어판을 한 키로.
@@ -101,7 +104,8 @@ def match_kind(candidate: Iterable[str], seen: Collection[str]) -> str:
 def published_keys(ledger: Any, store: Any, user_id: str, run_date: str, lookback_days: int,
                    memo: dict[str, SourceMeta | None],
                    url_index: dict[str, str] | None = None,
-                   recent_hosts: dict[str, list[str]] | None = None) -> frozenset[str]:
+                   recent_hosts: dict[str, list[str]] | None = None,
+                   company_hosts: dict[str, list[str]] | None = None) -> frozenset[str]:
     """user 가 run_date 이전 lookback_days 안에 메일로 받은 기사들(PUBLISH·QUARANTINE)의 신원 키 합집합.
 
     의미론(선행 설계 2026-07-11): strictly-earlier(run_date 미만 — 같은 날 재실행 = 강제 재발송 런북 보존).
@@ -117,13 +121,17 @@ def published_keys(ledger: Any, store: Any, user_id: str, run_date: str, lookbac
     recent_hosts(선택) = 같은 사이트 색인 — 최근 SAME_SITE_WINDOW_DAYS 일 안에 받은 기사를 `{호스트: [source_id, …]}`
     (최근에 받은 순)로 채운다. 재보도가 원문 대신 같은 사이트의 다른 페이지를 링크했을 때 원문 후보를 찾는 데 쓴다.
     run_date 형식이 깨져 창을 잴 수 없으면 채우지 않는다(90일치를 전부 후보로 넣지 않는다).
+    company_hosts(선택) = 전날 색인 — recent_hosts 와 같은 모양인데 최근 COMPANY_SITE_WINDOW_DAYS 일(전날) 안에 받은 기사만.
+    재보도가 원문 사이트 대신 같은 회사의 다른 도메인을 링크했을 때 원문 후보를 찾는 데 쓴다(회사 묶기는 rereport_dedup 몫).
     """
     try:
         since = (date.fromisoformat(run_date) - timedelta(days=lookback_days)).isoformat()
         title_since = (date.fromisoformat(run_date) - timedelta(days=TITLE_KEY_WINDOW_DAYS)).isoformat()
         recent_since = (date.fromisoformat(run_date) - timedelta(days=SAME_SITE_WINDOW_DAYS)).isoformat()
+        company_since = (date.fromisoformat(run_date) - timedelta(days=COMPANY_SITE_WINDOW_DAYS)).isoformat()
     except ValueError:
-        since = title_since = recent_since = ""  # 형식 밖 run_date — 전체 조회(기존 동작 유지) · 같은 사이트 색인은 비움
+        # 형식 밖 run_date — 전체 조회(기존 동작 유지) · 같은 사이트 색인과 전날 색인은 비움
+        since = title_since = recent_since = company_since = ""
     latest: dict[str, str] = {}  # source_id → 가장 최근에 받은 run_date (제목 키 창 판단용)
     for r in ledger.query(user_id, since_date=since):
         if r.get("decision") in ("PUBLISH", "QUARANTINE") and r.get("run_date", "") < run_date:
@@ -148,8 +156,10 @@ def published_keys(ledger: Any, store: Any, user_id: str, run_date: str, lookbac
         keys |= k
     if url_index is not None:
         url_index.update({c: i for c, (i, _on) in index.items()})
-    if recent_hosts is not None and recent_since:
+    if recent_since and (recent_hosts is not None or company_hosts is not None):
         for c, (i, sent_on) in sorted(index.items(), key=lambda kv: kv[1][1], reverse=True):
-            if sent_on >= recent_since:
+            if recent_hosts is not None and sent_on >= recent_since:
                 recent_hosts.setdefault(cite_host(c), []).append(i)
+            if company_hosts is not None and sent_on >= company_since:
+                company_hosts.setdefault(cite_host(c), []).append(i)
     return frozenset(keys)

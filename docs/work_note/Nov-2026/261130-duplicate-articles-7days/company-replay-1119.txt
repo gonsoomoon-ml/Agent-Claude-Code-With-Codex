@@ -1,0 +1,9 @@
+user=445814b8… model=global.anthropic.claude-haiku-5-5 rows=2676
+2026-11-19: 생존자 19 · 인용 키 있는 기사 17 · 판정 16(같은 사이트 11 · 회사 도메인 5) · 제외 1
+
+2026-11-19 DROP ORG The Decoder      'Google ships Gemini 4 Neon, its fourth new Gemini model in a'
+                ← Google DeepMind 'Introducing Gemini 4 Neon'
+                  B's main subject is the Gemini 4 Neon release itself, covering its launch, pricing, and specs, which are the same announcement A describes, 
+
+판정한 쌍 16(정확히 링크 0 · 같은 사이트 11 · 회사 도메인 5) · 제외 1(정확히 링크 0 · 같은 사이트 0 · 회사 도메인 1)
+PASS

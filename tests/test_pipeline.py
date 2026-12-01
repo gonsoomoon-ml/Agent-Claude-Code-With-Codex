@@ -652,23 +652,24 @@ def test_rereport_logs_new_judge_calls_once_per_run(tmp_path, capsys):
 
 # ── 같은 사이트 다른 페이지(2026-11-14) — 재보도가 원문 주소 대신 제품 페이지를 링크해도, 최근 7일 안에 보낸
 #    같은 사이트 기사와 판정한다. 통과한 글이 News & Media·Community 매체일 때만 ──
-def _same_site_days(store, ledger, b_source, rereport_fn):
-    """11-12 Claude Blog 원문 발행 → 11-13 같은 사이트의 제품 페이지만 링크한 글이 b_source 로 들어온다. 11-13 결과."""
+def _same_site_days(store, ledger, b_source, rereport_fn, cited=("claude.com/solutions/manufacturing",),
+                    orig_date="2026-11-12"):
+    """orig_date(기본 11-12 = 전날) Claude Blog 원문 발행 → 11-13 같은 사이트의 제품 페이지만 링크한 글이 b_source 로
+    들어온다. 11-13 결과. cited = 11-13 글의 본문 링크(인용 키) — 기본은 원문과 같은 호스트의 제품 페이지."""
     users = [_user("u", ["claude-blog", b_source])]
 
     def day1(source, _w):
         if source.key != "claude-blog":
             return []
         return [FetchedArticle(source.key, "https://claude.com/blog/claude-for-manufacturing",
-                               "Claude for Manufacturing", "원문 본문. 직원 약 100명.", "2026-11-12T00:00:00Z")]
-    run_briefing(SimpleNamespace(), store, users, ledger=ledger, run_date="2026-11-12", **_kw(day1))
+                               "Claude for Manufacturing", "원문 본문. 직원 약 100명.", f"{orig_date}T00:00:00Z")]
+    run_briefing(SimpleNamespace(), store, users, ledger=ledger, run_date=orig_date, **_kw(day1))
 
     def day2(source, _w):
         if source.key != b_source:
             return []
         return [FetchedArticle(source.key, "https://example.org/claude-manufacturing", "Anthropic targets factories",
-                               "재보도 본문. 직원 약 100명.", "2026-11-13T00:00:00Z",
-                               cited=("claude.com/solutions/manufacturing",))]
+                               "재보도 본문. 직원 약 100명.", "2026-11-13T00:00:00Z", cited=cited)]
     return run_briefing(SimpleNamespace(), store, users, ledger=ledger, run_date="2026-11-13",
                         rereport_fn=rereport_fn, **_kw(day2))
 
@@ -681,6 +682,45 @@ def test_rereport_same_site_drops_news_media_article(tmp_path, capsys):
     d = _same_site_days(store, ledger, "the-decoder", lambda a, b: RereportVerdict(True, "same announcement"))
     assert d[0].published == 0
     assert "재보도 제외(같은 사이트)" in capsys.readouterr().err
+
+
+def test_rereport_company_domain_drops_news_media_article(tmp_path, capsys):
+    """원문 사이트(claude.com) 대신 같은 회사의 다른 도메인(claude.ai 데모 페이지)만 링크한 재보도도 뺀다(2026-12-01, B-014).
+    로그는 걸린 경로를 따로 적는다 — 넓힌 경로로 빠진 글을 발송 뒤에 가려 볼 수 있게."""
+    from briefing.core.retrieval.rereport import RereportVerdict
+    from briefing.core.stores.ledger import LocalLedger
+
+    store, ledger = SourceStore(str(tmp_path / "store")), LocalLedger(str(tmp_path / "led"))
+    d = _same_site_days(store, ledger, "the-decoder", lambda a, b: RereportVerdict(True, "same announcement"),
+                        cited=("claude.ai/artifact/abc", "x.com/someone/status/1"))
+    assert d[0].published == 0
+    assert "재보도 제외(같은 회사 도메인)" in capsys.readouterr().err
+
+
+def test_rereport_company_domain_skips_original_sent_two_days_before(tmp_path):
+    """같은 회사의 다른 도메인을 링크한 글은 원문 당일 · 전날 기사와만 비교한다 — 이틀 전 원문은 판정자에게 가지 않는다."""
+    from briefing.core.retrieval.rereport import RereportVerdict
+    from briefing.core.stores.ledger import LocalLedger
+
+    store, ledger = SourceStore(str(tmp_path / "store")), LocalLedger(str(tmp_path / "led"))
+    calls = []
+
+    def judge(a, b):
+        calls.append(1)
+        return RereportVerdict(True, "same")
+    d = _same_site_days(store, ledger, "the-decoder", judge, cited=("claude.ai/artifact/abc",), orig_date="2026-11-11")
+    assert d[0].published == 1 and calls == []
+
+
+def test_rereport_same_site_still_checks_original_sent_two_days_before(tmp_path):
+    """같은 호스트의 다른 페이지를 링크한 글은 예전대로 최근 7일 기사와 비교한다(전날 제한은 회사 도메인 경로만)."""
+    from briefing.core.retrieval.rereport import RereportVerdict
+    from briefing.core.stores.ledger import LocalLedger
+
+    store, ledger = SourceStore(str(tmp_path / "store")), LocalLedger(str(tmp_path / "led"))
+    d = _same_site_days(store, ledger, "the-decoder", lambda a, b: RereportVerdict(True, "same"),
+                        orig_date="2026-11-11")
+    assert d[0].published == 0
 
 
 def test_rereport_same_site_does_not_ask_about_first_party_article(tmp_path):

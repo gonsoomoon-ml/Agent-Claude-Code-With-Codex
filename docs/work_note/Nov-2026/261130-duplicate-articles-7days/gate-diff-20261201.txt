@@ -1,0 +1,12 @@
+옛 222 · 새 212 · 둘 다 185 · 사라짐 37 · 새로 생김 27
+사라진 쌍 날짜별: {'2026-10-25': 20, '2026-10-27': 17}
+새 쌍 날짜별 · 경로: {('2026-10-21', 'ORG'): 12, ('2026-10-23', 'ORG'): 7, ('2026-10-24', 'ORG'): 3, ('2026-10-27', 'ORG'): 5}
+둘 다 있는 쌍의 경로(옛→새): {('SITE', 'SITE'): 173, ('LINK', 'LINK'): 12}
+둘 다 있는 쌍의 판정(옛→새): {(False, False): 176, (True, True): 9}
+
+사라진 쌍의 B(날짜 · 매체 · 제목 · 쌍 수 · 옛 판정 같음 수):
+  2026-10-25 'Anthropic says one AI agent beats many subagents now that mo' 사라진 쌍 4 · 그중 옛 '같음' 1 · 새 실행에 남은 쌍 0
+  2026-10-25 'Nvidia open-sources Flora to make robot video labeling 125x ' 사라진 쌍 16 · 그중 옛 '같음' 0 · 새 실행에 남은 쌍 0
+  2026-10-27 "Alibaba's latest Qwen models routed some requests through co" 사라진 쌍 17 · 그중 옛 '같음' 0 · 새 실행에 남은 쌍 0
+
+판정이 바뀐 쌍:

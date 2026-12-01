@@ -159,6 +159,36 @@ def test_published_keys_recent_hosts_stays_empty_for_malformed_run_date(tmp_path
     assert recent == {}
 
 
+# --- 전날 색인(2026-12-01) — 같은 회사의 다른 도메인을 링크한 재보도는 원문 당일 · 전날 기사와만 비교한다 ---
+
+def test_published_keys_company_hosts_keeps_only_the_previous_day(tmp_path):
+    """11-13 run: 전날(11-12)에 보낸 기사만 후보다 — 이틀 전(11-11)은 7일 색인(recent_hosts)에만 남는다.
+    실측한 3쌍은 모두 원문 당일이나 다음 날이고, 7일로 두면 후보가 4배(460쌍 대 115쌍)다."""
+    from briefing.core.article_identity import published_keys
+    from briefing.core.stores.ledger import LocalLedger
+    from briefing.core.stores.source_store import SourceStore
+    store, led = SourceStore(str(tmp_path / "s")), LocalLedger(str(tmp_path / "l"))
+    two_days = _sent(store, led, "2026-11-11", "https://claude.com/blog/two-days")
+    yesterday = _sent(store, led, "2026-11-12", "https://claude.com/blog/yesterday")
+    other = _sent(store, led, "2026-11-12", "https://deepmind.google/blog/x", media="Google DeepMind")
+    recent: dict = {}
+    company: dict = {}
+    published_keys(led, store, "u", "2026-11-13", 90, {}, recent_hosts=recent, company_hosts=company)
+    assert company == {"claude.com": [yesterday], "deepmind.google": [other]}
+    assert recent == {"claude.com": [yesterday, two_days], "deepmind.google": [other]}   # 7일 색인은 그대로
+
+
+def test_published_keys_company_hosts_stays_empty_for_malformed_run_date(tmp_path):
+    from briefing.core.article_identity import published_keys
+    from briefing.core.stores.ledger import LocalLedger
+    from briefing.core.stores.source_store import SourceStore
+    store, led = SourceStore(str(tmp_path / "s")), LocalLedger(str(tmp_path / "l"))
+    _sent(store, led, "2026-11-12", "https://claude.com/blog/a")
+    company: dict = {}
+    published_keys(led, store, "u", "not-a-date", 90, {}, company_hosts=company)
+    assert company == {}
+
+
 def test_cite_key_keeps_english_word_segments():
     """언어 코드이면서 흔한 영어 경로(uk·id·it·ar…)는 지우지 않는다 — 다른 글끼리 키가 겹쳐 잘못 빠지는 것보다
     번역판 링크 하나를 못 잇는 쪽(B 유지)이 낫다(최종 리뷰 2026-10-28). 대소문자는 구분하지 않는다."""

@@ -46,6 +46,7 @@
 | B-011 | 본 발표 글이 형제 글의 재보도로 빠진다(Gemini 4 Hydrogen, 2026-11-12) | — | 건너뜀 | 같은 유형이 다시 보이면 보고 | `docs/work_note/Nov-2026/261114-duplicate-articles-7days/README.md` 사례 5 |
 | B-012 | 재보도 판정 응답 JSON 이 이유 문장의 큰따옴표로 깨진다 | — | 건너뜀 | 다른 쌍에서 보이면 보고 | 같은 README 사례 6 |
 | B-013 | 공식 출시 글이 소스별 상한에 밀려 수집되지 않는다(Claude Blog "Introducing Claude Ship", 2026-11-24 — 전날 보낸 글이 상한 자리를 차지) | 중 | 배포됨 | 첫 정기 run(2026-11-30 20:00 UTC) 확인 — 분야 소스 수집이 정상인지 · 이후 창 안 6건 이상인 날에 6번째 글이 들어오는지 | `docs/work_note/Nov-2026/261130-duplicate-articles-7days/README.md` 문제 2(사용자 결정 2026-11-30: Anthropic · Google 분야 상한 5→10 · main `60ce549` · runtime v74) · `src/briefing/core/retrieval/catalog.yaml` anthropic 항목 주석 · 남은 한계: 잘린 글은 여전히 로그에 남지 않는다 · 다른 분야 상한은 그대로 |
+| B-014 | 재보도가 원문 사이트 대신 같은 회사의 다른 도메인을 링크하면 걸러지지 않는다(Claude artifacts 앱, 2026-11-25 — claude.com 원문 ← claude.ai 만 링크한 The Decoder 글) | 중 | 구현됨 | 병합 · 런타임 배포 지시 → 첫 run 에서 `재보도 제외(같은 회사 도메인)` 줄과 `새 판정 N쌍` 확인 | `docs/work_note/Nov-2026/261130-duplicate-articles-7days/README.md` 문제 1(사용자 결정 2026-12-01: 같은 회사의 다른 도메인을 링크한 글도 비교 — Anthropic · Google · 원문 당일·전날 기사만) · `docs/deliveries/2026-10-28-cited-rereport-dedup-delivery.md` §9 · `src/briefing/core/rereport_dedup.py` `COMPANY_DOMAINS` · 브랜치 `worktree-rereport-company-domains` |
 
 메모: 10-30 목록의 #8(`fetch stub` 노이즈)은 허브 관문으로 해소됐고, 남은 반복 경고는 B-007(스텁 3 · offsite 1)과 B-008(Muse offsite 2)이 맡는다.
 

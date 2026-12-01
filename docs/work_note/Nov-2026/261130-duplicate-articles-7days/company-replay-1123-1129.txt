@@ -1,0 +1,24 @@
+user=445814b8… model=global.anthropic.claude-haiku-5-5 rows=2676
+2026-11-23: 생존자 17 · 인용 키 있는 기사 16 · 판정 1(같은 사이트 0 · 회사 도메인 0) · 제외 0
+2026-11-24: 생존자 17 · 인용 키 있는 기사 16 · 판정 28(같은 사이트 26 · 회사 도메인 1) · 제외 0
+2026-11-25: 생존자 15 · 인용 키 있는 기사 14 · 판정 44(같은 사이트 39 · 회사 도메인 4) · 제외 1
+2026-11-26: 생존자 15 · 인용 키 있는 기사 14 · 판정 27(같은 사이트 26 · 회사 도메인 1) · 제외 0
+2026-11-27: 생존자 12 · 인용 키 있는 기사 11 · 판정 15(같은 사이트 15 · 회사 도메인 0) · 제외 0
+2026-11-28: 생존자 8 · 인용 키 있는 기사 6 · 판정 0(같은 사이트 0 · 회사 도메인 0) · 제외 0
+2026-11-29: 생존자 7 · 인용 키 있는 기사 7 · 판정 18(같은 사이트 18 · 회사 도메인 0) · 제외 0
+
+2026-11-23 KEEP LINK Hugging Face Blo 'How to build and maintain an agentic evaluation'
+                ← Google DeepMind "Piloting the world's first double-blind AI evaluations"
+                  Article B is a Hugging Face guide on building agentic evaluations that mentions Google DeepMind's double-blind pilot only as one passing exa
+2026-11-24 KEEP LINK AWS ML Blog      'Introducing the Amazon Bedrock Trusted Access API, with Ente'
+                ← Claude Blog 'Zero data retention with Enterprise Frontier Safeguards '
+                  Article B is primarily an AWS announcement of the Bedrock Trusted Access API and its public preview of EFS and EDC, so its main subject is a
+2026-11-25 KEEP LINK Anthropic Engine 'Migrating our Messages API to Rust'
+                ← Claude Developer 'Safely scaling multi-agent teams with Claude Fable 5.2'
+                  Article B is about the Rust migration of the Messages API, not the Fermat's Last Theorem multi-agent formalization announced in Article A; A
+2026-11-25 DROP ORG The Decoder      'Anthropic turns Claude Artifacts into standalone desktop app'
+                ← Claude Blog 'Turn artifacts into Mac and Windows apps'
+                  Article B's main news is the same announcement as A, Anthropic's beta feature letting Claude Artifacts be installed as Mac and Windows apps,
+
+판정한 쌍 133(정확히 링크 3 · 같은 사이트 124 · 회사 도메인 6) · 제외 1(정확히 링크 0 · 같은 사이트 0 · 회사 도메인 1)
+PASS
