@@ -158,7 +158,7 @@ CloudWatch `/aws/bedrock-agentcore/runtimes/briefing_agent-b9uh7rDAqL-DEFAULT`:
 
 ## 9. 후속 (2026-12-01) — 같은 회사의 다른 도메인을 링크한 재보도도 판정
 
-> **상태: 구현·검증 완료 · 미병합 · 미배포** — 브랜치 `worktree-rereport-company-domains`(worktree `.claude/worktrees/rereport-company-domains`) · 백로그 B-014
+> **상태: SHIPPED · LIVE · 첫 run 검증 대기** — main `0b5b024` · 런타임 v74 → **v75**(2026-12-01 06:50 UTC READY) · 백로그 B-014
 
 - **관찰(최근 7회 발송 점검, 2026-11-30):** 11-24 Claude Blog "Turn artifacts into Mac and Windows apps" 와 11-25 The Decoder 재보도가 둘 다 나갔다. 재보도는 원문 사이트(`claude.com`)가 아니라 데모 페이지(`claude.ai/artifact/…`)와 X 글만 링크했다 — §7 의 같은 사이트 규칙은 호스트(주소의 사이트 이름)가 정확히 같을 때만 쌍을 만들어서 비교 대상에 오르지 못했다.
 - **사용자 결정(2026-12-01):** ① 같은 회사의 다른 도메인을 링크한 재보도도 비교한다 — 범위는 Anthropic · Google. ② 이 경로에서 비교할 원문은 **당일 · 전날 기사까지만**(7일로 두는 안 대신 고름 — 아래 측정).
@@ -195,7 +195,7 @@ CloudWatch `/aws/bedrock-agentcore/runtimes/briefing_agent-b9uh7rDAqL-DEFAULT`:
 - **스펙·플랜은 고치지 않았다**(규칙 ②). 현재 진실 = 이 절 + `rereport_dedup.py` 머리말 + `docs/README.md` 색인.
 - **도구·데이터:** `docs/work_note/Nov-2026/261130-duplicate-articles-7days/` 문제 1 — `tools/hooks_measure.py` · `hooks-*.txt/json` · `company-replay-*.txt` · `gate-20261201*` · `gate-diff-20261201.txt` · `page-keys-20261201.txt` · `pair-reps-a2ui.txt`.
 - **테스트:** `tests/test_rereport_dedup.py`(회사 도메인 쌍 — 전날 · 같은 날 · 이틀 넘으면 묻지 않음 · `site_of` · `hook_kind` · 카탈로그의 두 분야 소스가 분야마다 한 묶음인지) · `tests/test_article_identity.py`(전날 색인) · `tests/test_pipeline.py`(로그 표기까지)(RED → GREEN). `uv run pytest` 전체 통과 · ruff clean.
-- **배포:** 판정 코드는 런타임 컨테이너에 실린다 — 런타임 재배포가 필요하다. 소급되지 않는다.
+- **배포(2026-12-01):** main `0b5b024` → `deploy_runtime` v74 → **v75**(06:50 UTC READY, 이미지 `20261201-064810-402`, 서비스 지점 DEFAULT 도 v75). 환경변수 27개는 v74 와 같고, 스케줄러는 실제 발송 설정 그대로다(`deploy_scheduler` 는 실행하지 않았다). 가짜 데이터 smoke 호출 7명 통과 · 실제 메일 발송 없음. 소급되지 않는다 — 첫 정기 run = 12-01 20:00 UTC(메일 12-02 05:00 KST).
 - **배포 뒤 볼 것(첫 run):**
   - [ ] `재보도 제외(같은 회사 도메인)` 줄마다 B 가 정말 A 의 재보도인지 — 관계없는 글이 빠졌으면 위 오답 유형이다.
   - [ ] `새 판정 N쌍` 이 75 를 크게 넘지 않는지(같은 사이트 최대 50 + 회사 도메인 최대 23).
