@@ -1,6 +1,6 @@
 # B-001 — 평일 메일의 읽는 양: 카드 18장 안팎이 모두 같은 크기로 나간다 (정의 2026-12-01 · 구현 2026-12-05)
 
-> 상태: **배포됨(2026-12-05) — main `ab547f9` · runtime v76 · 수신자 7명 깊이 `focus` · 시험 발송 OK. 첫 정기 run 확인과 2단계(웹 폼)가 남았다(§11).**
+> 상태: **배포됨(2026-12-05) — main `4ff0989` · runtime v77(Industry 칸 작은 카드 후속 포함) · 수신자 7명 깊이 `focus` · 시험 발송 OK(v76). 첫 정기 run 확인과 2단계(웹 폼)가 남았다(§11).**
 > §1~§6 = 문제 정의(2026-12-01 그대로) · §7~§11 = 조사 · 결정 · 설계 · 검증 · 남은 단계(2026-12-05).
 > 백로그 = `docs/backlog/README.md` 의 B-001 · 브랜치 = `261030-improve-today-briefing`.
 > 측정 도구(읽기 전용 DDB 조회 + Bedrock 라벨 호출 14회):
@@ -163,7 +163,7 @@
 6. **Hugging Face 글은 오늘의 핵심 후보에서 뺀다.**
 7. **(시험 메일을 본 뒤) Industry & Business 칸을 작은 카드로 바꾼다** — "make ◆ Industry & Business 3건 section small card".
    3번의 큰 카드 칸에서 Industry & Business 가 빠진다(큰 카드 = 오늘의 핵심 · AI Agents · Applied AI · Safety, Security & Policy).
-   칸 순서는 그대로다. 구현 = `areas.FOCUS_AREAS` 한 줄 · 세션 브랜치 커밋 · 병합과 배포는 지시 대기.
+   칸 순서는 그대로다. 구현 = `areas.FOCUS_AREAS` 한 줄 · main `4ff0989` · runtime v77 배포(12:48Z, 사용자 "yes").
 
 `focus` 가 일반 중요도 점수를 따르지 않는다는 점은 사용자가 최근 7일 점수표(`b001-focus-scores-20261205.txt`)를 보고 받아들였다 —
 큰 카드와 작은 카드의 평균 점수는 같고(3.0), 규칙은 관심 분야를 따른다.
@@ -219,7 +219,8 @@
 2. ✅ runtime 배포 — v76 READY(12:33Z). 칸 순서와 Hugging Face 핵심 제외는 이때부터 모든 메일(체험 메일 · 헤드라인 칸 포함)에 적용된다.
 3. ✅ 수신자 7명의 깊이 값 = `focus`(12:34Z, `tools/b001_set_depth.py`). 되돌리기 = `--depth full --apply`.
 4. ✅ 시험 발송 — 임시 수신자(관리자 주소)로 sent · 발행 17 · 격리 0 · 134초 · $0.51(12:39Z, `tools/b001_test_user.py`).
-5. ⏳ 첫 정기 run(2026-12-05 20:00Z = 12-06 05:00 KST) 메일 확인.
+5. ✅ 후속 배포 — Industry & Business 칸을 작은 카드로(main `4ff0989` · runtime v77 12:48Z · smoke 7명).
+5-1. ⏳ 첫 정기 run(2026-12-05 20:00Z = 12-06 05:00 KST) 메일 확인.
 6. ⏳ 2단계(사용자 결정 대기) — 웹 폼과 프로필 검증(`DEPTHS`)을 새 세 값으로 교체. ★그 전까지 `focus` 인 수신자가 웹 폼으로 프로필을
    저장하면 "알 수 없는 depth" 로 거부된다(폼에서 다른 깊이를 고르면 `focus` 가 덮어써진다).
 
