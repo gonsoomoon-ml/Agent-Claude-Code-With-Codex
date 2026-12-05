@@ -161,6 +161,9 @@
 5. **칸 순서를 바꾼다** — AI Agents → Applied AI → Safety → Industry → Models & Releases → Inference & Hardware. 헤드라인 칸과
    체험 메일에도 같은 순서가 적용된다.
 6. **Hugging Face 글은 오늘의 핵심 후보에서 뺀다.**
+7. **(시험 메일을 본 뒤) Industry & Business 칸을 작은 카드로 바꾼다** — "make ◆ Industry & Business 3건 section small card".
+   3번의 큰 카드 칸에서 Industry & Business 가 빠진다(큰 카드 = 오늘의 핵심 · AI Agents · Applied AI · Safety, Security & Policy).
+   칸 순서는 그대로다. 구현 = `areas.FOCUS_AREAS` 한 줄 · 세션 브랜치 커밋 · 병합과 배포는 지시 대기.
 
 `focus` 가 일반 중요도 점수를 따르지 않는다는 점은 사용자가 최근 7일 점수표(`b001-focus-scores-20261205.txt`)를 보고 받아들였다 —
 큰 카드와 작은 카드의 평균 점수는 같고(3.0), 규칙은 관심 분야를 따른다.

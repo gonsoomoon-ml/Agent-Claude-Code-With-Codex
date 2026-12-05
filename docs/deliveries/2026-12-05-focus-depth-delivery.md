@@ -13,6 +13,7 @@
 | 관심 낮음 소스 | 카탈로그 `low_interest: true`(`hf-blog`) — 오늘의 핵심 후보에서 제외 · `focus` 에서 어느 칸이든 작은 카드 | 핵심 후보 제외는 **모든 메일** |
 
 `focus` 의 큰 카드 = 오늘의 핵심 · 위쪽 네 칸 · 5대 기업 큰 발표. 작은 카드 = Models & Releases · Inference & Hardware 의 그 밖 글 · Hugging Face 글.
+(v76 기준 — Industry & Business 칸은 §7 의 후속 변경으로 작은 카드 칸이 된다.)
 언제나 큰 카드 = ⚠ 카드 · 요약 첫 문장을 못 자른 카드. 분야 라벨이 없는 날과 핵심이 없는 날의 `brief` 는 줄이지 않는다.
 기존 값(`full` · `summary` · `title-only`)의 카드 크기는 그대로다. 라벨 프롬프트는 한 글자도 바뀌지 않았다(`AREAS` 불변 · 그리는 순서는 `BAND_ORDER`).
 
@@ -57,3 +58,11 @@ aws logs filter-log-events --region us-east-1 --log-group-name /aws/bedrock-agen
 - 계획과 달라진 점 둘은 사용자에게 알린 뒤 그대로 배포했다: 구역 머리 이름 「업계 소식 · 짧게」 → 「짧게 보는 소식」 · 핵심이 없는 날의 `brief` 는 줄이지 않음.
 - 임시 수신자의 발송 기록과 원장 줄(`tmp-b001-focus-test`, run_date 2026-12-05)은 남아 있다 — 실제 수신자의 기록과 섞이지 않는다.
 - 시험 메일에는 관리자가 그날 아침에 이미 받은 기사도 들어 있다(임시 수신자는 지난 발송 기록이 없어서) — 정기 메일은 평소대로 새 기사만 싣는다.
+
+## 7. 후속 — Industry & Business 칸을 작은 카드로 (2026-12-05, 구현됨 · 미배포)
+
+- 사용자가 시험 메일을 보고 지시: "make ◆ Industry & Business 3건 section small card".
+- 변경 = `areas.FOCUS_AREAS` 를 위쪽 네 칸 → **세 칸**(AI Agents · Applied AI · Safety, Security & Policy). 그리는 순서는 그대로라
+  Industry & Business 는 4번째 = 작은 카드 칸 중 맨 위(구역 머리 「짧게 보는 소식」 바로 아래). 5대 기업 큰 발표 예외는 이 칸에도 적용된다.
+- 테스트 3개를 먼저 실패시킨 뒤 수정, 전체 통과. 어림 효과(작은 카드 200자 근사, 18일): 평일 큰 카드 12.5장 → 11.5장 · 읽는 시간 약 1분 감소.
+- 세션 브랜치 `261030-improve-today-briefing` 에 커밋 — **main 병합 · runtime 배포는 사용자 지시 대기**(배포 전 메일은 v76 규칙 그대로).

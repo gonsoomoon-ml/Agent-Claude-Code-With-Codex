@@ -24,7 +24,7 @@ AREAS: tuple[str, ...] = (
     "Industry & Business",
 )
 
-# 메일에 그리는 순서 — 관심 분야(큰 카드 칸) 넷을 위로, 덜 관심 있는 둘을 아래로(2026-12-05 사용자 결정, 백로그 B-001:
+# 메일에 그리는 순서 — 관심 분야를 위로, 덜 관심 있는 칸을 아래로(2026-12-05 사용자 결정, 백로그 B-001:
 # "Safety, Security & Policy is more interested" · "Industry & Business is more interested" · "Models & Releases is small card" ·
 # "Inference & Hardware is less interested"). 카드 밴드와 헤드라인 칸이 같은 순서를 쓴다(2026-10-24 "한 어휘·한 순서" 유지).
 # ★ `AREAS` 의 순서를 바꾸지 않고 따로 두는 이유: 라벨 프롬프트 글자를 그대로 두려고(분야 분류 품질 게이트를 다시 돌리지 않는다).
@@ -38,8 +38,10 @@ BAND_ORDER: tuple[str, ...] = (
 )
 assert set(BAND_ORDER) == set(AREAS) and len(BAND_ORDER) == len(AREAS)
 
-# 깊이 `focus` 의 큰 카드 칸(관심 분야). 나머지(Models & Releases · Inference & Hardware)는 작은 카드 — 예외는 render 참조.
-FOCUS_AREAS: frozenset[str] = frozenset(BAND_ORDER[:4])
+# 깊이 `focus` 의 큰 카드 칸(관심 분야) = 위쪽 세 칸. 나머지(Industry & Business · Models & Releases · Inference & Hardware)는
+# 작은 카드 — 예외는 render 참조. Industry & Business 는 처음엔 큰 카드 칸이었다가, 사용자가 시험 메일을 보고 작은 카드로 바꿨다
+# (2026-12-05 "make ◆ Industry & Business 3건 section small card"). 그리는 순서는 그대로 4번째 — 작은 카드 칸 중 맨 위.
+FOCUS_AREAS: frozenset[str] = frozenset(BAND_ORDER[:3])
 
 _CORE = (
     "Areas (exactly one per article; use the names verbatim):\n"

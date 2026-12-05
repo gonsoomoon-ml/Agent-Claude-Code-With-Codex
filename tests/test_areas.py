@@ -22,5 +22,7 @@ def test_band_order_is_the_display_order_and_areas_stay_for_prompts():
     assert set(areas.BAND_ORDER) == set(areas.AREAS) and len(areas.BAND_ORDER) == len(areas.AREAS)
 
 
-def test_focus_areas_are_the_four_interest_bands_drawn_first():
-    assert areas.FOCUS_AREAS == frozenset(areas.BAND_ORDER[:4])   # 큰 카드 칸 = 위쪽 네 칸, 작은 카드 칸 = Models · Inference
+def test_focus_areas_are_the_three_interest_bands_drawn_first():
+    # 큰 카드 칸 = 위쪽 세 칸. Industry & Business 는 시험 메일을 본 뒤 작은 카드로(2026-12-05 사용자 지시) — 순서는 그대로 4번째
+    assert areas.FOCUS_AREAS == frozenset({"AI Agents", "Applied AI", "Safety, Security & Policy"})
+    assert areas.FOCUS_AREAS == frozenset(areas.BAND_ORDER[:3])   # 큰 카드 칸이 위에 모여 있다(구역 머리가 한 번씩만 나오게)

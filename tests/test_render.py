@@ -436,17 +436,17 @@ def _is_small(out, s):
 
 def test_focus_draws_interest_bands_big_and_the_rest_small():
     out = _sized("focus")
-    assert all(_is_big(out, s) for s in ("ag", "ap", "sf", "ind"))        # 관심 분야 네 칸 = 지금 카드 그대로
-    assert all(_is_small(out, s) for s in ("mr", "ih"))                   # Models · Inference = 제목 + 요약 첫 문장
-    assert out.count("첫 문장만 실음") == 2                                # 작은 카드는 발췌임을 검증줄에 밝힌다
+    assert all(_is_big(out, s) for s in ("ag", "ap", "sf"))               # 관심 분야 세 칸 = 지금 카드 그대로
+    assert all(_is_small(out, s) for s in ("ind", "mr", "ih"))            # Industry · Models · Inference = 제목 + 요약 첫 문장
+    assert out.count("첫 문장만 실음") == 3                                # 작은 카드는 발췌임을 검증줄에 밝힌다
     assert all(f"제목-{s}" in out for s in _SIZED_AREAS) and "요약 6건" in out   # 빠지는 기사는 없다
 
 
 def test_focus_marks_the_two_zones_once_in_order_and_full_has_none():
     out = _sized("focus")
     assert out.count("관심 분야") == 1 and out.count("짧게 보는 소식") == 1
-    assert out.index("관심 분야") < out.index("◆ AI Agents") < out.index("◆ Industry") \
-        < out.index("짧게 보는 소식") < out.index("◆ Models")
+    assert out.index("관심 분야") < out.index("◆ AI Agents") < out.index("◆ Safety") \
+        < out.index("짧게 보는 소식") < out.index("◆ Industry") < out.index("◆ Models")
     full = _sized("full")
     assert "관심 분야" not in full and "짧게 보는 소식" not in full
 
