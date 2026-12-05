@@ -744,3 +744,38 @@ def test_same_article_from_two_sources_in_one_run_yields_one_card(tmp_path):
     store = SourceStore(str(tmp_path / "store"))
     out = run_briefing(SimpleNamespace(), store, [_user("u", ["aws-ml", "anthropic"])], **_dedup_kw())  # _fetch = 소스 무관 같은 기사
     assert out[0].published == 1 and len(out[0].cards) == 1
+
+
+# ── 관심 낮음 소스 · 깊이 focus 배선 (2026-12-05 사용자 결정, 백로그 B-001) ─────────────────────────
+def _focus_labels(cards, secs):
+    """카드 순서 = 카탈로그 순(claude-blog 0~2 → the-decoder 3~5 → hf-blog 6~8)."""
+    lb = [{"n": i, "org": "", "type": "other", "importance": 3, "event": f"e{i}", "area": "Models & Releases"}
+          for i in range(len(cards))]
+    lb[0].update(org="Anthropic", type="launch", importance=4)        # 큰 발표
+    lb[1].update(type="applied", area="AI Agents")                    # AI Agents
+    lb[3].update(type="applied", area="Applied AI")                   # Applied AI
+    lb[4].update(org="OpenAI", type="launch")                         # 큰 발표
+    lb[5].update(org="Google", type="launch")                         # 큰 발표 3번째 — 핵심 밖(상한 2), Models 칸에 남는다
+    lb[6].update(type="applied", area="AI Agents", importance=5)      # Hugging Face — 점수는 가장 높다
+    lb[7].update(area="Safety, Security & Policy")
+    lb[8].update(area="Inference & Hardware")
+    return lb
+
+
+def test_run_briefing_low_interest_source_stays_out_of_top_picks_and_small_in_focus(tmp_path):
+    kw = dict(_top_kw(), draft_fn=lambda source, *_a: DraftCard(
+        source.source_id, source.title, f"{source.title} 첫 문장이다. {source.title} 둘째 문장이다.", "왜중요",
+        (Claim("C1", "ok", "entailment", "core"),)))
+    u = _user("u", ["hf-blog", "claude-blog", "the-decoder"])
+    u.depth = "focus"
+    out = run_briefing(SimpleNamespace(), SourceStore(str(tmp_path / "store")), [u], label_fn=_focus_labels, **kw)
+    email = out[0].email
+    top = email.split("◆ 오늘의 핵심")[1].split("◆ ")[0]
+    assert "hf-blog AI 제목" not in top                                   # 관심 낮음 소스는 핵심 후보가 아니다
+    assert all(t in top for t in ("claude-blog AI 제목 0", "the-decoder AI 제목 1", "claude-blog AI 제목 1"))
+    big = lambda t: f"{t} 둘째 문장이다." in email  # noqa: E731
+    assert big("the-decoder AI 제목 0")                # Applied AI 칸 = 큰 카드
+    assert big("the-decoder AI 제목 2")                # 5대 기업 큰 발표는 Models 칸에서도 큰 카드
+    assert not big("claude-blog AI 제목 2")            # Models 칸의 그 밖 = 작은 카드
+    assert not any(big(f"hf-blog AI 제목 {i}") for i in range(3))   # Hugging Face 는 Agents·Safety 칸에 있어도 작은 카드
+    assert out[0].published == 9                       # 빠지는 카드는 없다

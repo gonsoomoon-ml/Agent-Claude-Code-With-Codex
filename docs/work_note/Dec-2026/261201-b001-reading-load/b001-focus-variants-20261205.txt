@@ -1,0 +1,54 @@
+기간 2026-11-17~2026-12-04 · 18일(평일 14) · 카드 281장
+full: 평일 중앙 16173자 · 약 32분
+
+[A 지금 합의안]
+  큰 카드 153장 · 평균 점수 3.02 · 2 이하 40
+  작은 카드 128장 · 평균 점수 3.02 · 4 이상 31 (5점 5)
+  평일 하루: 큰 10장 + 작은 8장 · 중앙 11274자 · 약 23분 (full 대비 -30%)
+  작은 카드가 되는 4 이상의 분야: {'Safety, Security & Policy': 13, 'Models & Releases': 13, 'Industry & Business': 3, 'Inference & Hardware': 2}
+
+[B A + Safety 칸]
+  큰 카드 187장 · 평균 점수 3.06 · 2 이하 46
+  작은 카드 94장 · 평균 점수 2.93 · 4 이상 18 (5점 3)
+  평일 하루: 큰 12.5장 + 작은 5.5장 · 중앙 13186자 · 약 26분 (full 대비 -18%)
+  작은 카드가 되는 4 이상의 분야: {'Models & Releases': 13, 'Industry & Business': 3, 'Inference & Hardware': 2}
+
+[C B + Hugging Face 작게]
+  큰 카드 179장 · 평균 점수 3.07 · 2 이하 45
+  작은 카드 102장 · 평균 점수 2.92 · 4 이상 18 (5점 3)
+  평일 하루: 큰 11.5장 + 작은 6장 · 중앙 12215자 · 약 24분 (full 대비 -24%)
+  작은 카드가 되는 4 이상의 분야: {'Models & Releases': 13, 'Industry & Business': 3, 'Inference & Hardware': 2}
+
+[D C + Industry 칸]
+  큰 카드 195장 · 평균 점수 3.04 · 2 이하 52
+  작은 카드 86장 · 평균 점수 2.98 · 4 이상 15 (5점 3)
+  평일 하루: 큰 12.5장 + 작은 5장 · 중앙 12647자 · 약 25분 (full 대비 -22%)
+  작은 카드가 되는 4 이상의 분야: {'Models & Releases': 13, 'Inference & Hardware': 2}
+
+[C 에서 작은 카드가 되는 중요도 4 이상 — 전부]
+  11-17 imp 5 [Models & Releases] PyTorch Korea 읽을거리: Qwen, 새로운 구조로 이전보다 토큰과 API 가격을 줄인 2.4T 규모 플래그십 모델 Qwen4-Max 
+  11-18 imp 4 [Models & Releases] The Decoder: Microsoft is replacing outside AI models in its own products
+  11-19 imp 4 [Models & Releases] The Decoder: Google ships Gemini 4 Neon, its fourth new Gemini model in a
+  11-21 imp 4 [Models & Releases] Hugging Face Blog: Welcome Inkling 2 Mini, Cutting-edge Performance for your Lo
+  11-23 imp 4 [Industry & Business] The Decoder: Anthropic's appetite for compute is pushing xAI toward a ren
+  11-23 imp 4 [Models & Releases] The Decoder: Z.ai follows OpenAI into loop transformer territory with its
+  11-24 imp 4 [Models & Releases] PyTorch Korea 읽을거리: Z.ai, 750B 모델의 가운데 28개 층을 두 번 돌리는 루프 트랜스포머 GLM-5.4 출시 (Codin
+  11-25 imp 4 [Inference & Hardware] Anthropic Engineering: Migrating our Messages API to Rust
+  11-25 imp 4 [Models & Releases] The Decoder: PrismML shrinks a 54 GB language model to 5.9 GB by reducing
+  11-25 imp 4 [Models & Releases] PyTorch Korea 읽을거리: MBZUAI, LLM이 행동 시간표를 쓰고 29B 확산 모델이 영상으로 옮기는 오픈 월드 모델 PAN 2 공
+  11-26 imp 4 [Industry & Business] The Decoder: After OpenAI and Anthropic shut the door on their data, a Ch
+  11-26 imp 4 [Industry & Business] The Decoder: US chip-access curbs and anti-distillation measures are repo
+  11-30 imp 4 [Inference & Hardware] The Decoder: Amazon plans to sell its Trainium AI chips directly to outsi
+  12-01 imp 4 [Models & Releases] The Decoder: Nvidia teams up with AI labs and cybersecurity firms to buil
+  12-03 imp 4 [Models & Releases] Hugging Face Blog: Molmo 3: Bringing 3D understanding and grounding to an open 
+  12-04 imp 4 [Models & Releases] The Decoder: Black Forest Labs launches FLUX 3.1 Image with three-second 
+  12-04 imp 5 [Models & Releases] Hugging Face Blog: Welcome Qwen 4: Cutting-edge intelligence on-device
+  12-04 imp 5 [Models & Releases] PyTorch Korea 읽을거리: MiniMax M4 출시: 화웨이 Ascend 950DT에서 서빙하는 2.74T 멀티모달 MoE 모델 (가중
+
+[분야별 18일 합계] 장수 · 평균 · 4 이상 · 2 이하 · 핵심 3
+  AI Agents                     79장 · 평균 2.9 · 4 이상 15 · 2 이하 21 · 핵심 28
+  Applied AI                    41장 · 평균 2.7 · 4 이상  2 · 2 이하 16 · 핵심  4
+  Safety, Security & Policy     43장 · 평균 3.3 · 4 이상 18 · 2 이하  8 · 핵심  5
+  Models & Releases             59장 · 평균 3.4 · 4 이상 26 · 2 이하  8 · 핵심 11
+  Industry & Business           21장 · 평균 2.9 · 4 이상  5 · 2 이하  8 · 핵심  2
+  Inference & Hardware          38장 · 평균 2.8 · 4 이상  3 · 2 이하 11 · 핵심  1

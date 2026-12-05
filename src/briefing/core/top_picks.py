@@ -35,7 +35,7 @@ from __future__ import annotations
 
 import json
 import re
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Collection, Mapping, Sequence
 from typing import TYPE_CHECKING
 
 from . import _debug
@@ -288,14 +288,17 @@ def label_cards(cards: Sequence[GatedCard], label_fn: LabelFn | None,
 
 
 def pick_top(cards: Sequence[GatedCard], labels: Sequence[dict], sections: Sequence[str],
-             k: int = TOP_K) -> tuple[str, ...]:
+             k: int = TOP_K, exclude: Collection[str] = ()) -> tuple[str, ...]:
     """라벨 → 오늘의 핵심 K장의 source_id(표시 순서). PUBLISH 카드의 라벨만 후보(⚠ 는 핵심에 안 올림 — N5).
 
     `sections` 는 전체 카드 기준(라벨 n 과 같은 인덱스). 유효 선택 < k 면 warn 후 ()(앞 K장 대체 금지).
+    `exclude` = 후보에서 빼는 카드의 source_id — 관심 낮음 소스(`Source.low_interest`)의 카드. 빠진 자리는 다음 후보가 채운다
+    (2026-12-05 사용자 결정, 백로그 B-001: Hugging Face 글이 18일 동안 핵심 3 에 3번 — 전부 중요도 3 의 AI Agents 글).
     """
     cards = list(cards)
     secs = list(sections) + [""] * (len(cards) - len(sections))
-    pub = [lb for lb in labels if 0 <= lb["n"] < len(cards) and cards[lb["n"]].decision == "PUBLISH"]
+    pub = [lb for lb in labels if 0 <= lb["n"] < len(cards) and cards[lb["n"]].decision == "PUBLISH"
+           and cards[lb["n"]].card.source_id not in exclude]
     idx = assign_top(pub, secs, k)
     if len(idx) < k:
         _debug.warn("top picks", f"유효 선택 {len(idx)}<{k} (라벨 {len(labels)}/{len(cards)}) → 핵심 칸 생략")
@@ -315,3 +318,13 @@ def areas_of(cards: Sequence[GatedCard], labels: Sequence[dict]) -> dict[str, st
     """라벨 → source_id → 분야(render 의 `card_areas`). 보이는 카드 전부(⚠ 포함)."""
     cards = list(cards)
     return {cards[lb["n"]].card.source_id: lb["area"] for lb in labels if 0 <= lb["n"] < len(cards)}
+
+
+def big_launches_of(cards: Sequence[GatedCard], labels: Sequence[dict]) -> frozenset[str]:
+    """라벨 → 5대 기업 큰 발표(등급 1 — `tier`)인 카드의 source_id(render 의 `big_launches`). 보이는 카드 전부(⚠ 포함).
+
+    깊이 `focus` 는 작은 카드 칸(Models & Releases · Inference & Hardware)에 있어도 이 카드들을 큰 카드로 싣는다 —
+    큰 발표는 사용자 1순위 관심이고 핵심 3 에는 하루 2장·회사당 1장까지만 들어가기 때문이다(백로그 B-001).
+    """
+    cards = list(cards)
+    return frozenset(cards[lb["n"]].card.source_id for lb in labels if 0 <= lb["n"] < len(cards) and tier(lb) == 1)

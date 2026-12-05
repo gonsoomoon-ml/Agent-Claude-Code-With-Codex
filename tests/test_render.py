@@ -398,3 +398,107 @@ def test_no_top_section_without_picks_and_unknown_ids_ignored():
     assert "오늘의 핵심" not in render_email(cards, _user(), None, source_categories=cats)
     out = render_email(cards, _user(), None, source_categories=cats, top_picks=["zz"])
     assert "오늘의 핵심" not in out and "요약 6건" in out          # 모르는 id 는 무시 — 카드 유실 없음
+
+
+# ── 그리는 순서 = 관심 분야 먼저 (2026-12-05 사용자 결정, 백로그 B-001) ─────────────────────────
+def test_bands_and_headline_box_follow_display_order_interest_first():
+    cards = [_gated(source_id=s, headline=f"카드-{s}") for s in ("m", "h", "s", "i")]
+    areas = {"m": "Models & Releases", "h": "Inference & Hardware", "s": "Safety, Security & Policy",
+             "i": "Industry & Business"}
+    out = render_email(cards, _user(), None, card_areas=areas,
+                       headlines=[_hl("모델 소식", area="Models & Releases"), _hl("산업 소식", area="Industry & Business")])
+    assert out.index("◆ Safety") < out.index("◆ Industry") < out.index("◆ Models") < out.index("◆ Inference")
+    box = _box(out)
+    assert box.index("Industry &amp; Business") < box.index("Models &amp; Releases")   # 헤드라인 칸도 같은 순서
+
+
+# ── 깊이 focus · brief = 큰 카드 / 작은 카드 (2026-12-05 사용자 결정, 백로그 B-001) ─────────────────────────
+_SIZED_AREAS = {"ag": "AI Agents", "ap": "Applied AI", "sf": "Safety, Security & Policy", "ind": "Industry & Business",
+                "mr": "Models & Releases", "ih": "Inference & Hardware"}
+
+
+def _sized_cards():
+    return [_gated(source_id=s, headline=f"제목-{s}", summary=f"{s} 첫 문장이다. {s} 둘째 문장이다.", why=f"{s} 해석이다.")
+            for s in _SIZED_AREAS]
+
+
+def _sized(depth, **kw):
+    return render_email(_sized_cards(), _user(depth=depth), None, card_areas=_SIZED_AREAS, **kw)
+
+
+def _is_big(out, s):
+    return f"{s} 둘째 문장이다." in out and f"{s} 해석이다." in out
+
+
+def _is_small(out, s):
+    return f"{s} 첫 문장이다." in out and f"{s} 둘째 문장이다." not in out and f"{s} 해석이다." not in out
+
+
+def test_focus_draws_interest_bands_big_and_the_rest_small():
+    out = _sized("focus")
+    assert all(_is_big(out, s) for s in ("ag", "ap", "sf", "ind"))        # 관심 분야 네 칸 = 지금 카드 그대로
+    assert all(_is_small(out, s) for s in ("mr", "ih"))                   # Models · Inference = 제목 + 요약 첫 문장
+    assert out.count("첫 문장만 실음") == 2                                # 작은 카드는 발췌임을 검증줄에 밝힌다
+    assert all(f"제목-{s}" in out for s in _SIZED_AREAS) and "요약 6건" in out   # 빠지는 기사는 없다
+
+
+def test_focus_marks_the_two_zones_once_in_order_and_full_has_none():
+    out = _sized("focus")
+    assert out.count("관심 분야") == 1 and out.count("짧게 보는 소식") == 1
+    assert out.index("관심 분야") < out.index("◆ AI Agents") < out.index("◆ Industry") \
+        < out.index("짧게 보는 소식") < out.index("◆ Models")
+    full = _sized("full")
+    assert "관심 분야" not in full and "짧게 보는 소식" not in full
+
+
+def test_focus_exceptions_big_launch_stays_big_and_low_interest_goes_small():
+    out = _sized("focus", big_launches={"mr"}, low_interest={"ag"})
+    assert _is_big(out, "mr")        # 5대 기업의 큰 발표는 어느 칸이든 큰 카드
+    assert _is_small(out, "ag")      # 관심 낮음 소스(Hugging Face)는 어느 칸이든 작은 카드
+    both = _sized("focus", big_launches={"ih"}, low_interest={"ih"})
+    assert _is_small(both, "ih")     # 둘 다면 관심 낮음이 이긴다
+
+
+def test_focus_keeps_top_picks_and_unverified_cards_big():
+    out = _sized("focus", top_picks=["mr"], low_interest={"mr"})
+    assert _is_big(out, "mr")        # 오늘의 핵심은 언제나 큰 카드
+    cards = _sized_cards()
+    cards[5] = _gated(decision="QUARANTINE", verdicts=(CertVerdict("C1", "BLOCKED", "ev"),), source_id="ih",
+                      headline="제목-ih", summary="ih 첫 문장이다. ih 둘째 문장이다.", why="ih 해석이다.")
+    out = render_email(cards, _user(depth="focus"), None, card_areas=_SIZED_AREAS)
+    assert _is_big(out, "ih") and "확인하지 못함" in out   # 확인 못 한 카드는 경고 줄이 가려지지 않게 큰 카드
+
+
+def test_brief_keeps_only_top_picks_big_and_draws_no_zone_marks():
+    out = _sized("brief", top_picks=["ag"], big_launches={"mr"})
+    assert _is_big(out, "ag")
+    assert all(_is_small(out, s) for s in ("ap", "sf", "ind", "mr", "ih"))   # 큰 발표 예외도 없다 — 핵심만 큰 카드
+    assert "관심 분야" not in out and "짧게 보는 소식" not in out
+
+
+def test_brief_without_top_picks_keeps_today_shape():
+    """오늘의 핵심이 없는 날(후보 3장 미달) brief 는 줄이지 않는다 — 큰 카드가 한 장도 없는 메일을 막는다
+    (재생 실측 2026-11-29 일요일: 카드 7장 · 핵심 없음 → 전부 작은 카드였다)."""
+    assert _sized("brief") == _sized("full")
+
+
+def test_focus_and_brief_fall_back_to_today_shape_without_area_labels():
+    cards = _sized_cards()
+    full = render_email(cards, _user(depth="full"), None)
+    for depth in ("focus", "brief"):          # 라벨이 없는 날(6장 미만·호출 실패) = 구역을 모르니 줄이지 않는다
+        assert render_email(cards, _user(depth=depth), None, big_launches={"mr"}, low_interest={"ag"}) == full
+
+
+def test_existing_depths_ignore_the_new_inputs():
+    for depth in ("full", "summary", "title-only"):   # 기존 세 값의 메일은 한 글자도 바뀌지 않는다
+        assert _sized(depth, big_launches={"mr"}, low_interest={"ag"}) == _sized(depth)
+
+
+def test_small_card_takes_the_first_korean_sentence_and_falls_back_to_big():
+    def one(summary):
+        card = _gated(source_id="mr", headline="제목-mr", summary=summary, why="mr 해석이다.")
+        return render_email([card], _user(depth="focus"), None, card_areas={"mr": "Models & Releases"})
+    out = one("모델 3.5 를 공개했다. 둘째 문장이다.")
+    assert "모델 3.5 를 공개했다." in out and "둘째 문장이다." not in out          # 소수점에서 끊지 않는다
+    out = one("Researcher said on X (update of Nov. 3) that it works. Second sentence.")
+    assert "Second sentence." in out and "mr 해석이다." in out and "첫 문장만 실음" not in out   # 한국어 문장 끝이 없으면 큰 카드

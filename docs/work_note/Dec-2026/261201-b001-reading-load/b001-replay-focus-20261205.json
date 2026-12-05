@@ -1,0 +1,570 @@
+{
+ "2026-11-17": {
+  "weekday": "Tue",
+  "cards": 21,
+  "low": 0,
+  "top_before": [
+   "Put Gemini to work for you",
+   "AI agents are starting to fill out medical forms and file insurance requests in place of human staff",
+   "How the Claude Code team thinks about verification"
+  ],
+  "top_after": [
+   "Put Gemini to work for you",
+   "AI agents are starting to fill out medical forms and file insurance requests in place of human staff",
+   "How the Claude Code team thinks about verification"
+  ],
+  "top_changed": false,
+  "no_first_sentence": 0,
+  "full": {
+   "chars": 23097,
+   "small": 0,
+   "big": 21
+  },
+  "focus": {
+   "chars": 18678,
+   "small": 5,
+   "big": 16
+  },
+  "brief": {
+   "chars": 8037,
+   "small": 18,
+   "big": 3
+  }
+ },
+ "2026-11-18": {
+  "weekday": "Wed",
+  "cards": 22,
+  "low": 5,
+  "top_before": [
+   "OpenAI, GPT-6.2 Astra와 Sol 출시: Astra 가격 20% 인하, AI 자기 개선 High 등급 첫 출시",
+   "Genie 4 is now available",
+   "Connect Amazon Bedrock AgentCore Gateway to private APIs in a hub-and-spoke network with centralized inspection"
+  ],
+  "top_after": [
+   "OpenAI, GPT-6.2 Astra와 Sol 출시: Astra 가격 20% 인하, AI 자기 개선 High 등급 첫 출시",
+   "Genie 4 is now available",
+   "Connect Amazon Bedrock AgentCore Gateway to private APIs in a hub-and-spoke network with centralized inspection"
+  ],
+  "top_changed": false,
+  "no_first_sentence": 0,
+  "full": {
+   "chars": 23372,
+   "small": 0,
+   "big": 22
+  },
+  "focus": {
+   "chars": 16063,
+   "small": 9,
+   "big": 13
+  },
+  "brief": {
+   "chars": 8692,
+   "small": 19,
+   "big": 3
+  }
+ },
+ "2026-11-19": {
+  "weekday": "Thu",
+  "cards": 19,
+  "low": 0,
+  "top_before": [
+   "Anthropic prices initial public offering",
+   "Introducing Gemini 4 Neon",
+   "Introducing Tool Retrieval in the Gemini API"
+  ],
+  "top_after": [
+   "Anthropic prices initial public offering",
+   "Introducing Gemini 4 Neon",
+   "Introducing Tool Retrieval in the Gemini API"
+  ],
+  "top_changed": false,
+  "no_first_sentence": 0,
+  "full": {
+   "chars": 19953,
+   "small": 0,
+   "big": 19
+  },
+  "focus": {
+   "chars": 17355,
+   "small": 3,
+   "big": 16
+  },
+  "brief": {
+   "chars": 7494,
+   "small": 16,
+   "big": 3
+  }
+ },
+ "2026-11-20": {
+  "weekday": "Fri",
+  "cards": 20,
+  "low": 1,
+  "top_before": [
+   "Anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase additional shares, and closing of concurrent private placement",
+   "Enable AI agents to pay for AWS Marketplace x402 products with Amazon Bedrock AgentCore payments",
+   "Google's Gemini can now run Mac apps and finish desktop chores in the background while you keep working"
+  ],
+  "top_after": [
+   "Anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase additional shares, and closing of concurrent private placement",
+   "Enable AI agents to pay for AWS Marketplace x402 products with Amazon Bedrock AgentCore payments",
+   "Google's Gemini can now run Mac apps and finish desktop chores in the background while you keep working"
+  ],
+  "top_changed": false,
+  "no_first_sentence": 0,
+  "full": {
+   "chars": 22029,
+   "small": 0,
+   "big": 20
+  },
+  "focus": {
+   "chars": 17471,
+   "small": 5,
+   "big": 15
+  },
+  "brief": {
+   "chars": 7682,
+   "small": 17,
+   "big": 3
+  }
+ },
+ "2026-11-21": {
+  "weekday": "Sat",
+  "cards": 14,
+  "low": 1,
+  "top_before": [
+   "Introducing Amazon SageMaker HyperPod Global Inference Gateway: One endpoint across Regions and clusters",
+   "New in AWS Quick: More capable flows, an updated web experience, and agents that work together",
+   "Agent Anomaly Detection: Safeguarding agents across other clouds"
+  ],
+  "top_after": [
+   "Introducing Amazon SageMaker HyperPod Global Inference Gateway: One endpoint across Regions and clusters",
+   "New in AWS Quick: More capable flows, an updated web experience, and agents that work together",
+   "Agent Anomaly Detection: Safeguarding agents across other clouds"
+  ],
+  "top_changed": false,
+  "no_first_sentence": 0,
+  "full": {
+   "chars": 15661,
+   "small": 0,
+   "big": 14
+  },
+  "focus": {
+   "chars": 10646,
+   "small": 6,
+   "big": 8
+  },
+  "brief": {
+   "chars": 6691,
+   "small": 11,
+   "big": 3
+  }
+ },
+ "2026-11-22": {
+  "weekday": "Sun",
+  "cards": 10,
+  "low": 0,
+  "top_before": [
+   "AgentCore CLI로 AI 에이전트 개발부터 배포까지 – Kiro CLI, Claude Code와 함께 쓰는 워크 플로우",
+   "Meta ads is now available in AWS Quick",
+   "[도구 업데이트] receipts 0.2.0: 문서 속 숫자를 한국 공시(DART)와 대조하기"
+  ],
+  "top_after": [
+   "AgentCore CLI로 AI 에이전트 개발부터 배포까지 – Kiro CLI, Claude Code와 함께 쓰는 워크 플로우",
+   "Meta ads is now available in AWS Quick",
+   "[도구 업데이트] receipts 0.2.0: 문서 속 숫자를 한국 공시(DART)와 대조하기"
+  ],
+  "top_changed": false,
+  "no_first_sentence": 0,
+  "full": {
+   "chars": 10396,
+   "small": 0,
+   "big": 10
+  },
+  "focus": {
+   "chars": 8706,
+   "small": 2,
+   "big": 8
+  },
+  "brief": {
+   "chars": 5083,
+   "small": 7,
+   "big": 3
+  }
+ },
+ "2026-11-23": {
+  "weekday": "Mon",
+  "cards": 17,
+  "low": 2,
+  "top_before": [
+   "Finding faster quantum algorithms with agents and formal verification",
+   "OpenAI warns that upcoming AI systems could outpace safety checks and urges rivals to agree on shared limits",
+   "Did the user ask for this? Securing AI agents against intent hijacking with Semantic governance policies"
+  ],
+  "top_after": [
+   "Finding faster quantum algorithms with agents and formal verification",
+   "OpenAI warns that upcoming AI systems could outpace safety checks and urges rivals to agree on shared limits",
+   "Did the user ask for this? Securing AI agents against intent hijacking with Semantic governance policies"
+  ],
+  "top_changed": false,
+  "no_first_sentence": 0,
+  "full": {
+   "chars": 18439,
+   "small": 0,
+   "big": 17
+  },
+  "focus": {
+   "chars": 11801,
+   "small": 8,
+   "big": 9
+  },
+  "brief": {
+   "chars": 6877,
+   "small": 14,
+   "big": 3
+  }
+ },
+ "2026-11-24": {
+  "weekday": "Tue",
+  "cards": 17,
+  "low": 1,
+  "top_before": [
+   "Introducing the Amazon Bedrock Trusted Access API, with Enterprise Frontier Safeguards and Enterprise Data Controls for Claude models",
+   "MCP servers can now ship skills, run tasks, and more with Claude",
+   "AgentCore와 함께 쓰는 Amazon Bedrock Managed Agents, powered by OpenAI"
+  ],
+  "top_after": [
+   "Introducing the Amazon Bedrock Trusted Access API, with Enterprise Frontier Safeguards and Enterprise Data Controls for Claude models",
+   "MCP servers can now ship skills, run tasks, and more with Claude",
+   "AgentCore와 함께 쓰는 Amazon Bedrock Managed Agents, powered by OpenAI"
+  ],
+  "top_changed": false,
+  "no_first_sentence": 0,
+  "full": {
+   "chars": 17030,
+   "small": 0,
+   "big": 17
+  },
+  "focus": {
+   "chars": 13851,
+   "small": 4,
+   "big": 13
+  },
+  "brief": {
+   "chars": 6957,
+   "small": 14,
+   "big": 3
+  }
+ },
+ "2026-11-25": {
+  "weekday": "Wed",
+  "cards": 15,
+  "low": 3,
+  "top_before": [
+   "A practical guide to shipping with Claude Code",
+   "OpenAI wants companies to trust it with sensitive work by promising not to look at their data",
+   "Verifiable Social Reasoning for LLM Assistants"
+  ],
+  "top_after": [
+   "A practical guide to shipping with Claude Code",
+   "OpenAI wants companies to trust it with sensitive work by promising not to look at their data",
+   "Verifiable Social Reasoning for LLM Assistants"
+  ],
+  "top_changed": false,
+  "no_first_sentence": 0,
+  "full": {
+   "chars": 16386,
+   "small": 0,
+   "big": 15
+  },
+  "focus": {
+   "chars": 9880,
+   "small": 7,
+   "big": 8
+  },
+  "brief": {
+   "chars": 6724,
+   "small": 11,
+   "big": 4
+  }
+ },
+ "2026-11-26": {
+  "weekday": "Thu",
+  "cards": 15,
+  "low": 3,
+  "top_before": [
+   "AWS Physical AI Toolchain 소개",
+   "Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems",
+   "실리콘투의 바이브코딩 에셋을 위한 AWS 기반 표준 배포 파이프라인 구축기"
+  ],
+  "top_after": [
+   "AWS Physical AI Toolchain 소개",
+   "실리콘투의 바이브코딩 에셋을 위한 AWS 기반 표준 배포 파이프라인 구축기",
+   "After OpenAI and Anthropic shut the door on their data, a Chinese AI developer is turning to Google and Meta instead"
+  ],
+  "top_changed": true,
+  "no_first_sentence": 0,
+  "full": {
+   "chars": 16789,
+   "small": 0,
+   "big": 15
+  },
+  "focus": {
+   "chars": 10993,
+   "small": 7,
+   "big": 8
+  },
+  "brief": {
+   "chars": 6833,
+   "small": 12,
+   "big": 3
+  }
+ },
+ "2026-11-27": {
+  "weekday": "Fri",
+  "cards": 12,
+  "low": 1,
+  "top_before": [
+   "새로운 Amazon Bedrock AgentCore Runtime(플랫폼 버전 V2) 소개 – 스냅샷 기반 cold start와 탄력 메모리",
+   "fast-anything: 앱 전체 대신 느린 함수만 코딩 에이전트로 Rust로 다시 직성하고 검증하는 도구",
+   "Amazon Bedrock과 AWS Device Farm을 활용한 자연어 테스트케이스 자동 실행 시스템 구축 과정"
+  ],
+  "top_after": [
+   "새로운 Amazon Bedrock AgentCore Runtime(플랫폼 버전 V2) 소개 – 스냅샷 기반 cold start와 탄력 메모리",
+   "fast-anything: 앱 전체 대신 느린 함수만 코딩 에이전트로 Rust로 다시 직성하고 검증하는 도구",
+   "Amazon Bedrock과 AWS Device Farm을 활용한 자연어 테스트케이스 자동 실행 시스템 구축 과정"
+  ],
+  "top_changed": false,
+  "no_first_sentence": 0,
+  "full": {
+   "chars": 12741,
+   "small": 0,
+   "big": 12
+  },
+  "focus": {
+   "chars": 10536,
+   "small": 3,
+   "big": 9
+  },
+  "brief": {
+   "chars": 6156,
+   "small": 9,
+   "big": 3
+  }
+ },
+ "2026-11-28": {
+  "weekday": "Sat",
+  "cards": 8,
+  "low": 0,
+  "top_before": [
+   "Google Deepmind's \"Humanity's First Exam\" shows top AI models still fail simple everyday tasks under repeated runs",
+   "New study casts doubt on how AI companies test the safety systems meant to keep their agents in check",
+   "Code-driven AI illustrations are more useful than images from dedicated image models"
+  ],
+  "top_after": [
+   "Google Deepmind's \"Humanity's First Exam\" shows top AI models still fail simple everyday tasks under repeated runs",
+   "New study casts doubt on how AI companies test the safety systems meant to keep their agents in check",
+   "Code-driven AI illustrations are more useful than images from dedicated image models"
+  ],
+  "top_changed": false,
+  "no_first_sentence": 0,
+  "full": {
+   "chars": 7764,
+   "small": 0,
+   "big": 8
+  },
+  "focus": {
+   "chars": 7770,
+   "small": 0,
+   "big": 8
+  },
+  "brief": {
+   "chars": 4401,
+   "small": 5,
+   "big": 3
+  }
+ },
+ "2026-11-29": {
+  "weekday": "Sun",
+  "cards": 7,
+  "low": 0,
+  "top_before": [],
+  "top_after": [],
+  "top_changed": false,
+  "no_first_sentence": 0,
+  "full": {
+   "chars": 7734,
+   "small": 0,
+   "big": 7
+  },
+  "focus": {
+   "chars": 6106,
+   "small": 2,
+   "big": 5
+  },
+  "brief": {
+   "chars": 7734,
+   "small": 0,
+   "big": 7
+  }
+ },
+ "2026-11-30": {
+  "weekday": "Mon",
+  "cards": 19,
+  "low": 4,
+  "top_before": [
+   "Anthropic pauses frontier model releases and shifts over 100 staff to safety as Amodei pushes for AI legislation",
+   "Amazon starts rolling out AI office tools in December, betting AI will take over most document work",
+   "Designing Custom Evaluation Metrics in ADK for NL2SQL Data Agents"
+  ],
+  "top_after": [
+   "Anthropic pauses frontier model releases and shifts over 100 staff to safety as Amodei pushes for AI legislation",
+   "Amazon starts rolling out AI office tools in December, betting AI will take over most document work",
+   "Designing Custom Evaluation Metrics in ADK for NL2SQL Data Agents"
+  ],
+  "top_changed": false,
+  "no_first_sentence": 1,
+  "full": {
+   "chars": 21264,
+   "small": 0,
+   "big": 19
+  },
+  "focus": {
+   "chars": 16182,
+   "small": 6,
+   "big": 13
+  },
+  "brief": {
+   "chars": 8958,
+   "small": 15,
+   "big": 4
+  }
+ },
+ "2026-12-01": {
+  "weekday": "Tue",
+  "cards": 17,
+  "low": 3,
+  "top_before": [
+   "AWS builds for more ambitious agents",
+   "CellGemma: Predicting cell responses to help accelerate cancer research",
+   "Codex gains browser and desktop control, letting it build and test web apps autonomously"
+  ],
+  "top_after": [
+   "AWS builds for more ambitious agents",
+   "CellGemma: Predicting cell responses to help accelerate cancer research",
+   "Codex gains browser and desktop control, letting it build and test web apps autonomously"
+  ],
+  "top_changed": false,
+  "no_first_sentence": 0,
+  "full": {
+   "chars": 17783,
+   "small": 0,
+   "big": 17
+  },
+  "focus": {
+   "chars": 14617,
+   "small": 4,
+   "big": 13
+  },
+  "brief": {
+   "chars": 6843,
+   "small": 14,
+   "big": 3
+  }
+ },
+ "2026-12-02": {
+  "weekday": "Wed",
+  "cards": 16,
+  "low": 2,
+  "top_before": [
+   "Claude Managed Agents for Amazon Bedrock",
+   "Amazon is building its own faster AI chips while still planning to add two million Nvidia processors by late 2028",
+   "Finding logic bugs without general-purpose bug oracles"
+  ],
+  "top_after": [
+   "Claude Managed Agents for Amazon Bedrock",
+   "Amazon is building its own faster AI chips while still planning to add two million Nvidia processors by late 2028",
+   "Finding logic bugs without general-purpose bug oracles"
+  ],
+  "top_changed": false,
+  "no_first_sentence": 0,
+  "full": {
+   "chars": 17796,
+   "small": 0,
+   "big": 16
+  },
+  "focus": {
+   "chars": 13638,
+   "small": 5,
+   "big": 11
+  },
+  "brief": {
+   "chars": 6627,
+   "small": 13,
+   "big": 3
+  }
+ },
+ "2026-12-03": {
+  "weekday": "Thu",
+  "cards": 18,
+  "low": 3,
+  "top_before": [
+   "Introducing MedGemma 2: Our most capable open model for health AI developers",
+   "Containing AI agents with honeytokens",
+   "Introducing mid-conversation instructions in the Gemini API"
+  ],
+  "top_after": [
+   "Introducing MedGemma 2: Our most capable open model for health AI developers",
+   "Containing AI agents with honeytokens",
+   "Introducing mid-conversation instructions in the Gemini API"
+  ],
+  "top_changed": false,
+  "no_first_sentence": 0,
+  "full": {
+   "chars": 18742,
+   "small": 0,
+   "big": 18
+  },
+  "focus": {
+   "chars": 16039,
+   "small": 3,
+   "big": 15
+  },
+  "brief": {
+   "chars": 7515,
+   "small": 15,
+   "big": 3
+  }
+ },
+ "2026-12-04": {
+  "weekday": "Fri",
+  "cards": 14,
+  "low": 2,
+  "top_before": [
+   "Meta blocks unlabeled AI content from Instagram recommendations as synthetic influencers flood the platform",
+   "Catch token misuse with Agent Anomaly Detection",
+   "Amazon Bedrock AgentCore로 AI-Ready Data 기반 제약산업 GMP 실사와 PQR 대응하기"
+  ],
+  "top_after": [
+   "Meta blocks unlabeled AI content from Instagram recommendations as synthetic influencers flood the platform",
+   "Catch token misuse with Agent Anomaly Detection",
+   "Amazon Bedrock AgentCore로 AI-Ready Data 기반 제약산업 GMP 실사와 PQR 대응하기"
+  ],
+  "top_changed": false,
+  "no_first_sentence": 0,
+  "full": {
+   "chars": 15568,
+   "small": 0,
+   "big": 14
+  },
+  "focus": {
+   "chars": 9611,
+   "small": 7,
+   "big": 7
+  },
+  "brief": {
+   "chars": 6242,
+   "small": 11,
+   "big": 3
+  }
+ }
+}

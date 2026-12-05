@@ -3,9 +3,16 @@
 디자인(`design/ux/email-ux-mockup.md`):
 - 카드 = **요약(검증 대상) → 점선 → 사실들을 엮으면(해석, 시각 구분) → 검증줄**. depth 로 밀도(title-only/summary/full).
 - 검증줄 = **"다른 AI 에이전트가 사실 N건 검증"** (decorrelation 을 평이하게) + `<details>` 근거. 개별 claim 텍스트는 비노출(불변식).
-- 분야(Area) 밴드 = **카드별 주제 라벨**(`card_areas`, 공용 `areas.AREAS` 6칸·순서, 2026-10-24 결정) — 보이는 카드 전부에
-  라벨이 있을 때만 그린다(1장 칸 허용·빈 칸 숨김·칸 안은 입력 순서=카탈로그 순·번호 칸별 리셋). 없거나 불완전하면
-  **평평**(핵심 3 있으면 단일 밴드 `요약 N건`, 없으면 밴드 머리 없음) — 메일 모양은 이 둘뿐, 발행처 밴드는 없다.
+- 분야(Area) 밴드 = **카드별 주제 라벨**(`card_areas`, 공용 6칸 — 이름은 `areas.AREAS`, 그리는 순서는 `areas.BAND_ORDER`) —
+  보이는 카드 전부에 라벨이 있을 때만 그린다(1장 칸 허용·빈 칸 숨김·칸 안은 입력 순서=카탈로그 순·번호 칸별 리셋). 없거나
+  불완전하면 **평평**(핵심 3 있으면 단일 밴드 `요약 N건`, 없으면 밴드 머리 없음) — 메일 모양은 이 둘뿐, 발행처 밴드는 없다.
+- 깊이 `focus` · `brief`(2026-12-05 사용자 결정, 백로그 B-001 — 평일 메일 약 32분 분량을 줄인다): 카드에 **두 크기**.
+  큰 카드 = 위의 카드 그대로, 작은 카드 = 제목 + 요약 첫 문장 + 출처줄 + 검증줄("첫 문장만 실음"). 기사는 하나도 빠지지 않는다.
+  · `focus`: 오늘의 핵심 + 관심 분야 칸(`areas.FOCUS_AREAS`) + 5대 기업 큰 발표(`big_launches`)가 큰 카드. 관심 낮음 소스
+    (`low_interest`)는 핵심 밖이면 어느 칸이든 작은 카드(둘 다면 관심 낮음이 이긴다). 구역 머리 「관심 분야」·「짧게 보는 소식」.
+  · `brief`: 오늘의 핵심만 큰 카드. 구역 머리 없음. 핵심이 없는 날(후보 3장 미달)은 줄이지 않는다 — 큰 카드 0장 메일 방지.
+  · 언제나 큰 카드 = ⚠ 카드(경고 줄이 가려지면 안 된다) · 첫 문장을 못 자른 카드. 분야 라벨이 없는 날(평평)은 줄이지 않는다.
+  · 기존 값(full/summary/title-only)의 동작은 그대로 — 웹 폼·프로필 검증은 아직 새 값을 모른다(2단계에서 교체).
 - 출처 집계 줄 = `출처 · {category} {n} · …`(카탈로그 순, 0 생략, 핵심 3·⚠ 포함) — `source_categories` 는 이제 이 줄 전용.
 - PUBLISH 카드 + QUARANTINE 카드(⚠ 확인 못 함 표시, N5) · 0건이면 폴백. 순수 함수(LLM·AWS 불필요), 이메일 클라이언트용 인라인 CSS.
   격리 카드도 싣는 이유(2026-10-18 사용자 결정): 법률·금융·보안이 아닌 비중요 브리핑이라 빼는 쪽이 손해다
@@ -15,13 +22,14 @@ from __future__ import annotations
 
 import datetime
 import html
-from collections.abc import Mapping, Sequence
+import re
+from collections.abc import Collection, Mapping, Sequence
 from urllib.parse import urlparse
 
 from .config import Settings, UserConfig
 from .gate import GatedCard
 from .lenses import lens_label
-from .areas import AREAS
+from .areas import AREAS, BAND_ORDER, FOCUS_AREAS
 from .retrieval import sources as src
 from .retrieval.headlines import Headline
 from .stores.source_store import SourceStore
@@ -104,11 +112,12 @@ def _source_line(store: SourceStore | None, source_id: str) -> str:
     return f'<p style="{_MONO};font-size:12px;color:{_META};margin:2px 0 8px">{meta}</p>'
 
 
-def _trust_line(card: GatedCard) -> str:
+def _trust_line(card: GatedCard, note: str = "") -> str:
     """검증줄 — 펼침 없는 정직한 한 줄(ii). 확인 N + (미확인 M) + (제외 K) 집계만.
 
     아침 스캔용 glance 신호 — per-claim 감사는 안 넣는다(대부분 안 펼침 + 모닝 calm).
     더 깊이는 카드의 '원문 →' 링크 / 주간 'Withheld-and-Why' 다이제스트(후속)로. 개별 claim 텍스트 비노출.
+    note: 검증된 카드의 줄 끝에 붙이는 한마디 — 작은 카드가 "첫 문장만 실음"을 밝힌다(건수는 요약 전체 기준이라서).
     """
     n = {k: sum(1 for v in card.verdicts if v.verdict == k) for k in ("VERIFIED", "DEMOTED", "BLOCKED")}
     if card.decision == "QUARANTINE":
@@ -124,6 +133,8 @@ def _trust_line(card: GatedCard) -> str:
         bits.append(f"미확인 {n['DEMOTED']}건")
     if n["BLOCKED"]:
         bits.append(f"제외 {n['BLOCKED']}건")  # F4 이전 캐시 카드(PUBLISH + BLOCKED 잔존)용 — 새 카드는 BLOCKED 가 남으면 QUARANTINE(⚠)
+    if note:
+        bits.append(note)
     color = _AMBER if (n["DEMOTED"] or n["BLOCKED"]) else _OK
     return f'<p style="font-size:12px;color:{color};margin:8px 0 0">{" · ".join(bits)}</p>'
 
@@ -160,6 +171,46 @@ def _card_html(card: GatedCard, store: SourceStore | None, *, depth: str, lens: 
     return "\n".join(p for p in parts if p)
 
 
+# 한국어 문장 끝 = 한글 음절 + 마침표 + (공백 | 글 끝). 소수점("3.5")과 영문 약어("Nov.")에서는 끊지 않는다.
+# 실측(2026-12-01, 11-30 발송분 12건): 11건이 그대로 읽히는 첫 문장, 1건(영문 요약 "…(update of Nov.")만 실패 —
+# 문장 끝을 `[.!?]` 로 잡았을 때의 일이라 한글 음절을 요구한다.
+_KO_SENTENCE_END = re.compile(r"[가-힣]\.(?=\s|$)")
+_SIZED_DEPTHS = ("focus", "brief")   # 작은 카드가 생기는 깊이(그 밖의 값은 전부 큰 카드 — 기존 동작)
+_SMALL_NOTE = "첫 문장만 실음"
+
+
+def _first_sentence(summary: str) -> str:
+    """요약의 첫 문장(마침표 포함). 한국어 문장 끝을 못 찾으면 "" — 호출자는 그 카드를 큰 카드로 싣는다(잘린 문장 방지)."""
+    text = (summary or "").strip()
+    m = _KO_SENTENCE_END.search(text)
+    return text[: m.end()] if m else ""
+
+
+def _card_small_html(card: GatedCard, store: SourceStore | None, *, rank: int, first: str) -> str:
+    """작은 카드 — 제목 · 요약 첫 문장 · 출처줄(원문 링크) · 검증줄. 해석 단락은 싣지 않는다(깊이 focus·brief).
+
+    첫 문장은 검증된 요약의 일부다 — 검증줄의 건수는 요약 전체 기준이라 "첫 문장만 실음"을 덧붙여 발췌임을 밝힌다.
+    제목은 큰 카드(19px)보다 작게(16px) — 한눈에 무게가 다르게 보이게.
+    """
+    c = card.card
+    rank_html = f'<span style="{_MONO};color:{_CORAL};font-weight:700">{rank:02d}</span>  ' if rank else ""
+    parts = [
+        f'<h2 style="font-size:16px;margin:14px 0 2px">{rank_html}{html.escape(c.headline)}</h2>',
+        f'<p style="margin:0">{html.escape(first)}</p>',
+        _source_line(store, c.source_id),
+        _trust_line(card, note=_SMALL_NOTE),
+    ]
+    return "\n".join(p for p in parts if p)
+
+
+def _zone(label: str) -> str:
+    """구역 머리(깊이 focus) — 큰 카드 칸들과 작은 카드 칸들의 경계. 밴드(◆ 20px)보다 가볍게: 굵은 선 + mono 12px."""
+    return (
+        f'<p style="{_MONO};font-size:12px;color:{_META};letter-spacing:0.06em;margin:26px 0 0;'
+        f'border-top:2px solid {_RULE};padding-top:8px">{html.escape(label)}</p>'
+    )
+
+
 def _band(category: str, count: int) -> str:
     """분야(Area) 밴드 — 이름(700) + mono 건수. 20px = 기사 제목(h2 19px) 위·브리핑 제목(h1 22px) 아래(위계, 2026-10-25)."""
     return (
@@ -178,8 +229,8 @@ def _headlines_html(headlines: Sequence[Headline]) -> str:
     """헤드라인 칸 — 제목·링크 전용 소스(본문 미수집). 메일 맨 위(오늘의 핵심 3 위), 검증 카드와 상자로 구분한다.
 
     원제목을 그대로 싣는다(재작성·요약 없음). http(s) 가 아닌 링크는 버린다(javascript: 등).
-    매체가 하나면 칸 제목에 한 번만 쓰고, 여럿일 때만 줄마다 붙인다. 모든 줄에 분야가 있으면 AREAS 순서의
-    소제목으로 나누고(빈 분야 숨김, 분야 안은 선별 순서), 하나라도 없으면 소제목 없이 한 목록. 지역(국내/해외)은 표시하지 않는다.
+    매체가 하나면 칸 제목에 한 번만 쓰고, 여럿일 때만 줄마다 붙인다. 모든 줄에 분야가 있으면 `BAND_ORDER`(카드 밴드와
+    같은 순서)의 소제목으로 나누고(빈 분야 숨김, 분야 안은 선별 순서), 하나라도 없으면 소제목 없이 한 목록. 지역(국내/해외)은 표시하지 않는다.
     """
     ok = _valid_headlines(headlines)
     if not ok:
@@ -198,9 +249,9 @@ def _headlines_html(headlines: Sequence[Headline]) -> str:
         # 글자 크기·행간은 지정하지 않는다 — 요약 문단(`<p style="margin:0">`)과 같은 상속 = 본문과 동일 크기(2026-10-25 사용자 요청)
         return f'<ul style="margin:4px 0 0;padding-left:18px">{items}</ul>'
 
-    if all(h.area in AREAS for h in ok):   # 분야 순서 고정(공용 6칸) — 빈 분야는 소제목째 숨김
+    if all(h.area in AREAS for h in ok):   # 분야 순서 고정(공용 6칸, 그리는 순서) — 빈 분야는 소제목째 숨김
         body = ""
-        for area in AREAS:
+        for area in BAND_ORDER:
             rows = [h for h in ok if h.area == area]
             if rows:
                 body += (f'<p style="font-size:12px;font-weight:700;color:{_META};margin:8px 0 0">'
@@ -243,17 +294,22 @@ def render_email(
     headlines: Sequence[Headline] = (),
     top_picks: Sequence[str] = (),
     card_areas: Mapping[str, str] | None = None,
+    big_launches: Collection[str] = (),
+    low_interest: Collection[str] = (),
 ) -> str:
     """PUBLISH 카드 + QUARANTINE 카드(⚠ 확인 못 함 표시) → 검증 명세서 HTML 이메일.
 
     source_categories: source_id → 카탈로그 category — **출처 집계 줄 전용**(밴드 키 아님, 2026-10-24).
-    card_areas: source_id → 분야(areas.AREAS). 보이는 카드 **전부**에 유효한 분야가 있을 때만 분야 밴드(AREAS 순,
+    card_areas: source_id → 분야(areas.AREAS). 보이는 카드 **전부**에 유효한 분야가 있을 때만 분야 밴드(`BAND_ORDER` 순,
       빈 칸 숨김, 1장 칸 허용, 칸 안은 입력 순서 유지, 번호 칸별 리셋). 없거나 한 장이라도 빠지면 평평 폴백 —
       핵심 3 이 있으면 나머지를 단일 밴드 `요약 N건`(전역 번호)으로, 없으면 밴드 머리 없이. 발행처 밴드로는 돌아가지 않는다.
     today: 헤더 날짜(없으면 생략). 0건이면 폴백.
     headlines: 제목·링크 전용 소스의 헤드라인 — 맨 위 별도 상자(아침에 먼저 훑는 칸, 핵심 3 위). 카드가 0건이면 싣지 않는다(헤드라인만으론 브리핑 아님).
     top_picks: 오늘의 핵심 3 으로 올릴 카드의 source_id(순서 = 판정 순서). 맨 앞 칸에 싣고 원래 분야 밴드에서는 뺀다
       (중복 없음). 모르는 id 는 무시. 핵심 칸이 있으면 나머지는 분야가 하나여도 밴드로 구분한다.
+    big_launches: 5대 기업 큰 발표인 카드의 source_id — 깊이 `focus` 에서 작은 카드 칸에 있어도 큰 카드로 싣는다.
+    low_interest: 관심 낮음 소스에서 나온 카드의 source_id — 깊이 `focus` 에서 어느 칸이든 작은 카드(핵심에 든 것만 큰 카드).
+      두 인자는 깊이 `focus`·`brief` 가 아니면 쓰지 않는다(기존 값의 메일은 그대로) — 규칙은 모듈 머리말.
     """
     # 검증 카드 + 격리 카드(⚠ 표시, N5) — 순서는 파이프라인이 준 그대로(분야·핵심 3 규칙은 아래에서 같게 적용)
     shown = [c for c in cards if c.decision in ("PUBLISH", "QUARANTINE")]
@@ -299,9 +355,6 @@ def render_email(
         subtitle += f'<p style="{_MONO};font-size:12px;color:{_META};margin:2px 0 0">{tally}</p>'
     coral_rule = f'<div style="border-top:2px solid {_CORAL};margin:10px 0 4px"></div>'
 
-    def _cards(members: Sequence[GatedCard]) -> str:
-        return "\n".join(_card_html(g, store, depth=depth, lens=lens, rank=i) for i, g in enumerate(members, 1))
-
     # ── 오늘의 핵심 3: 판정 순서대로 맨 앞 칸, 원래 밴드에서는 뺀다. 부제("요약 N건")는 발행 카드 전체 기준(핵심 포함) ──
     by_sid: dict[str, GatedCard] = {}
     for g in shown:
@@ -310,16 +363,48 @@ def render_email(
     top = [by_sid[sid] for sid in dict.fromkeys(top_picks) if sid in by_sid]
     top_ids = {g.card.source_id for g in top}
     rest = [g for g in shown if g.card.source_id not in top_ids]
-    top_html = (_band("오늘의 핵심", len(top)) + "\n" + _cards(top)) if top else ""
 
-    # 밴드 = 남은 카드의 분야(AREAS 순서) — 카드가 전부 핵심으로 올라간 분야는 0건 밴드를 그리지 않는다. 칸 안 순서는
-    # 입력 순서 그대로(파이프라인이 카탈로그 순으로 준다 — 공식 채널 먼저·보도 뒤·AWS 맨 위). 정렬하지 않는다.
+    # ── 카드 크기(깊이 focus·brief): 분야 밴드를 그리는 날에만 — 구역을 모르면(평평 폴백) 줄이지 않는다.
+    #    brief 는 오늘의 핵심이 있는 날에만: 핵심이 없으면 큰 카드가 한 장도 없는 메일이 된다(재생 실측 11-29 일요일 7장). ──
+    sized = depth in _SIZED_DEPTHS and areas_ok and (depth != "brief" or bool(top))
+
+    def _big(g: GatedCard) -> bool:
+        if not sized or g.decision == "QUARANTINE":   # ⚠ 카드는 경고 줄이 가려지지 않게 언제나 큰 카드
+            return True
+        if depth == "brief":                          # brief = 오늘의 핵심만 큰 카드(핵심은 _cards(top=True) 가 처리)
+            return False
+        sid = g.card.source_id
+        if sid in low_interest:                       # 관심 낮음 소스가 큰 발표·관심 분야보다 먼저(사용자 결정)
+            return False
+        return sid in big_launches or areas[sid] in FOCUS_AREAS
+
+    def _cards(members: Sequence[GatedCard], top: bool = False) -> str:
+        out = []
+        for i, g in enumerate(members, 1):
+            first = "" if (top or _big(g)) else _first_sentence(g.card.summary)
+            out.append(_card_small_html(g, store, rank=i, first=first) if first
+                       else _card_html(g, store, depth=depth, lens=lens, rank=i))   # 첫 문장을 못 자르면 큰 카드
+        return "\n".join(out)
+
+    top_html = (_band("오늘의 핵심", len(top)) + "\n" + _cards(top, top=True)) if top else ""
+
+    # 밴드 = 남은 카드의 분야(`BAND_ORDER` — 관심 분야 먼저) — 카드가 전부 핵심으로 올라간 분야는 0건 밴드를 그리지 않는다.
+    # 칸 안 순서는 입력 순서 그대로(파이프라인이 카탈로그 순으로 준다 — 공식 채널 먼저·보도 뒤·AWS 맨 위). 정렬하지 않는다.
+    # 깊이 focus 는 큰 카드 칸과 작은 카드 칸 사이에 구역 머리를 한 번씩 그린다(칸이 없는 구역은 머리도 없다).
     if areas_ok:
-        body = "\n".join(
-            _band(a, len(members)) + "\n" + _cards(members)
-            for a in AREAS
-            if (members := [g for g in rest if areas[g.card.source_id] == a])
-        )
+        chunks: list[str] = []
+        zone = ""
+        for a in BAND_ORDER:
+            members = [g for g in rest if areas[g.card.source_id] == a]
+            if not members:
+                continue
+            if sized and depth == "focus":
+                z = "관심 분야" if a in FOCUS_AREAS else "짧게 보는 소식"
+                if z != zone:
+                    chunks.append(_zone(z))
+                    zone = z
+            chunks.append(_band(a, len(members)) + "\n" + _cards(members))
+        body = "\n".join(chunks)
     elif top:   # 폴백 + 핵심 3: 나머지를 한 덩어리로("요약" = 부제·인장의 어휘; "소식"은 헤드라인과 겹쳐 모호 — 2026-10-18)
         body = _band("요약", len(rest)) + "\n" + _cards(rest)
     else:       # 폴백 + 핵심 없음: 밴드 머리 없이 평평(전역 번호)
@@ -336,5 +421,5 @@ def render_email(
         f"원문에서 확인하지 못한 사실이 있는 요약에는 ⚠ 표시를 붙입니다.{heads_note}</p>"
         f'<p style="margin:0">다음 브리핑 내일 {int(send_hour):02d}:00 · 관점 바꾸기 · 구독 해지</p></div>'
     )
-    # 순서: 헤드라인 칸 → 오늘의 핵심 3 → 분야 밴드(AREAS 순) 또는 평평(2026-10-24 결정; 발행처 섹션은 2026-10-24 까지)
+    # 순서: 헤드라인 칸 → 오늘의 핵심 3 → 분야 밴드(`BAND_ORDER` 순) 또는 평평(2026-10-24 결정; 발행처 섹션은 2026-10-24 까지)
     return _WRAP + header + subtitle + coral_rule + heads_html + top_html + body + footer + "</div>"

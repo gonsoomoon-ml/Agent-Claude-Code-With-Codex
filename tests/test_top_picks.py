@@ -16,6 +16,7 @@ from briefing.core.top_picks import (
     _parse_labels,
     areas_of,
     assign_top,
+    big_launches_of,
     big_org,
     label_cards,
     labels_complete,
@@ -285,3 +286,26 @@ def test_label_cards_distribution_log_keeps_every_card(capsys):
     err = capsys.readouterr().err
     line = next(ln for ln in err.splitlines() if "areas 라벨" in ln)
     assert "제목-s24-" in line and "제목-s01-" in line                 # 첫 장도 마지막 장도 로그에 남는다
+
+
+# ── 관심 낮음 소스 제외 · 5대 기업 큰 발표 목록 (2026-12-05 사용자 결정, 백로그 B-001) ─────────────────────────
+def test_pick_top_excludes_given_sources_and_takes_the_next_candidate():
+    cards, secs = _cards(6), ["A", "B", "C", "D", "E", "F"]
+    labels = [_lb(0, type_="applied", importance=5), _lb(1, type_="applied", importance=4),
+              _lb(2, type_="applied", importance=3), _lb(3, type_="applied", importance=3, area="Applied AI"),
+              _lb(4), _lb(5)]
+    assert pick_top(cards, labels, secs) == ("s1", "s2", "s3")
+    assert pick_top(cards, labels, secs, exclude={"s1"}) == ("s2", "s3", "s4")   # 빠진 자리는 다음 후보가 채운다
+
+
+def test_pick_top_exclusion_can_leave_fewer_than_k_and_drops_the_section(capsys):
+    cards = _cards(3)
+    assert pick_top(cards, [_lb(0), _lb(1), _lb(2)], ["A", "B", "C"], exclude={"s1"}) == ()   # 3장 미달 = 핵심 칸 생략(기존 원칙)
+    assert "핵심 칸 생략" in capsys.readouterr().err
+
+
+def test_big_launches_of_lists_big_org_announcements_only():
+    cards = [_g("a"), _g("b"), _g("c"), _g("q", "QUARANTINE")]
+    labels = [_lb(0, org="Anthropic", type_="launch"), _lb(1, org="Mistral", type_="launch"),
+              _lb(2, org="Google", type_="policy"), _lb(3, org="OpenAI", type_="launch")]
+    assert big_launches_of(cards, labels) == frozenset({"a", "c", "q"})   # 5대 기업의 launch·policy 만(등급 1)

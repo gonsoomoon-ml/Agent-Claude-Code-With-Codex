@@ -5,7 +5,10 @@
 같은 이름·같은 순서를 쓰고, 빈 칸은 숨긴다. 축은 **주제(무엇에 관한 글인가) 하나** — 장르(발표·가이드·사례·보도)는
 발행처가 76% 결정하므로 묶는 기준에서 뺐다(7일 132편 손분류, `docs/work_note/Oct-2026/261024-Reorder-Content/classify-7d.md`).
 
-- `AREAS`: 영문 이름이 정본(2026-10-18 원칙 — 한국어판·영어판 공통 키). 순서 = 메일 소제목·밴드 순서.
+- `AREAS`: 영문 이름이 정본(2026-10-18 원칙 — 한국어판·영어판 공통 키). **라벨 프롬프트가 읽는 이름 목록** — 순서를 바꾸면
+  프롬프트 글자가 바뀐다(카드 라벨·헤드라인 분류가 `", ".join(AREAS)` 를 쓴다 → 골든 게이트 재실행 대상).
+- `BAND_ORDER`: 메일에 **그리는** 순서(카드 밴드·헤드라인 칸 소제목). 2026-12-05 사용자 결정(백로그 B-001): 관심 분야를 위로.
+- `FOCUS_AREAS`: 깊이 `focus` 에서 큰 카드(지금 카드 그대로)로 싣는 칸 = 관심 분야. 나머지 칸은 작은 카드(제목 + 요약 첫 문장).
 - `AREA_DEFINITIONS`: 카드 라벨 프롬프트용 정의 + 우선 규칙(스펙 §4.1·§4.2). 라벨은 이 목록과 **정확 일치**해야 한다.
 - `AREA_DEFINITIONS_HEADLINES`: 제목만 보는 헤드라인 분류용 변형(스펙 §4.3 — 칩·데이터센터 *기술* 뉴스는
   Inference & Hardware, *돈* 뉴스는 Industry & Business; 연구 뉴스는 주제로).
@@ -20,6 +23,23 @@ AREAS: tuple[str, ...] = (
     "Safety, Security & Policy",
     "Industry & Business",
 )
+
+# 메일에 그리는 순서 — 관심 분야(큰 카드 칸) 넷을 위로, 덜 관심 있는 둘을 아래로(2026-12-05 사용자 결정, 백로그 B-001:
+# "Safety, Security & Policy is more interested" · "Industry & Business is more interested" · "Models & Releases is small card" ·
+# "Inference & Hardware is less interested"). 카드 밴드와 헤드라인 칸이 같은 순서를 쓴다(2026-10-24 "한 어휘·한 순서" 유지).
+# ★ `AREAS` 의 순서를 바꾸지 않고 따로 두는 이유: 라벨 프롬프트 글자를 그대로 두려고(분야 분류 품질 게이트를 다시 돌리지 않는다).
+BAND_ORDER: tuple[str, ...] = (
+    "AI Agents",
+    "Applied AI",
+    "Safety, Security & Policy",
+    "Industry & Business",
+    "Models & Releases",
+    "Inference & Hardware",
+)
+assert set(BAND_ORDER) == set(AREAS) and len(BAND_ORDER) == len(AREAS)
+
+# 깊이 `focus` 의 큰 카드 칸(관심 분야). 나머지(Models & Releases · Inference & Hardware)는 작은 카드 — 예외는 render 참조.
+FOCUS_AREAS: frozenset[str] = frozenset(BAND_ORDER[:4])
 
 _CORE = (
     "Areas (exactly one per article; use the names verbatim):\n"

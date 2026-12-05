@@ -30,7 +30,7 @@ from .lenses import DEFAULT_LENS, resolve_lens
 from .stores.ledger import Ledger
 from .stores.source_store import SourceStore
 from .stores.usage import UsageRecorder
-from .top_picks import LabelFn, areas_of, label_cards, pick_top
+from .top_picks import LabelFn, areas_of, big_launches_of, label_cards, pick_top
 
 # 사실층 합성 사용자 — author 는 user 의 lens·skill_md 만 본다: general + 무skill = 공통 사실층.
 # (id 는 로그 식별용일 뿐 프롬프트에 안 들어감; gate/certifier 는 원래 user-blind.)
@@ -112,6 +112,8 @@ def run_briefing(
         t0 = time.monotonic()
         # (frozen, category) 쌍 — category 는 출처 카탈로그 Source.category (분야 그룹 키)
         fs_cat = [(fs, s.category) for s in src.resolve_sources(u.sources) for fs in by_key.get(s.key, [])]
+        # 관심 낮음 소스(`Source.low_interest`)의 동결본 — 카드로 만든 뒤 핵심 3 후보에서 빼고, 깊이 focus 에서 작은 카드로 싣는다
+        low_fs = {fs.source_id for s in src.resolve_sources(u.sources) if s.low_interest for fs in by_key.get(s.key, [])}
         # ★ cross-day 발행 dedup — "사용자당 기사 1회". 신원 = 해시·URL·(매체,제목) 키 3종(article_identity):
         #   원문 수정(해시 변경)·slug 변경(URL 변경)에도 같은 기사로 본다. 과거 기사 메타는 source-store join.
         #   의미론 3결정(PUBLISH 만 · strictly-earlier · run_date 빈값이면 off)은 published_keys 가 보존.
@@ -145,6 +147,7 @@ def run_briefing(
         #   *브리핑 전체*를 무너뜨리지 않게 각 카드를 개별 try 로 감싼다 — 실패 카드만 드롭하고 나머지는 발행.
         #   (fs↔category 를 카드와 *묶어서* 유지 → 카드 드롭 시 positional zip 오정렬 방지.)
         produced: list[tuple[GatedCard, str]] = []
+        low_ids: set[str] = set()   # 관심 낮음 소스에서 나온 *카드의* source_id(render·pick_top 은 카드 기준으로 찾는다)
         for fs, cat in survivors:
             try:
                 g = _process(fs, u, settings, store, card_cache, ledger, run_date,
@@ -154,6 +157,8 @@ def run_briefing(
                 _debug.warn("pipeline card", f"{u.id}/{fs.source_id}: {type(e).__name__}: {e}")
                 continue            # silent drop 아님 — 위 warn 로 관측 가능(빈-발송 알림은 별도 계층)
             produced.append((g, cat))
+            if fs.source_id in low_fs:
+                low_ids.add(g.card.source_id)
         if deduped:  # non-silent — 무엇이/몇 건 빠졌나 기록(curate filter 와 동형)
             _debug.dprint("pipeline dedup", f"{u.id}: 이전 발행 {deduped}건 제외(ledger)", "yellow")
         cards = tuple(g for g, _ in produced)
@@ -161,8 +166,10 @@ def run_briefing(
         source_categories = {g.card.source_id: cat for g, cat in produced}
         # 라벨 1회 → 핵심 3(PUBLISH 만) + 분야 맵(⚠ 포함). 6장 미만·미주입·재시도 뒤 실패 = None → 핵심 칸 없음 + 평평(render 폴백).
         labels = label_cards(cards, label_fn, label_memo, source_categories)
-        top = pick_top(cards, labels, [source_categories.get(g.card.source_id, "") for g in cards]) if labels else ()
+        top = pick_top(cards, labels, [source_categories.get(g.card.source_id, "") for g in cards],
+                       exclude=low_ids) if labels else ()   # 관심 낮음 소스는 핵심 후보가 아니다(2026-12-05, B-001)
         card_areas = areas_of(cards, labels) if labels else None
+        big_launches = big_launches_of(cards, labels) if labels else frozenset()   # 깊이 focus 의 큰 카드 예외
         out.append(
             UserBriefing(
                 user_id=u.id,
@@ -171,7 +178,7 @@ def run_briefing(
                 email=render.render_email(
                     cards, u, settings, store, source_categories=source_categories, today=today,
                     headlines=[h for s in src.resolve_sources(u.sources) for h in headlines.get(s.key, [])],
-                    top_picks=top, card_areas=card_areas,
+                    top_picks=top, card_areas=card_areas, big_launches=big_launches, low_interest=low_ids,
                 ),
                 published=sum(1 for c in cards if c.decision == "PUBLISH"),
                 quarantined=sum(1 for c in cards if c.decision == "QUARANTINE"),

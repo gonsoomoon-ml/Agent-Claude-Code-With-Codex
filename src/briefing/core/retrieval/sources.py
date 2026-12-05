@@ -56,6 +56,9 @@ class Source:
     #                                     `{접두}{slug}` **한 단계** 페이지만 후보가 되고 page_type 관문을 면제한다(날짜 창·exclude_paths·
     #                                     신원 dedup 은 그대로). 2026-11-15: Anthropic 은 모델 출시 글을 `/news/` 가 아니라 사이트 최상위에
     #                                     og:type=website 로 올려 Opus 5.5·Sonnet 5.5·Haiku 5.5·Fable 5.2 출시 글이 한 번도 수집되지 않았다
+    low_interest: bool = False  # True = 관심 낮음 소스 — 수집·요약·발행은 그대로, **보여 주는 무게만** 낮춘다: 오늘의 핵심 후보에서
+    #                             빼고(top_picks.pick_top), 깊이 `focus` 에서는 어느 칸이든 작은 카드(render). 2026-12-05 사용자 결정
+    #                             (백로그 B-001: "usually, huggingface.co media is less interested") — 18일 31장 · 핵심 3 에 3번
 
 
 _KINDS = frozenset({"rss", "html", "auto", "sitemap"})
@@ -111,6 +114,9 @@ def _load_catalog(path: Path = _CATALOG_PATH) -> tuple[Source, ...]:
         xp = e.get("extra_article_prefixes", [])   # '/' 하나뿐인 접두는 최상위 페이지 전부(허브 포함)를 기사로 만든다 — 거부
         if not isinstance(xp, list) or any(not isinstance(p, str) or not p.startswith("/") or len(p) < 2 for p in xp):
             raise ValueError(f"catalog[{i}] '{e['key']}': extra_article_prefixes 는 '/' 로 시작하는 경로 접두 목록 (got {xp!r})")
+        li = e.get("low_interest", False)
+        if not isinstance(li, bool):  # 'yes' 같은 문자열이 조용히 True 가 되면 그 소스가 핵심 후보에서 말없이 빠진다
+            raise ValueError(f"catalog[{i}] '{e['key']}': low_interest 는 true|false (got {li!r})")
         out.append(
             Source(
                 key=e["key"],
@@ -131,6 +137,7 @@ def _load_catalog(path: Path = _CATALOG_PATH) -> tuple[Source, ...]:
                 page_type=pt,
                 listing_urls=tuple(lu),
                 extra_article_prefixes=tuple(xp),
+                low_interest=li,
             )
         )
     return tuple(out)

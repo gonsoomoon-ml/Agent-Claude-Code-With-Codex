@@ -905,3 +905,14 @@ def test_catalog_anthropic_takes_root_level_launch_posts():
     by = {s.key: s for s in CATALOG}
     assert by["anthropic"].extra_article_prefixes == ("/claude-",)
     assert all(s.extra_article_prefixes == () for k, s in by.items() if k != "anthropic")   # opt-in 은 Anthropic News 뿐
+
+
+# ── 관심 낮음 소스 (2026-12-05 사용자 결정, 백로그 B-001) ─────────────────────────
+def test_catalog_marks_only_hugging_face_as_low_interest():
+    """관심 낮음 = 오늘의 핵심 후보에서 빼고, 깊이 `focus` 에서는 어느 칸이든 작은 카드. 수집·발행은 그대로."""
+    assert [s.key for s in CATALOG if s.low_interest] == ["hf-blog"]
+
+
+def test_catalog_rejects_non_bool_low_interest():
+    with pytest.raises(ValueError):   # 'yes' 같은 문자열이 조용히 True 가 되지 않게(headlines_only 와 같은 이유)
+        _load_catalog(_yaml("- {key: x, name: X, url: u, kind: rss, lang: en, category: C, low_interest: 'yes'}"))

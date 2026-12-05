@@ -1,0 +1,58 @@
+구역                           11-28 Sat   | 11-29 Sun   | 11-30 Mon   | 12-01 Tue   | 12-02 Wed   | 12-03 Thu   | 12-04 Fri  
+오늘의 핵심                       3 1 4       | -           | 4 3 3       | 5 4 4       | 4 4 3       | 4 4 3       | 3 3 3      
+AI Agents                    1           | -           | 2 3 2 2     | 4 3 3 3 2   | 3 3 3       | 3 2 2       | 2          
+Applied AI                   -           | 3 2 3       | 2           | 3 3 3       | 3           | 3 2 3       | -          
+Models & Releases            2           | -           | 3 3         | 4           | 4* 2 4* 3   | 4 2         | 3 4 3 5 5  
+Inference & Hardware         -           | 3           | 3 4 2 2     | -           | 3* 3        | 3           | 3 3        
+Safety, Security & Policy    3 2         | 4 3         | 2 4 2* 5 3  | 4* 4 3      | 2 2* 2      | 2 3 4 3     | 3 4 3      
+Industry & Business          2           | 3           | -           | 3 3         | -           | 1 2         | -          
+
+[요약] 7일 합계
+  오늘의 핵심                        18장 · 평균 3.4 · 4 이상  9 · 2 이하  1
+  AI Agents                     17장 · 평균 2.5 · 4 이상  1 · 2 이하  8
+  Applied AI                    11장 · 평균 2.7 · 4 이상  0 · 2 이하  3
+  Models & Releases             15장 · 평균 3.4 · 4 이상  7 · 2 이하  3
+  Inference & Hardware          10장 · 평균 2.9 · 4 이상  1 · 2 이하  2
+  Safety, Security & Policy     22장 · 평균 3.0 · 4 이상  7 · 2 이하  7
+  Industry & Business            6장 · 평균 2.3 · 4 이상  0 · 2 이하  3
+  큰 카드   52장 · 평균 3.0 · 4 이상 13 · 2 이하 14
+  작은 카드  47장 · 평균 3.0 · 4 이상 12 · 2 이하 13
+  날짜별 큰/작은 카드 수: 11-28 4/4, 11-29 3/4, 11-30 9/10, 12-01 12/5, 12-02 11/5, 12-03 9/9, 12-04 4/10
+
+[작은 카드가 되는 중요도 4 이상]
+  11-29 imp 4 [Safety, Security & Policy] The Decoder: An expert cryptography panel is preparing a statement as signs m
+  11-30 imp 4 [Inference & Hardware] The Decoder: Amazon plans to sell its Trainium AI chips directly to outside d
+  11-30 imp 4 [Safety, Security & Policy] Anthropic Research: Finding and fixing an 18-year-old vulnerability in server firmwa
+  11-30 imp 5 [Safety, Security & Policy] The Decoder: Anthropic pauses frontier model releases and shifts over 100 sta
+  12-01 imp 4 [Models & Releases] The Decoder: Nvidia teams up with AI labs and cybersecurity firms to build it
+  12-01 imp 4 [Safety, Security & Policy] The Decoder: OpenAI warns an AI encryption breakthrough could melt the intern
+  12-03 imp 4 [Models & Releases] Hugging Face Blog: Molmo 3: Bringing 3D understanding and grounding to an open visi
+  12-03 imp 4 [Safety, Security & Policy] The Decoder: NSA, CISA, and ONCD warn of AI risks to current encryption syste
+  12-04 imp 4 [Models & Releases] The Decoder: Black Forest Labs launches FLUX 3.1 Image with three-second 1-me
+  12-04 imp 5 [Models & Releases] Hugging Face Blog: Welcome Qwen 4: Cutting-edge intelligence on-device
+  12-04 imp 5 [Models & Releases] PyTorch Korea 읽을거리: MiniMax M4 출시: 화웨이 Ascend 950DT에서 서빙하는 2.74T 멀티모달 MoE 모델 (가중치는 공
+  12-04 imp 4 [Safety, Security & Policy] Anthropic Research: Measuring model capabilities for pacing the frontier
+
+[큰 카드로 남는 중요도 2 이하]
+  11-28 imp 1 [핵심] PyTorch Korea 읽을거리: Inkworks: 기계의 작동 주기를 한 단계씩 멈춰 보는 3D 도면 페이지를 만드는 에이전트 스킬
+  11-28 imp 1 [AI Agents] PyTorch Korea 읽을거리: shrink-anything: 내 테스트가 통과할 때만 죽은 코드와 안 쓰는 의존성을 지우는 정리 도구
+  11-29 imp 2 [Applied AI] The Decoder: Amateur astronomers use OpenAI Codex to spot possible new exopla
+  11-30 imp 2 [AI Agents] Google Cloud AI & ML: Designing Custom Evaluation Metrics in ADK for NL2SQL Data Agent
+  11-30 imp 2 [AI Agents] PyTorch Korea 읽을거리: smolvm: 로컬에서 AI 에이전트를 자체 커널 마이크로VM에 격리하고 실행 중인 상태 그대로 분기하는 런타임
+  11-30 imp 2 [AI Agents] PyTorch Korea 읽을거리: unkernel: 실제 Linux 커널을 브라우저 및 Cloudflare Workers에서 부팅하는 프로젝트 (fe
+  11-30 imp 2 [Applied AI] Google Research: Bringing climate risk into focus with GenFocal
+  11-30 imp 2 [Safety, Security & Policy] Google AI (The Keyword): We're rolling out a new model training control for Search Servic
+  12-01 imp 2 [AI Agents] PyTorch Korea 읽을거리: PPHTML-BD: PPT를 HTML로 바꿔도 밤티나서, HTML을 PPT에 쑤셔 넣었습니다 (VBA 매크로로 We
+  12-02 imp 2 [Safety, Security & Policy] Google Cloud AI & ML: Google achieves approval for NATO restricted workloads across cl
+  12-03 imp 2 [AI Agents] PyTorch Korea 읽을거리: Motifcode: 국산 오픈 웨이트 모델 Motif-3의 도구 호출 특성에 맞춰 만든 터미널 코딩 에이전트
+  12-03 imp 2 [AI Agents] PyTorch Korea 읽을거리: macOS 샌드박스 정책을 저장하면 실행 중인 프로세스도 바뀔까?
+  12-03 imp 2 [Applied AI] Google Cloud AI & ML: Prescribing innovation: Lessons from Myralis’ AI journey with Co
+  12-04 imp 2 [AI Agents] Google Cloud AI & ML: Add a knowledge and context layer to Gemini with the Neo4j Agent
+
+[예외로 큰 카드가 되는 5대 기업 큰 발표(아래쪽 네 칸)]
+  11-30 imp 2 [Safety, Security & Policy] Google AI (The Keyword): We're rolling out a new model training control for Search Servic
+  12-01 imp 4 [Safety, Security & Policy] AWS AI News: AWS is making a higher standard of security possible
+  12-02 imp 4 [Models & Releases] Claude Blog: New ways to build with Claude on AWS
+  12-02 imp 4 [Models & Releases] The Decoder: Google launches real-time audio models Gemini 4 Live and Gemini 
+  12-02 imp 3 [Inference & Hardware] Claude Blog: Run Claude on premises via AWS AI Factories
+  12-02 imp 2 [Safety, Security & Policy] Google Cloud AI & ML: Google achieves approval for NATO restricted workloads across cl
