@@ -67,4 +67,5 @@ aws logs filter-log-events --region us-east-1 --log-group-name /aws/bedrock-agen
 - 테스트 3개를 먼저 실패시킨 뒤 수정, 전체 통과. 어림 효과(작은 카드 200자 근사, 18일): 평일 큰 카드 12.5장 → 11.5장 · 읽는 시간 약 1분 감소.
 - 사용자 지시("yes")로 main `4ff0989` 병합 · push → runtime **v77** READY(12:48Z) · dispatch Lambda `BRIEFING_DRY_RUN=0` · smoke 7명 통과 · 수신자 7명 깊이 `focus` 그대로.
 - 병합된 코드로 12-03 발송분을 다시 그려 확인(발송 없음): Industry & Business 2건이 「짧게 보는 소식」 구역의 작은 카드 · 그날 큰 카드 12장 + 작은 카드 6장.
-- 시험 메일은 다시 보내지 않았다 — 첫 정기 run(§4)의 메일이 v77 규칙으로 나간다. §4 의 확인 항목에 "Industry & Business 칸이 작은 카드"를 더한다.
+- **v77 시험 발송**(사용자 요청, 12:53Z 접수 → 12:55Z 기록): 임시 수신자 `tmp-b001-focus-test2`(관리자 주소로만 · 접수 직후 행 삭제) — sent · 발행 17 · 격리 0 · 47초 · $0.22. 로그 = 핵심 3 선정 1줄 · 분야 6칸(Agents 3 · Applied AI 1 · Models 6 · Inference 2 · Safety 2 · Industry 3) · 카드 실패 0 · 백그라운드 오류 0.
+- 첫 정기 run(§4)의 확인 항목에 "Industry & Business 칸이 작은 카드"를 더한다.

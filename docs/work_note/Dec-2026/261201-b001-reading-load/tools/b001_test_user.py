@@ -24,7 +24,9 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("action", choices=("create", "delete", "show"))
     ap.add_argument("--depth", default="focus")
+    ap.add_argument("--id", default=TMP_ID, help="임시 user_id — 같은 날 두 번째 시험은 새 이름으로(발송 기록이 날짜별로 한 번만 보내게 막는다)")
     a = ap.parse_args(argv)
+    assert a.id.startswith("tmp-"), "임시 user_id 는 tmp- 로 시작해야 한다(실제 수신자 행을 건드리지 않게)"
     load_settings()   # .env → os.environ
     admin = os.environ.get("WEEKLY_ADMIN_USER_ID", "")
     assert admin, "WEEKLY_ADMIN_USER_ID 가 필요하다"
@@ -33,16 +35,16 @@ def main(argv=None) -> int:
     if a.action == "create":
         src = table.get_item(Key={"user_id": admin}).get("Item")
         assert src, "관리자 행을 찾지 못했다"
-        item = {**src, "user_id": TMP_ID, "depth": a.depth}
+        item = {**src, "user_id": a.id, "depth": a.depth}
         table.put_item(Item=item, ConditionExpression="attribute_not_exists(user_id)")   # 이미 있으면 실패(덮어쓰지 않는다)
-        print(f"만듦: {TMP_ID} · depth={item['depth']} · lens={item.get('lens')} · send_hour={item.get('send_hour')} "
+        print(f"만듦: {a.id} · depth={item['depth']} · lens={item.get('lens')} · send_hour={item.get('send_hour')} "
               f"· timezone={item.get('timezone')} · 소스 {len(item.get('sources', []))}개 · 수신 = 관리자 주소")
     elif a.action == "delete":
-        table.delete_item(Key={"user_id": TMP_ID}, ConditionExpression="attribute_exists(user_id)")
-        print(f"지움: {TMP_ID}")
+        table.delete_item(Key={"user_id": a.id}, ConditionExpression="attribute_exists(user_id)")
+        print(f"지움: {a.id}")
     else:
-        it = table.get_item(Key={"user_id": TMP_ID}).get("Item")
-        print(f"{TMP_ID}: " + (f"있음 · depth={it.get('depth')}" if it else "없음"))
+        it = table.get_item(Key={"user_id": a.id}).get("Item")
+        print(f"{a.id}: " + (f"있음 · depth={it.get('depth')}" if it else "없음"))
     return 0
 
 
