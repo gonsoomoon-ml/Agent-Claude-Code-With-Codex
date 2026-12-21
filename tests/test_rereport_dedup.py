@@ -237,6 +237,123 @@ def test_drop_rereports_same_site_skips_candidate_without_source():
     assert set(out) == {"B"} and out["B"][0] is _A1
 
 
+# ── 회사 도메인 묶음(2026-12-01, 백로그 B-014) — 재보도가 원문 사이트 대신 같은 회사의 다른 도메인을 링크한 경우 ──
+# 회사는 도메인을 여러 개 쓴다(Claude Blog = claude.com · 데모 = claude.ai / deepmind.google · aistudio.google.com ·
+# cloud.google.com). 같은 회사 도메인이면 같은 사이트로 보고 판정 후보에 올린다 — 단 원문 당일 · 전날 기사만.
+# company_hosts = {호스트: 전날에 보낸 기사 source_id}(published_keys 의 company_hosts). 7일 색인(recent_hosts)은
+# 같은 호스트 쌍에만 쓴다.
+_DEMO_PAGE = "claude.ai/artifact/abc"   # 원문(_A1 = claude.com/a)과 호스트는 다르지만 같은 회사(Anthropic) 도메인
+
+
+def test_site_of_groups_company_domains():
+    from briefing.core.rereport_dedup import site_of
+    assert site_of("claude.ai") == site_of("claude.com") == site_of("docs.anthropic.com") == site_of("claude.dev")
+    assert site_of("deepmind.google") == site_of("aistudio.google.com") == site_of("developers.googleblog.com")
+    assert site_of("claude.com") != site_of("deepmind.google")
+
+
+def test_site_of_leaves_other_hosts_alone():
+    """회사 도메인이 아니면 호스트 그대로 — 이름이 비슷한 호스트나 영상 사이트(youtube.com)를 회사로 묶지 않는다."""
+    from briefing.core.rereport_dedup import site_of
+    for host in ("the-decoder.com", "openai.com", "notclaude.com", "notgoogle.com", "claude.com.example.org",
+                 "google.example.org", "youtube.com"):
+        assert site_of(host) == host
+
+
+def test_hook_kind_names_how_a_pair_was_linked():
+    from briefing.core.rereport_dedup import hook_kind
+    assert hook_kind(_A1, ("claude.com/a",)) == "link"                       # A 주소를 정확히 링크
+    assert hook_kind(_A1, (_PRODUCT_PAGE, _DEMO_PAGE)) == "site"             # A 와 같은 호스트의 다른 페이지
+    assert hook_kind(_A1, (_DEMO_PAGE, "x.com/someone/status/1")) == "company"   # 호스트는 다르고 같은 회사 도메인
+
+
+def test_drop_rereports_company_domain_previous_day_pair():
+    b = _fs("B", "https://the-decoder.com/b")
+    out = _run([(b, "News & Media")], {"B": (_DEMO_PAGE,)}, recent_hosts={}, company_hosts={"claude.com": ["A1"]},
+               past=[_A1])
+    assert out == {"B": (_A1, RereportVerdict(True, "r"))}
+
+
+def test_drop_rereports_company_domain_ignores_articles_older_than_the_previous_day():
+    """이틀 넘게 지난 기사는 7일 색인에만 있다 — 같은 회사의 다른 도메인을 링크한 글과는 비교하지 않는다.
+    실측: 7일로 두면 후보 460쌍에 같은 발표 3쌍, 당일 · 전날이면 115쌍에 같은 3쌍(판정자의 드문 오답에 노출되는 호출만 는다)."""
+    b = _fs("B", "https://the-decoder.com/b")
+    j = _judge()
+    out = _run([(b, "News & Media")], {"B": (_DEMO_PAGE,)}, recent_hosts={"claude.com": ["A1"]}, company_hosts={},
+               past=[_A1], judge=j)
+    assert out == {} and j.calls == []
+
+
+def test_drop_rereports_company_domain_same_day_pair():
+    a = _fs("A", "https://deepmind.google/blog/neon", media="Google DeepMind")
+    b = _fs("B", "https://the-decoder.com/b")
+    out = _run([(a, "Google"), (b, "News & Media")], {"B": ("aistudio.google.com/prompts/new",)}, recent_hosts={},
+               company_hosts={})
+    assert set(out) == {"B"} and out["B"][0] is a
+
+
+def test_drop_rereports_company_domain_is_off_without_company_hosts():
+    a = _fs("A", "https://deepmind.google/blog/neon", media="Google DeepMind")
+    b = _fs("B", "https://the-decoder.com/b")
+    j = _judge()
+    out = _run([(a, "Google"), (b, "News & Media")], {"B": ("aistudio.google.com/prompts/new",)}, recent_hosts={},
+               judge=j)
+    assert out == {} and j.calls == []
+
+
+def test_drop_rereports_company_domain_asks_about_every_host_of_the_company():
+    """한 회사의 여러 도메인에 흩어진 전날 기사가 모두 후보다 — 링크한 도메인과 원문 도메인이 달라도 찾는다."""
+    news = _fs("A4", "https://www.anthropic.com/news/n", media="Anthropic News")
+    b = _fs("B", "https://the-decoder.com/b")
+
+    def j(a_text, _b_text):
+        return RereportVerdict(a_text == "text-A4", "r")
+    out = _run([(b, "News & Media")], {"B": (_DEMO_PAGE,)}, recent_hosts={},
+               company_hosts={"claude.com": ["A1"], "anthropic.com": ["A4"]}, past=[_A1, news], judge=j)
+    assert set(out) == {"B"} and out["B"][0] is news
+
+
+def test_drop_rereports_same_host_pair_keeps_the_seven_day_window_on_company_sites():
+    """회사 도메인이어도 같은 호스트의 다른 페이지를 링크한 쌍은 예전처럼 7일 색인으로 찾는다(전날 색인이 비어도)."""
+    b = _fs("B", "https://the-decoder.com/b")
+    out = _run([(b, "News & Media")], {"B": (_PRODUCT_PAGE, _DEMO_PAGE)}, recent_hosts={"claude.com": ["A1"]},
+               company_hosts={}, past=[_A1])
+    assert out == {"B": (_A1, RereportVerdict(True, "r"))}
+
+
+def test_drop_rereports_company_domain_does_not_join_other_companies():
+    """다른 회사 도메인 · 회사 도메인이 아닌 링크(youtube.com 포함)로는 후보가 생기지 않는다."""
+    a = _fs("A", "https://deepmind.google/blog/neon", media="Google DeepMind")
+    b = _fs("B", "https://the-decoder.com/b")
+    j = _judge()
+    out = _run([(a, "Google"), (b, "News & Media")],
+               {"B": (_DEMO_PAGE, "openai.com/index/x", "youtube.com/watch?v=1")}, recent_hosts={}, company_hosts={},
+               judge=j)
+    assert out == {} and j.calls == []
+
+
+def test_drop_rereports_company_domain_never_asks_about_first_party_b():
+    """같은 회사의 다른 글(안내서 · 후속 글)은 이 경로로 판정자에게 가지 않는다 — 통과한 글이 2차 매체일 때만 본다."""
+    guide = _fs("G", "https://claude.dev/blog/guide", media="Claude Developer Blog")
+    j = _judge()
+    out = _run([(guide, "Anthropic")], {"G": (_DEMO_PAGE,)}, recent_hosts={}, company_hosts={"claude.com": ["A1"]},
+               past=[_A1], judge=j)
+    assert out == {} and j.calls == []
+
+
+def test_company_domains_cover_catalog_sources_of_those_companies():
+    """Anthropic · Google 분야 소스의 수집 주소는 분야마다 한 묶음이어야 한다 — 새 도메인의 소스를 넣고 회사 도메인
+    목록을 고치지 않으면 그 소스의 원문은 묶음 밖에 남는다(재보도가 다른 도메인을 링크하면 못 잡는다)."""
+    from urllib.parse import urlparse
+
+    from briefing.core.rereport_dedup import site_of
+    from briefing.core.retrieval.sources import CATALOG
+    sites = {cat: {site_of((urlparse(s.url).hostname or "").removeprefix("www.")) for s in CATALOG if s.category == cat}
+             for cat in ("Anthropic", "Google")}
+    assert all(len(v) == 1 for v in sites.values()), sites
+    assert sites["Anthropic"] != sites["Google"]
+
+
 def test_same_site_categories_are_catalog_categories():
     """분야 이름이 카탈로그에서 바뀌면 같은 사이트 판정이 조용히 꺼진다 — 이름이 어긋나면 여기서 잡는다."""
     from briefing.core.rereport_dedup import SAME_SITE_B_CATEGORIES

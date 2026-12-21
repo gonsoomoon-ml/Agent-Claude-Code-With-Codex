@@ -1,0 +1,48 @@
+user=445814b8… model=global.anthropic.claude-haiku-5-5 rows=2676
+2026-10-21: 생존자 21 · 인용 키 있는 기사 18 · 판정 36(같은 사이트 21 · 회사 도메인 12) · 제외 2
+2026-10-22: 생존자 23 · 인용 키 있는 기사 20 · 판정 28(같은 사이트 26 · 회사 도메인 0) · 제외 2
+2026-10-23: 생존자 24 · 인용 키 있는 기사 23 · 판정 26(같은 사이트 16 · 회사 도메인 7) · 제외 2
+2026-10-24: 생존자 7 · 인용 키 있는 기사 5 · 판정 42(같은 사이트 39 · 회사 도메인 3) · 제외 0
+2026-10-25: 생존자 9 · 인용 키 있는 기사 6 · 판정 30(같은 사이트 30 · 회사 도메인 0) · 제외 0
+2026-10-26: 생존자 18 · 인용 키 있는 기사 15 · 판정 26(같은 사이트 24 · 회사 도메인 0) · 제외 1
+2026-10-27: 생존자 23 · 인용 키 있는 기사 21 · 판정 24(같은 사이트 17 · 회사 도메인 5) · 제외 2
+
+2026-10-21 KEEP LINK PyTorch Korea 읽을 'gitai: 한 브랜치에 몰린 코딩 에이전트들의 변경을 서버가 대신 rebase해 반영하는 Git 서버 (A'
+                ← Anthropic Engine 'Redesigning source control at Anthropic'
+                  B's main subject is gitai, a separate open-source Git server project released by an independent developer, and it cites Anthropic's Scion po
+2026-10-21 DROP LINK The Decoder      'Claude Science tackles deadly scorpion stings by designing p'
+                ← Anthropic Resear 'How Claude designed protein binders against scorpion neu'
+                  Article B's main news is the same scorpion-neurotoxin protein binder campaign announced in Article A, summarized with some added details and
+2026-10-21 DROP LINK The Decoder      'Google Cloud now offers OpenAI models alongside Gemini and C'
+                ← Google Cloud AI  'Google Cloud expands model choice and flexibility, bring'
+                  Article B's main news is the same announcement, Google Cloud adding OpenAI's GPT-6 models to its model garden, with added commentary and con
+2026-10-22 DROP LINK PyTorch Korea 읽을 '다음 주 출시되는 PyTorch 2.15부터 Mac GPU 지원 강화: MPS 백엔드의 FP8 지원 및 Mo'
+                ← Hugging Face Blo 'MPS in PyTorch 2.15'
+                  B is a Korean write-up of the same PyTorch 2.15 MPS announcement from A (translation plus added context, benchmarks, and commentary), so its
+2026-10-22 DROP LINK The Decoder      "Anthropic takes on Grok Bot, Meta's Muse, and OpenAI's Dots "
+                ← Claude Blog 'Introducing Claude Duet'
+                  Article B's main news is Anthropic's Claude Duet research preview, the same announcement covered in Article A, with added context, competito
+2026-10-23 DROP LINK PyTorch Korea 읽을 'AWS, Trainium을 CUDA처럼 PyTorch 장치로 쓰는 네이티브 백엔드 TorchNeuron 공개'
+                ← Hugging Face Blo 'TorchNeuron: running HF models on AWS Trainium is easier'
+                  Article B is a Korean write-up of the same TorchNeuron announcement as Article A (the Hugging Face/TorchNeuron release), adding summaries, c
+2026-10-23 KEEP LINK PyTorch Korea 읽을 'AAIF에 Agent Skills, Open Responses, OpenEnv, OpenSandbox 합류해'
+                ← Anthropic News 'Donating Agent Skills to the Agentic AI Foundation'
+                  Article B's main news is the AAIF announcement of four new projects, with Agent Skills being one of four equal items, so A (Anthropic's Agen
+2026-10-23 DROP LINK The Decoder      'Anthropic says its unreleased model is both more capable and'
+                ← Anthropic Resear 'An alignment assessment of the UK AISI cybertesting inci'
+                  B summarizes Article A's analysis of the Mythos 5 CTF incident and its replay results comparing newer models, which is the same announcement
+2026-10-26 DROP LINK PyTorch Korea 읽을 'Anthropic, Agent Skills 표준을 AAIF에 기증: SKILL.md는 그대로, 배포와 보안은'
+                ← Anthropic News 'Donating Agent Skills to the Agentic AI Foundation'
+                  Article B is a Korean write-up whose main news is the same announcement in A (donating Agent Skills to AAIF), with added analysis, quotes, a
+2026-10-26 KEEP LINK Google AI (The K 'Our newest AI Quest: Mapping the human brain'
+                ← Google Research 'A connectomics milestone: Mapping the complete male frui'
+                  Article B's main subject is the launch of the AI Quests educational game "Polar Peaks"; the male fruit fly connectome from Article A is ment
+2026-10-27 DROP LINK PyTorch Korea 읽을 'ThinkingBox-Training 공개: DB 상태 채점 시 강화 학습 보상으로 매번 성공하는 과제 수를'
+                ← Hugging Face Blo 'Turning Database Grading into RL Rewards: Post-Training '
+                  Article B is a Korean translation/summary of Article A's ThinkingBox-Training announcement and results, adding reactions and comparisons, so
+2026-10-27 DROP LINK The Decoder      "Google Deepmind's Genie 4 puts a modern spin on agent design"
+                ← Google DeepMind 'Genie 4: A new generation of world simulation'
+                  B is a news write-up whose main subject is the Genie 4 announcement from A, summarizing its features, limitations, and availability with add
+
+판정한 쌍 212(정확히 링크 12 · 같은 사이트 173 · 회사 도메인 27) · 제외 9(정확히 링크 9 · 같은 사이트 0 · 회사 도메인 0)
+PASS

@@ -1,0 +1,38 @@
+
+◆ 오늘의 핵심 3건
+   [큰 ] 01 Introducing MedGemma 2: Our most capable open model for health AI developers
+   [큰 ] 02 Containing AI agents with honeytokens
+   [큰 ] 03 Introducing mid-conversation instructions in the Gemini API
+
+──── 관심 분야 ────
+
+◆ AI Agents 3건
+   [큰 ] 01 Bringing Google Antigravity to Your Eclipse IDE!
+   [큰 ] 02 Motifcode: 국산 오픈 웨이트 모델 Motif-3의 도구 호출 특성에 맞춰 만든 터미널 코딩 에이전트
+   [큰 ] 03 macOS 샌드박스 정책을 저장하면 실행 중인 프로세스도 바뀔까?
+
+◆ Applied AI 2건
+   [큰 ] 01 Understanding the business value of Claude Code
+   [큰 ] 02 Prescribing innovation: Lessons from Myralis’ AI journey with Cortex Framework
+
+◆ Safety, Security & Policy 4건
+   [큰 ] 01 Looking back on the 2026 midterms
+   [큰 ] 02 Leading AI models are becoming increasingly difficult to monitor
+   [큰 ] 03 NSA, CISA, and ONCD warn of AI risks to current encryption systems
+   [큰 ] 04 OpenAI says newer models are getting better at spotting tests and tailoring their a
+
+◆ Industry & Business 2건
+   [큰 ] 01 3 Gemini holiday trends — and prompts to try
+   [큰 ] 02 Famed hacker George Hotz admits AI is now smarter than he is, six months after call
+
+──── 짧게 보는 소식 ────
+
+◆ Models & Releases 3건
+   [작은] 01 Molmo 3: Bringing 3D understanding and grounding to an open vision-language model
+   [작은] 02 Voice Code Bench joins the Open ASR Leaderboard
+   [큰 ] 03 CellGemma: Google DeepMind가 공개한, Gemma 4 E4B 기반 세포 반응 예측 모델
+
+◆ Inference & Hardware 1건
+   [작은] 01 VisionPsy2: Pushing the Sub-1B Frontier for On-Device VLMs
+
+합계: 큰 카드 15장 · 작은 카드 3장

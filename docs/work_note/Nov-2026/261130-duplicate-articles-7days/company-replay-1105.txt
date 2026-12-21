@@ -1,0 +1,12 @@
+user=445814b8… model=global.anthropic.claude-haiku-5-5 rows=2676
+2026-11-05: 생존자 15 · 인용 키 있는 기사 14 · 판정 4(같은 사이트 1 · 회사 도메인 2) · 제외 2
+
+2026-11-05 DROP LINK PyTorch Korea 읽을 '특정 프레임워크에서 모델이 버그없이 동작하는지를 확인하기 위한 Transformers 모델 통합 계약(MIC'
+                ← Hugging Face Blo 'Transformers Model Integration Contracts'
+                  Article B is a Korean write-up that covers the same Model Integration Contracts announcement/blog post as A, translating it and adding extra
+2026-11-05 DROP ORG The Decoder      "Google's Gemini Omni 1.2 Flash stretches AI video clips to 1"
+                ← Google Cloud AI  'Gemini Omni 1.2 Flash: Fast, cost-effective, and reliabl'
+                  Article B is a write-up of the same Gemini Omni 1.2 Flash general availability announcement as A, adding some details and framing rather tha
+
+판정한 쌍 4(정확히 링크 1 · 같은 사이트 1 · 회사 도메인 2) · 제외 2(정확히 링크 1 · 같은 사이트 0 · 회사 도메인 1)
+PASS

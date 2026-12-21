@@ -1,0 +1,70 @@
+
+================ Z.ai GLM-5.4 ================
+
+--- 발송 2026-11-23 · The Decoder · 6273자 · 수집 2026-11-23T15:13
+    제목: Z.ai follows OpenAI into loop transformer territory with its new 750B flagship model
+    주소: https://the-decoder.com/z-ai-follows-openai-into-loop-transformer-territory-with-its-new-750b-flagship-model/
+    본문 속 주소 0개: []
+    본문 앞: Z.ai follows OpenAI into loop transformer territory with its new 750B flagship model Key Points - Z.ai has introduced GLM-5.4, a 750-billion-parameter model that runs 28 layers twice to increase computational depth without adding parameters. - Dedicated control gates, a shared token cache, and sparse attention keep memory and compute costs from rising sharply. - According to Z.ai, GLM-5.4 can use code to generate videos, games, and CAD models. The model is available on Z.ai's platforms, with its weights set to follow. Z.ai is moving its flagship model to a loop architecture that runs some of i
+
+--- 발송 2026-11-24 · PyTorch Korea 읽을거리 · 10278자 · 수집 2026-11-24
+    제목: Z.ai, 750B 모델의 가운데 28개 층을 두 번 돌리는 루프 트랜스포머 GLM-5.4 출시 (Coding Plan 사용자에게 먼저 제공)
+    주소: https://discuss.pytorch.kr/t/z-ai-750b-28-glm-5-4-coding-plan/12632
+    본문 속 주소 1개: ['https://api.z.ai/api/anthropic']
+    본문 앞: 핵심 요약 - Z.ai가 GLM-5.4 소개 블로그에서 루프 트랜스포머(Loop Transformer) 구조로 만든 첫 플래그십 모델 GLM-5.4를 발표했습니다. 약 750B 규모 GLM-5 베이스 모델의 가운데 28개 층을 같은 가중치로 두 번 돌리며, 처음부터 학습하지 않고 사전 학습된 베이스 모델을 이어 학습해 바꿨습니다. - 11월 24일 현재 GLM Coding Plan, ZCode, Z.ai Chat에서 쓸 수 있고 API와 가중치는 아직입니다. GLM-5.4 공식 문서에 따르면 Model API는 보안 평가가 끝난 뒤 열립니다. 또한, 블로그에서 모델 가중치는 공개 예정이지만, 안전 보강을 마친 뒤 공개할 계획이라고 밝혔습니다. - 블로그와 공식 문서에서 공개된 정량 근거는 두 가지입니다: 하나는 30B 모델에서 루프 유무만 바꾼 대조 실험이고(AIME25 19.17 → 30.42), 다른 하나는 공식 문서에만 실린 승률 그림입니다(GLM-5.3 상대 승 51.1%, 패 23.1%). - 다만, "2T~3T 파라미터 모델과 비슷한 지능" 이라는 Z.ai의 주장을 뒷받침하는 750B 모델의 벤치마크 점수표는 블로그와 공식 문서에서 찾아보지는 못하
+
+================ PrismML Ternary Bonsai ================
+
+--- 발송 2026-11-25 · The Decoder · 1636자 · 수집 2026-11-25T11:51
+    제목: PrismML shrinks a 54 GB language model to 5.9 GB by reducing every weight to just three possible values
+    주소: https://the-decoder.com/prismml-squeezes-an-agent-based-coding-model-with-27-billion-parameters-into-5-9-gb/
+    본문 속 주소 0개: []
+    본문 앞: PrismML shrinks a 54 GB language model to 5.9 GB by reducing every weight to just three possible values Startup PrismML has released Ternary Bonsai 2.5 27B, an updated version of its aggressively compressed language model. It's based on Qwen3.8-27B and takes up just 5.9 GB of memory, same as its predecessor. That's possible because of ternary quantization, where each weight can only be one of three values (−1, 0, or +1) instead of the usual 16-bit storage. At full precision, a model this size would need about 54 GB. Bonsai 2.5 is designed to perform more reliably on agentic tasks that involve
+
+--- 발송 2026-11-26 · PyTorch Korea 읽을거리 · 16416자 · 수집 2026-11-26
+    제목: PrismML, FP16 에이전트 코딩 점수의 90%까지 끌어올린 5.93GB 규모의 삼진 모델 Ternary Bonsai 2.5 27B 공개
+    주소: https://discuss.pytorch.kr/t/prismml-fp16-90-5-93gb-ternary-bonsai-2-5-27b/12653
+    본문 속 주소 0개: []
+    본문 앞: 핵심 요약 - PrismML이 Ternary Bonsai 2.5 27B 발표 글에서 에이전트 작업에 맞춰 다시 다듬은 27B 모델을 Apache 2.0으로 공개했습니다. 5.93GB 삼진(ternary) 가중치 형식은 Bonsai 2 27B와 같습니다. - 백서 기준으로 에이전트 코딩 3종 평균이 FP16 원본의 63%에서 90%로 올랐습니다(SWE-bench Verified 60.8에서 75.6, DeepSWE 0에서 27.0). 도구 호출 5종 평균은 77.2로 FP16(77.7)과 0.5점 차이입니다. - 발표 글의 H100 291 tokens/s는 아직 배포되지 않은 시험용 커널을 더한 값이고, 시험 중 커널 없이 MTP만 켠 값은 282 tokens/s입니다. 같은 발표 글의 데모 영상 두 편은 평균 65 tokens/s로 실행되었습니다. - 공식 llama.cpp는 b11556 이후 빌드에서 Q2_0 파일(7.67GB)만 읽습니다. 가장 작은 PTQ1_0 파일과 MTP 초안 헤드는 아직 PrismML 포크가 필요합니다. Ternary Bonsai 2.5 27B 소개 Ternary Bonsai 2.5 27B 는 노트북이나 소비자용 GPU 한 장에서
+
+================ Claude artifacts → desktop apps ================
+
+--- 발송 2026-11-24 · Claude Blog · 3593자 · 수집 2026-11-24
+    제목: Turn artifacts into Mac and Windows apps
+    주소: https://claude.com/resources/articles/install-as-app
+    본문 속 주소 0개: []
+    본문 앞: Turn artifacts into Mac and Windows apps Open the artifacts you use every day like any other app, and let them do more on your computer Starting today, you can use Claude artifacts to create, run, and share desktop apps. The "Install as app" feature is rolling out in beta in Claude for Mac and Windows. When an artifact is installed as a Mac or Windows app, it gets its own icon and opens in its own window instead of inside Claude. You can share it with others, and it needs your permission before it can interact with your computer. You choose how much to allow. Each app can use Claude and your c
+
+--- 발송 2026-11-25 · The Decoder · 848자 · 수집 2026-11-24T20:42
+    제목: Anthropic turns Claude Artifacts into standalone desktop apps for macOS and Windows
+    주소: https://the-decoder.com/anthropic-turns-claude-artifacts-into-standalone-desktop-apps-for-macos-and-windows/
+    본문 속 주소 0개: []
+    본문 앞: Anthropic turns Claude Artifacts into standalone desktop apps for macOS and Windows Anthropic now lets you install Claude Artifacts as Mac or Windows apps. The feature is in beta as of today and requires the latest version of Claude for macOS or Windows. You build an Artifact in chat and keep it in the dock without writing any code. The installed apps can use OS APIs, connectors, and Claude itself. That lets an app add menu bar items, create transparent windows, and send notifications, among other things. Examples include custom terminals, file managers, and video editors. Several demos are av
+
+================ Claude Ship ================
+
+--- 발송 2026-11-24 · The Decoder · 1241자 · 수집 2026-11-24T11:26
+    제목: Anthropic's Claude Ship lets AI agents review, fix, and approve pull requests on their own
+    주소: https://the-decoder.com/anthropics-claude-ship-lets-ai-agents-review-fix-and-approve-pull-requests-on-their-own/
+    본문 속 주소 0개: []
+    본문 앞: Anthropic's Claude Ship lets AI agents review, fix, and approve pull requests on their own Anthropic launched Claude Ship in beta, a new tool that automatically reviews proposed code changes, fixes problems, and approves merges based on team policies. The system pairs the already available Code Review feature for catching bugs with two new AI agents called PR Steward and Claude Approvals. Code Review handles the analysis, while PR Steward steps in to rework the draft whenever tests fail, changes conflict, or reviewers leave correction notes, documenting every step along the way. Once that proc
+
+--- 발송 2026-11-25 · Claude Developer Blog · 19840자 · 수집 2026-11-24T12:00
+    제목: A practical guide to shipping with Claude Code
+    주소: https://claude.dev/blog/the-work-after-you-open-a-pr/
+    본문 속 주소 0개: []
+    본문 앞: After you open a pull request, hand the follow up to Claude Code using /ship. Here's how to dial in your preferences to stay in flow. When you open a pull request, there's usually a bunch of follow-up work to be done: They're all tiny little tasks, but each one takes you off your focus work. On the Claude Code team, an agent commonly does this follow-up work. For example, it can pick up an issue a reviewer found, so when the author gets back, the PR has already been updated once. In my experience this is a more productive and enjoyable way to code. It minimizes context switching and keeps me i
+
+================ Enterprise Frontier Safeguards ================
+
+--- 발송 2026-11-23 · Claude Blog · 6212자 · 수집 2026-11-23
+    제목: Zero data retention with Enterprise Frontier Safeguards is now in beta
+    주소: https://claude.com/resources/articles/zero-data-retention-with-enterprise-frontier-safeguards
+    본문 속 주소 0개: []
+    본문 앞: Zero data retention with Enterprise Frontier Safeguards is now in beta Over the past few months, we've been developing Enterprise Frontier Safeguards (EFS) for our business customers. EFS provides state-of-the-art detection of sophisticated misuse, while remaining compatible with zero data retention (ZDR): neither Anthropic nor any cloud providers retain enterprises' data. Since we announced EFS in September, we've been developing it further with over 100 of our customers—including a quarter of the Fortune 100 and many companies in industries with strict rules on data visibility (like healthca
+
+--- 발송 2026-11-24 · AWS ML Blog · 11833자 · 수집 2026-11-24T05:01
+    제목: Introducing the Amazon Bedrock Trusted Access API, with Enterprise Frontier Safeguards and Enterprise Data Controls for Claude models
+    주소: https://aws.amazon.com/blogs/machine-learning/introducing-the-amazon-bedrock-trusted-access-api-with-anthropics-enterprise-frontier-safeguards-and-enterprise-data-controls/
+    본문 속 주소 0개: []
+    본문 앞: Artificial Intelligence Introducing the Amazon Bedrock Trusted Access API, with Enterprise Frontier Safeguards and Enterprise Data Controls for Claude models Today we are announcing the general availability of the trusted access program API on Amazon Bedrock. The API gives you one place to discover, request, and enroll in model provider trusted access programs. We are also announcing the public preview of the first two offerings for Claude models: Enterprise Frontier Safeguards (EFS) and Enterprise Data Controls (EDC). Both are available on Amazon Bedrock, including Claude Fable, Claude Mythos

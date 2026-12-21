@@ -41,3 +41,6 @@ __pycache__/
 # md · 빌드 코드 · 렌더 이미지만 커밋한다.
 docs/work_note/260825-AI-Day-Session-Title/resource/*.pptx
 docs/work_note/260825-AI-Day-Session-Title/04-slides/**/*.pptx
+
+# LinkedIn 등 외부 게시글 작업 폴더 — 저장소에 올리지 않는다(2026-11-29)
+Post-Article/

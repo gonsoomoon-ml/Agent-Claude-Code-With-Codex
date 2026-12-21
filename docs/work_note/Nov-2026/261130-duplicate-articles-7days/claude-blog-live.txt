@@ -1,0 +1,17 @@
+source: https://claude.com/resources/articles · window_hours=48 · page_type='' · article_path=''
+목록에서 고른 링크 10개 · 'claude-ship' 포함 링크: ['https://claude.com/resources/articles/introducing-claude-ship']
+목록 HTML 안 'introducing-claude-ship' 글자: True
+ 1. 추출 실패      ·     0자 · rss.xml
+ 2. 2026-11-10 ·  3635자 · interactive-connectors-full-tool
+ 3. 2026-11-24 ·  3593자 · install-as-app
+ 4. 2026-11-24 ·  5249자 · skills-over-mcp-tasks-and-more
+ 5. 2026-11-23 ·  8469자 · kpmg-todd-lohr-on-ai-when-your-data-is-also-your-clients-data
+ 6. 2026-11-23 ·  6212자 · zero-data-retention-with-enterprise-frontier-safeguards
+ 7. 2026-11-23 · 19998자 · enterprise-guide-to-securing-coding-agents
+ 8. 2026-11-23 ·  7186자 · introducing-claude-ship
+ 9. 2026-11-17 ·  7852자 · linked-billing-on-claude-platform
+10. 2026-11-13 · 13011자 · building-always-on-agents
+
+-- 원문 주소를 직접 받기
+받은 HTML 562580자 · 선언 유형 = 'article'
+추출: 날짜 2026-11-23 · 7186자 · 제목 Introducing Claude Ship · url https://claude.com/resources/articles/introducing-claude-ship

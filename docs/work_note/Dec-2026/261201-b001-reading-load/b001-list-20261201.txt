@@ -1,0 +1,48 @@
+[A] 핵심 3 밖의 중요도 4 이상 카드 29장 — 날짜 · 위치/전체 · 중요도 · 등급 · 종류 · 분야 · 소스 · 제목
+  11-17 | 5/21 | 4 | t1 | launch | AI Agents | Google Developers Blog | Build full-stack Android apps with Gemini in Google AI Studio
+  11-17 | 11/21 | 4 | t1 | launch | Models & Releases | Google Developers Blog | Gemini 4 Hydrogen: a faster model for general purpose robotics
+  11-17 | 15/21 | 5 | t4 | other | Safety, Security & Policy | The Decoder | California's attorney general sues OpenAI over rogue AI models
+  11-17 | 16/21 | 4 | t1 | policy | Safety, Security & Policy | The Decoder | OpenAI opens its cybersecurity tool Daybreak to NATO and Europ
+  11-17 | 17/21 | 4 | t4 | other | Safety, Security & Policy | The Decoder | The US wants to block China from renting AI power abroad but C
+  11-17 | 6/21 | 4 | t1 | launch | AI Agents | PyTorch Korea 읽을거리 | OpenAI, 에이전트가 실제 카드번호 없이 결제하는 ChatGPT Wallet 출시: 구매마다 생체 인증 (미
+  11-17 | 12/21 | 5 | t4 | launch | Models & Releases | PyTorch Korea 읽을거리 | Qwen, 새로운 구조로 이전보다 토큰과 API 가격을 줄인 2.4T 규모 플래그십 모델 Qwen4-Max 출시
+  11-18 | 11/22 | 4 | t3 | applied | Applied AI | Anthropic Research | Claude Fable 5.2 solves two open problems in the physics of bl
+  11-18 | 22/22 | 4 | t4 | other | Safety, Security & Policy | The Decoder | Anthropic, OpenAI, and Google models readily marked medics, jo
+  11-18 | 13/22 | 4 | t4 | launch | Models & Releases | The Decoder | Microsoft is replacing outside AI models in its own products w
+  11-19 | 14/19 | 4 | t4 | other | Models & Releases | The Decoder | Google ships Gemini 4 Neon, its fourth new Gemini model in a m
+  11-20 | 19/20 | 4 | t4 | other | Safety, Security & Policy | The Decoder | An OpenAI agent assigned a simple writing task decided on its 
+  11-23 | 8/17 | 4 | t3 | applied | Applied AI | Google DeepMind | Finding faster quantum algorithms with agents and formal verif
+  11-23 | 16/17 | 4 | t4 | other | Industry & Business | The Decoder | Anthropic's appetite for compute is pushing xAI toward a rent-
+  11-23 | 12/17 | 4 | t4 | launch | Models & Releases | The Decoder | Z.ai follows OpenAI into loop transformer territory with its n
+  11-24 | 7/17 | 4 | t1 | launch | AI Agents | The Decoder | Anthropic's Claude Ship lets AI agents review, fix, and approv
+  11-24 | 11/17 | 4 | t1 | launch | Models & Releases | The Decoder | OpenAI updates ChatGPT to handle complex everyday questions, w
+  11-24 | 12/17 | 4 | t4 | launch | Models & Releases | PyTorch Korea 읽을거리 | Z.ai, 750B 모델의 가운데 28개 층을 두 번 돌리는 루프 트랜스포머 GLM-5.4 출시 (Coding 
+  11-25 | 12/15 | 4 | t4 | applied | Inference & Hardware | Anthropic Engineering | Migrating our Messages API to Rust
+  11-25 | 4/15 | 4 | t4 | other | AI Agents | The Decoder | AI agents now control part of Deepmind's compute for Gemini ex
+  11-25 | 9/15 | 4 | t4 | launch | Models & Releases | The Decoder | PrismML shrinks a 54 GB language model to 5.9 GB by reducing e
+  11-25 | 11/15 | 4 | t4 | launch | Models & Releases | PyTorch Korea 읽을거리 | MBZUAI, LLM이 행동 시간표를 쓰고 29B 확산 모델이 영상으로 옮기는 오픈 월드 모델 PAN 2 공개
+  11-26 | 14/15 | 4 | t4 | other | Industry & Business | The Decoder | After OpenAI and Anthropic shut the door on their data, a Chin
+  11-26 | 12/15 | 4 | t4 | other | Safety, Security & Policy | The Decoder | Microsoft details how state-backed hackers use the ARTEX AI fr
+  11-26 | 13/15 | 4 | t4 | other | Safety, Security & Policy | The Decoder | Nvidia halts server shipments to Malaysia, Singapore, Thailand
+  11-26 | 15/15 | 4 | t4 | other | Industry & Business | The Decoder | US chip-access curbs and anti-distillation measures are report
+  11-30 | 16/19 | 4 | t4 | applied | Safety, Security & Policy | Anthropic Research | Finding and fixing an 18-year-old vulnerability in server firm
+  11-30 | 12/19 | 4 | t4 | other | Inference & Hardware | The Decoder | Amazon plans to sell its Trainium AI chips directly to outside
+  11-30 | 18/19 | 5 | t4 | other | Safety, Security & Policy | The Decoder | Anthropic pauses frontier model releases and shifts over 100 s
+  분야: {'Models & Releases': 9, 'Safety, Security & Policy': 9, 'AI Agents': 4, 'Industry & Business': 3, 'Applied AI': 2, 'Inference & Hardware': 2}
+  등급: {'t4': 21, 't1': 6, 't3': 2} · 종류: {'other': 13, 'launch': 11, 'applied': 4, 'policy': 1}
+
+[B] 핵심 3 에 든 중요도 3 이하 카드 13장
+  11-18 | 3/22 | 3 | t2 | applied | AI Agents | AWS ML Blog | Connect Amazon Bedrock AgentCore Gateway to private APIs in a 
+  11-19 | 3/19 | 3 | t2 | applied | AI Agents | Google AI (The Keyword) | Introducing Tool Retrieval in the Gemini API
+  11-20 | 3/20 | 3 | t2 | applied | AI Agents | AWS ML Blog | Enable AI agents to pay for AWS Marketplace x402 products with
+  11-23 | 3/17 | 3 | t2 | applied | AI Agents | Google Developers Blog | Did the user ask for this? Securing AI agents against intent h
+  11-24 | 3/17 | 3 | t2 | applied | AI Agents | AWS Korea Tech Blog | AgentCore와 함께 쓰는 Amazon Bedrock Managed Agents, powered by Ope
+  11-25 | 3/15 | 3 | t2 | applied | AI Agents | Hugging Face Blog | An Indic Voice Agent with CUGA
+  11-26 | 1/15 | 3 | t1 | launch | Applied AI | AWS Korea Tech Blog | AWS Physical AI Toolchain 소개
+  11-26 | 3/15 | 2 | t3 | applied | Applied AI | AWS Korea Tech Blog | 실리콘투의 바이브코딩 에셋을 위한 AWS 기반 표준 배포 파이프라인 구축기
+  11-26 | 2/15 | 3 | t2 | applied | AI Agents | Hugging Face Blog | Swarms, Flocks, Gangs: How to build, train, and evaluate multi
+  11-27 | 2/12 | 3 | t3 | applied | Applied AI | AWS Korea Tech Blog | Amazon Bedrock과 AWS Device Farm을 활용한 자연어 테스트케이스 자동 실행 시스템 구축 과
+  11-27 | 3/12 | 3 | t4 | other | Safety, Security & Policy | The Decoder | Hackers breached the US Air Force's flagship Cloud One platfor
+  11-30 | 3/19 | 2 | t2 | applied | AI Agents | Google Cloud AI & ML | Designing Custom Evaluation Metrics in ADK for NL2SQL Data Age
+  11-30 | 2/19 | 3 | t2 | applied | AI Agents | Hugging Face Blog | AutoFA: Towards Targeted AI Improvement
+  등급: {'t2': 9, 't3': 2, 't1': 1, 't4': 1} · 분야: {'AI Agents': 9, 'Applied AI': 3, 'Safety, Security & Policy': 1}

@@ -10,6 +10,7 @@
 | `deliveries/` | 배포·검증 전달 기록 |
 | `deck/` | 발표자료 작업장 — `make_slide.py`(생성기) · `prd.md`(덱 요구사항) · `*.pptx`(미커밋, 재생성 가능) |
 | `assets/` | 스크린샷·이미지 |
+| `backlog/` | **데일리 브리핑 백로그** — 열린 문제·아이디어(고정 번호 `B-NNN` · 상태 · 다음 행동)와 기각·보류 목록. `backlog/README.md` 한 파일이 목록의 진실 |
 
 ## 기능별 색인 (상태: LIVE=프로덕션 가동 · SHIPPED=구현·배포됨 · DRAFT=설계 중 · SUPERSEDED=대체됨)
 
@@ -121,13 +122,19 @@
 | deliveries `2026-11-07-weekly-figure-container-delivery` | **DEPLOYED · LIVE(runtime v72 · 이미지 811→1,370MB · 컨테이너 Chromium 첫 실측 ✅ 11-07 강제 run, 그림 포함 발송 06:08Z)** — (d) 컨테이너에 playwright 1.58 + Chromium + Noto CJK, `WEEKLY_FIGURE` 전달, PNG 를 표 `figure_png_b64` 로 send 세션에(상한 300K자 · 경로 폴백), `make_figure(timeout_s)`. 호스트 `claude -p` 플러그인 오버헤드 실측(도구 81 · 75K 토큰 · Opus 회당 ≈+$0.25) · 11-14 첫 run 체크리스트 |
 | `field-experiment/workflow.md` | 주간 기사 **ASCII 흐름도**(06:00 build → 그림 → 표 → 07:00 send, 세션 경계 · 상태 전이) — 사용자 요청(11-07) |
 
-### cited-rereport-dedup (이미 보낸 원문을 옮긴 재보도 빼기) — SHIPPED · LIVE (main `c074f4c` · runtime **v64** 2026-10-28 14:12Z) · 첫 run 검증 대기(10-29 05:00 KST, 체크리스트 = `deliveries/2026-10-28-cited-rereport-dedup-delivery.md`) · **2026-11-14 판정 답 순서 정정**(이유 먼저·값 나중 — 브랜치 `worktree-rereport-reason-first` · 미병합·미배포, 전달 기록 §6) · **2026-11-14 같은 사이트의 다른 페이지를 링크한 재보도도 판정**(News & Media·Community 글만 — 같은 브랜치 `9fbf572` · 미병합·미배포, 전달 기록 §7) · **2026-11-15 Anthropic 모델 출시 글 수집**(원문이 수집되지 않아 재보도 둘만 나간 사례 — 같은 브랜치 `c452f05` · 미병합·미배포, 전달 기록 §8)
+### cited-rereport-dedup (이미 보낸 원문을 옮긴 재보도 빼기) — SHIPPED · LIVE (main `c074f4c` · runtime **v64** 2026-10-28 14:12Z) · 첫 run 검증 대기(10-29 05:00 KST, 체크리스트 = `deliveries/2026-10-28-cited-rereport-dedup-delivery.md`) · **2026-11-14 판정 답 순서 정정**(이유 먼저·값 나중 — 브랜치 `worktree-rereport-reason-first` · 미병합·미배포, 전달 기록 §6) · **2026-11-14 같은 사이트의 다른 페이지를 링크한 재보도도 판정**(News & Media·Community 글만 — 같은 브랜치 `9fbf572` · 미병합·미배포, 전달 기록 §7) · **2026-11-15 Anthropic 모델 출시 글 수집**(원문이 수집되지 않아 재보도 둘만 나간 사례 — 같은 브랜치 `c452f05` · 미병합·미배포, 전달 기록 §8) · **2026-12-01 같은 회사의 다른 도메인을 링크한 재보도도 판정**(Anthropic · Google 도메인 묶음 · 원문 당일·전날 기사만 — main `0b5b024` · runtime **v75** 2026-12-01 06:50Z · 첫 run 검증 대기, 전달 기록 §9 · 백로그 B-014)
 | 문서 | 상태 |
 |---|---|
 | specs `2026-10-28-cited-rereport-dedup-design` | **SHIPPED** — ★판정자 thinking 켬(끄면 게이트 실패 36/39 — 재생 게이트에서 정정) · ★2026-11-14: "켬"은 끄지 않는다는 뜻일 뿐(사고 블록은 호출의 ~30%)이고 응답 JSON 은 이유 먼저·값 나중으로 바뀌었다 — 스펙 §4.3 본문은 불변 역사, 현재 진실 = 전달 기록 §6 · 본문 안·다른 사이트 인용 링크가 이미 보냈거나 오늘 보낼 기사를 가리키는 쌍만 Haiku 가 "같은 발표인가" 판정 → 재보도 제외. 7 run 실측 20만 쌍→12쌍→10 제외·2 유지. "새 정보 판정"은 0/12 로 실패(재제안 금지) · ★2026-11-14: "링크가 가리키는 쌍만"이 넓어졌다 — News & Media·Community 매체 글은 최근 7일 안에 보냈거나 오늘 보낼 기사와 **같은 사이트의 다른 페이지**를 링크한 쌍도 판정한다(run 당 판정 약 2쌍 → 평균 약 23쌍). 스펙 본문은 불변 역사, 현재 진실 = 전달 기록 §7 |
 | plans `2026-10-28-cited-rereport-dedup` | **실행 완료(Native, 2026-10-28)** — 게이트 실제: 판정 13·제외 10·유지 3 · 최종 리뷰 Important 2 수정. 7 Task(cite_key → 본문 인용 키 → curate 전달 → Haiku 판정자 → drop_rereports+파이프라인 → 재생 게이트(7 run: 판정 12·제외 10·gitai/AAIF 유지) → 출하) · ★현재 게이트(2026-11-14 같은 사이트 판정 추가 뒤) = 기본 실행 **판정 222·제외 10**, `--exact-only`(정확히 링크한 쌍만) 판정 12·제외 9·유지 3 — 10-25 The Decoder 기사가 수정돼 정확히 링크한 쌍 1개가 사라졌고(전달 기록 §6), 그 기사는 같은 사이트 쌍으로 다시 잡힌다(§7). 플랜의 `--expect-dropped 10` 은 그날 기록(수는 같지만 구성이 다르다) |
 
-| deliveries `2026-10-28-cited-rereport-dedup-delivery` | **LIVE** — 배포 v64 · 원문 상한 20K(`37c6f22`, 다른 세션) 동반 배포 · 첫 run 체크리스트 · **§6 후속(2026-11-14)**: 이미 보낸 원문의 한국어 소개 글 2건을 놓침 → 판정 답 순서 정정(47쌍 실험 · 구현·검증 완료 · 미배포) · **§7 후속(2026-11-14)**: 같은 사이트의 다른 페이지를 링크한 재보도 7건을 놓침 → News & Media·Community 글에 한해 같은 사이트 쌍도 판정(627쌍 측정 · 재생 24회 · 구현·검증 완료 · 미배포) · **§8 후속(2026-11-15)**: Fable 5.2 출시가 원문 없이 재보도 둘로 나감 → Anthropic 모델 출시 글(`/claude-<model>`, `/news/` 밖)을 수집(카탈로그 `extra_article_prefixes` · 구현·검증 완료 · 미배포) · 남은 문제 ⑤(Gemini 4 Hydrogen — 본 발표 글이 형제 글의 재보도로 빠짐) · ⑥(판정 응답 JSON 깨짐)은 건너뜀(사용자 결정 2026-11-15 — 지금은 다루지 않는다) |
+| deliveries `2026-10-28-cited-rereport-dedup-delivery` | **LIVE** — 배포 v64 · 원문 상한 20K(`37c6f22`, 다른 세션) 동반 배포 · 첫 run 체크리스트 · **§6 후속(2026-11-14)**: 이미 보낸 원문의 한국어 소개 글 2건을 놓침 → 판정 답 순서 정정(47쌍 실험 · 구현·검증 완료 · 미배포) · **§7 후속(2026-11-14)**: 같은 사이트의 다른 페이지를 링크한 재보도 7건을 놓침 → News & Media·Community 글에 한해 같은 사이트 쌍도 판정(627쌍 측정 · 재생 24회 · 구현·검증 완료 · 미배포) · **§8 후속(2026-11-15)**: Fable 5.2 출시가 원문 없이 재보도 둘로 나감 → Anthropic 모델 출시 글(`/claude-<model>`, `/news/` 밖)을 수집(카탈로그 `extra_article_prefixes` · 구현·검증 완료 · 미배포) · **§9 후속(2026-12-01)**: 재보도가 원문 사이트 대신 같은 회사의 다른 도메인(`claude.ai` · `aistudio.google.com`)을 링크한 3건을 놓침 → 회사 도메인 묶음(`COMPANY_DOMAINS` — Anthropic · Google)으로 같은 사이트 판정을 넓힘 · 이 경로는 원문 당일·전날 기사만(`COMPANY_SITE_WINDOW_DAYS` — 7일이면 후보 460쌍, 전날까지면 115쌍에 같은 3쌍 · 판정자 오답 1쌍 관측) · 재생 4구간 · 게이트 기대값 10 → 9 = 페이지 변화 · 배포 v75(2026-12-01) · 첫 run 검증 대기 · 남은 문제 ⑤(Gemini 4 Hydrogen — 본 발표 글이 형제 글의 재보도로 빠짐) · ⑥(판정 응답 JSON 깨짐)은 건너뜀(사용자 결정 2026-11-15 — 지금은 다루지 않는다) |
 | work_note `Nov-2026/261114-duplicate-articles-7days` | 최근 7회 발송(11-07~11-13) 중복 점검 — 같은 기사 재발송 0 · 같은 발표를 다룬 다른 글 최소 4쌍 — 과 판정자 변형 실험, 같은 사이트 쌍 측정(17회 발송 627쌍)·재생, 원문이 수집되지 않은 사례(`case4_*`)의 도구·데이터. 결론은 전달 기록 §6·§7·§8 |
+
+### focus-depth (메일 분량 — 깊이 focus · brief, 칸 순서, 관심 낮음 소스) — SHIPPED · LIVE (main `4ff0989` · runtime **v77** 2026-12-05 12:48Z — v76 12:33Z 에 Industry 칸 작은 카드 후속 · 수신자 7명 깊이 `focus`) · 시험 발송 OK(12:39Z: 발행 17 · 격리 0) · 첫 정기 run 확인 대기(12-06 05:00 KST) · 백로그 B-001
+| 문서 | 상태 |
+|---|---|
+| (스펙 없음 — 백로그 B-001 을 대화로 설계) work_note `Dec-2026/261201-b001-reading-load` | 문제 정의(평일 메일 카드 18장 · 약 35분) → 조사(중요도 점수는 3번 라벨에 72% 만 일치 — 분야 칸이 더 안정적) → 사용자 결정 6건 → 설계 · 재생 검증. 측정 · 재생 도구와 데이터 |
+| deliveries `2026-12-05-focus-depth-delivery` | **LIVE** — 깊이 `focus`(큰 카드 = 오늘의 핵심 · AI Agents · Applied AI · Safety · 5대 기업 큰 발표 / 작은 카드 = Industry & Business · Models & Releases · Inference & Hardware · Hugging Face 글) · `brief`(핵심만 큰 카드) · 칸 순서 변경(전 메일) · Hugging Face 핵심 후보 제외(전 메일). 재생: 평일 약 36분 → `focus` 약 28분. ★웹 폼은 아직 새 값을 모른다(2단계 — 사용자 결정 대기) · 되돌리기 = 깊이 값을 `full` 로 |
 
 > 색인 갱신 시점: 스펙/플랜/전달 기록이 생기거나 상태가 바뀔 때, 해당 커밋에서 함께.

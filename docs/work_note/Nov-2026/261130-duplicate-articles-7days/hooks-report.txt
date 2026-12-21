@@ -1,0 +1,77 @@
+run 33회 · 운영이 이미 비교하던 쌍: 정확히 링크 6 · 같은 호스트 593
+
+F(회사 도메인 묶음) 후보 500 · 회사별 {'google': 287, 'anthropic': 212, 'meta': 1} · 2회 모두 같은 발표 3
+  채택 범위(Anthropic · Google, youtube.com 제외) 460 · B 매체 {'The Decoder': 348, 'PyTorch Korea 읽을거리': 112}
+    2회 모두 같은 발표 3 · 갈림 1 · 판정 실패 포함 0 · 2회 모두 다름 456
+  채택 밖 40(youtube.com 으로만 걸림 · 다른 회사) · 그중 같은 발표 0
+  날짜 차(B run − A run)별 — 채택 범위:
+    ≤0일: 후보 57 (run 당 1.7 · 하루 최대 11) · 같은 발표 2
+    ≤1일: 후보 115 (run 당 3.5 · 하루 최대 23) · 같은 발표 3
+    ≤2일: 후보 176 (run 당 5.3 · 하루 최대 28) · 같은 발표 3
+    ≤3일: 후보 247 (run 당 7.5 · 하루 최대 28) · 같은 발표 3
+    ≤7일: 후보 460 (run 당 13.9 · 하루 최대 48) · 같은 발표 3
+  운영 범위(채택 범위 + 날짜 차 ≤1일) 115 · B 매체 {'The Decoder': 105, 'PyTorch Korea 읽을거리': 10} · 회사별 {'google': 79, 'anthropic': 36}
+    2회 모두 같은 발표 3 · 갈림 0 · 판정 실패 포함 0 · 2회 모두 다름 112
+
+S(같은 주소 함께 링크) 후보 21 · 2회 모두 같은 발표 9 · A 매체 {'The Decoder': 7, 'Simon Willison': 1, 'Claude Blog': 1} · B 매체 {'PyTorch Korea 읽을거리': 8, 'The Decoder': 1}
+  같은 발표의 날짜 차: [1, 1, 1, 1, 3, 3, 4, 4, 5]
+
+11-01 같음 [S] B [PyTorch Korea 읽을] Google, Gemini 4 Carbon 출시: Argon과 같은 가격에 AA 지수 1위, 사이버 방어 기관부터 제공
+        A [The Decoder] (10-28 · 4일 전) Google Deepmind releases Gemini 4 Carbon just two weeks after 
+        F 경유 호스트: [] · S 함께 링크: ['arena.ai/leaderboard/code/webdev', 'deepmind.google/fairwind-program']
+        이유: B is a Korean write-up of the same Gemini 4 Carbon announcement as A, adding details, tables, and analysis of the same release rather than covering a different 
+
+11-03 같음 [S] B [PyTorch Korea 읽을] Mistral Large 4 가중치 공개: 토큰을 절반 가량 적게 쓰면서 GLM-5.3과 비슷한 코딩 성능을 기록한 1
+        A [The Decoder] (10-29 · 5일 전) Paris-based Mistral releases "Le Chonk," a strong coding model
+        F 경유 호스트: [] · S 함께 링크: ['huggingface.co/mistralai/Mistral-Large-4-1T-A52B', 'huggingface.co/mistralai/Mistral-Large-4-1T-A52B/blob/main/LICENSE']
+        이유: Article B is a Korean write-up covering the same Mistral Large 4 (Le Chonk) weights release and its benchmarks, pricing, and license details that A reports, wit
+
+11-05 같음 [F(채택)] B [The Decoder] Google's Gemini Omni 1.2 Flash stretches AI video clips to 15 seco
+        A [Google Cloud AI & ML] (11-05 · 0일 전) Gemini Omni 1.2 Flash: Fast, cost-effective, and reliable vide
+        F 경유 호스트: ['aistudio.google.com', 'deepmind.google'] · S 함께 링크: []
+        이유: Article B is a write-up of the same Gemini Omni 1.2 Flash general availability announcement as Article A, adding summary, example and commentary rather than cov
+
+11-06 같음 [S] B [PyTorch Korea 읽을] Weight-Space Programming: GPT-6 Astra가 모델의 가중치를 직접 읽고 고친 8가지 실험 (f
+        A [Simon Willison] (11-03 · 3일 전) Qwen 3.8 27B on my laptop can interpret model weights, too
+        F 경유 호스트: [] · S 함께 링크: ['github.com/RikiyaT/lm_understand-logs', 'huggingface.co/Qwen/Qwen3.5-0.8B/blob/main/README.md']
+        이유: Article B is a Korean write-up of the same Sparks of Weight-Space Programming paper/blog post that Article A covers, summarizing its experiments and results wit
+
+11-07 같음 [S] B [PyTorch Korea 읽을] OpenAI, 승인된 보안 조직 전용 GPT-6 Cyber 출시: 범위 밖 공격 0.07%, Linux 익스플로잇 94
+        A [The Decoder] (11-06 · 1일 전) OpenAIs GPT-6 Cyber can both break into systems and propose ho
+        F 경유 호스트: [] · S 함께 링크: ['deploymentsafety.openai.com/gpt-6-cyber', 'mozilla.org/security/advisories/mfsa2026-118']
+        이유: Article B is a Korean write-up that covers the same GPT-6 Cyber announcement as A, adding tables, benchmark comparisons, and extra details.
+
+11-07 같음 [S] B [PyTorch Korea 읽을] Thinking Machines Lab, 활성 17B의 2세대 모델 Inkling 2 Small을 Tinker에 먼저 
+        A [The Decoder] (11-06 · 1일 전) Thinking Machines' Inkling 2 Small claims top spot among weste
+        F 경유 호스트: [] · S 함께 링크: ['thinkingmachines.ai/news/inkling-2-small']
+        이유: Article B is a Korean write-up of the same Inkling 2 Small release that A covers, adding its own benchmark tables, tokenizer analysis, and case studies rather t
+
+11-09 같음 [S] B [PyTorch Korea 읽을] METR의 Anthropic 내부 AI R&D 가속 평가: 능력 향상 속도 약 2배, 핵심 근거는 비공개
+        A [The Decoder] (11-06 · 3일 전) METR finds Anthropic may have crossed its own AI acceleration 
+        F 경유 호스트: [] · S 함께 링크: ['metr.org/blog/2026-11-05-anthropic-ai-rd-acceleration-assessment']
+        이유: B is a Korean write-up that covers the same METR audit of Anthropic's AI R&D acceleration (the 1.9x AECI finding, redactions, and the RSP warning threshold issu
+
+11-14 갈림 [F(채택)] B [PyTorch Korea 읽을] Google, 에이전트가 텍스트 대신 네이티브 화면으로 답하게 하는 생성형 UI 프로토콜 A2UI 1.0 공개 (fea
+        A [Anthropic Engineerin] (11-07 · 7일 전) The components of agent memory
+        F 경유 호스트: ['claude.com'] · S 함께 링크: []
+        이유: B is a Korean write-up whose main subject is the Google A2UI 1.0 announcement, the same release described in A's content, and it summarizes and adds details abo
+
+11-17 같음 [S] B [PyTorch Korea 읽을] OpenAI, 에이전트가 실제 카드번호 없이 결제하는 ChatGPT Wallet 출시: 구매마다 생체 인증 (미국, P
+        A [The Decoder] (11-13 · 4일 전) OpenAI rebuilt AI shopping from scratch with ChatGPT Wallet
+        F 경유 호스트: [] · S 함께 링크: ['developers.openai.com/commerce', 'openai.com/index/introducing-chatgpt-wallet']
+        이유: B is a Korean write-up of the same ChatGPT Wallet announcement as A, covering its launch, approval flow, payment tokens, eligibility, and merchant playbook, wit
+
+11-17 같음 [S] B [PyTorch Korea 읽을] Qwen, 새로운 구조로 이전보다 토큰과 API 가격을 줄인 2.4T 규모 플래그십 모델 Qwen4-Max 출시 (소형
+        A [The Decoder] (11-16 · 1일 전) Alibaba's Qwen4-Max takes on Opus 5.5, GPT-6, and Kimi K3.1 Pr
+        F 경유 호스트: [] · S 함께 링크: ['github.com/QwenLM/Qwen-Live-Delivery-Plugin', 'qwen.ai/blog?id=qwen4-max']
+        이유: B is a Korean write-up of the same Qwen4-Max launch that A covers, adding translation, extra analysis, and benchmark tables rather than a different announcement
+
+11-19 같음 [F(채택)] B [The Decoder] Google ships Gemini 4 Neon, its fourth new Gemini model in a month
+        A [Google DeepMind] (11-19 · 0일 전) Introducing Gemini 4 Neon
+        F 경유 호스트: ['aistudio.google.com'] · S 함께 링크: []
+        이유: Article B's main subject is the Gemini 4 Neon release that Article A announces, covering its pricing, specs, and availability with added comparisons to other Ge
+
+11-25 같음 [F+S(채택)] B [The Decoder] Anthropic turns Claude Artifacts into standalone desktop apps for 
+        A [Claude Blog] (11-24 · 1일 전) Turn artifacts into Mac and Windows apps
+        F 경유 호스트: ['claude.ai'] · S 함께 링크: ['claude.ai/artifact/9j53nCVcrSdZyCHtxUZkWJ']
+        이유: Article B reports the same 'Install as app' beta announcement for Claude Artifacts on Mac and Windows as Article A, just summarized with added reactions and det
