@@ -203,3 +203,57 @@ def test_push_uploads_only_what_was_given(tmp_path):
     assert ha.main(["push", "--expect-account", "1", "--claude-token-file", str(tok)],
                    sts=_FakeSTS("1"), client=ssm) == 0
     assert [p["Name"] for p in ssm.puts] == [ha.PARAM_CLAUDE_TOKEN]
+
+
+# ───────────────────────── 로그인 읽기 재시도 ─────────────────────────
+
+class _FlakySSM(_FakeSSM):
+    """처음 `fails` 번의 읽기가 `exc` 로 실패한다."""
+
+    def __init__(self, fails: int, exc: Exception):
+        super().__init__()
+        self.fails, self.exc = fails, exc
+
+    def get_parameter(self, Name, WithDecryption):
+        if self.fails:
+            self.fails -= 1
+            raise self.exc
+        return super().get_parameter(Name, WithDecryption)
+
+
+def _ssl_error():
+    from botocore.exceptions import SSLError
+    return SSLError(endpoint_url="https://ssm.us-east-1.amazonaws.com/", error="hostname doesn't match")
+
+
+def test_connection_error_is_retried_with_a_new_client_each_time(home, monkeypatch):
+    """2026-12-24 재현 — TLS 이름 불일치가 두 번 나도 세 번째에 읽히면 run 은 이어진다."""
+    ssm, made, waits = _FlakySSM(2, _ssl_error()), [], []
+    monkeypatch.setattr(ha, "_ssm", lambda settings: made.append(1) or ssm)
+    ha.prepare(_settings(author="subscription"), warm_up=_never, sleep=waits.append)
+    assert os.environ["CLAUDE_CODE_OAUTH_TOKEN"] == _TOKEN
+    assert waits == [60, 180] and len(made) == 3
+
+
+def test_codex_login_read_is_retried_too(home):
+    ssm, waits = _FlakySSM(1, _ssl_error()), []
+    ha.prepare(_settings(certifier="subscription"), client=ssm, warm_up=lambda: None, sleep=waits.append)
+    assert (home / "auth.json").read_text() == _AUTH and waits == [60]
+
+
+def test_connection_error_is_raised_after_the_last_retry(home):
+    from botocore.exceptions import SSLError
+    ssm, waits = _FlakySSM(99, _ssl_error()), []
+    with pytest.raises(SSLError):
+        ha.prepare(_settings(author="subscription"), client=ssm, warm_up=_never, sleep=waits.append)
+    assert waits == [60, 180, 300] and "CLAUDE_CODE_OAUTH_TOKEN" not in os.environ
+
+
+def test_permission_error_is_not_retried(home):
+    """권한·파라미터 오류는 기다려도 안 풀린다 — 바로 실패."""
+    from botocore.exceptions import ClientError
+    exc = ClientError({"Error": {"Code": "AccessDeniedException", "Message": "no"}}, "GetParameter")
+    waits: list[int] = []
+    with pytest.raises(ClientError):
+        ha.prepare(_settings(author="subscription"), client=_FlakySSM(1, exc), warm_up=_never, sleep=waits.append)
+    assert waits == []

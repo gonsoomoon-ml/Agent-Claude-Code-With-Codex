@@ -19,6 +19,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 from ..core import _debug
@@ -27,6 +28,7 @@ from ..core.config import Settings, load_settings
 PARAM_CLAUDE_TOKEN = "/briefing/harness/claude-oauth-token"
 PARAM_CODEX_AUTH = "/briefing/harness/codex-auth-json"
 _WARM_UP_TIMEOUT_S = 120
+_READ_RETRY_WAITS_S = (60, 180, 300)     # 로그인 읽기 재시도 간격 — 최초 1회 + 3회, 대기 합계 9분
 _saved_sha = ""     # SSM 과 같다고 마지막으로 확인한 auth.json 의 해시(이 프로세스 안에서만)
 
 
@@ -37,6 +39,25 @@ def _ssm(settings: Settings):
 
 def _get(client, name: str) -> str:
     return client.get_parameter(Name=name, WithDecryption=True)["Parameter"]["Value"]
+
+
+def _read_login(settings: Settings, name: str, *, client=None, sleep=time.sleep) -> str:
+    """로그인 값을 SSM 에서 읽는다. 연결 오류(TLS·DNS·타임아웃)만 간격을 두고 다시 시도하고, 끝까지 안 되면 그 예외를 낸다.
+
+    권한 없음·파라미터 없음(ClientError)은 기다려도 풀리지 않으므로 바로 낸다. 시도마다 클라이언트를 새로 만들어 새로 연결한다.
+    왜: 2026-12-24 정기 발송이 SSM 의 TLS 인증서 이름 불일치 한 번으로 중단돼 그날 메일이 빠졌다.
+    """
+    from botocore.exceptions import ConnectionError as BotoConnectionError
+    from botocore.exceptions import HTTPClientError
+    for wait in (*_READ_RETRY_WAITS_S, None):
+        try:
+            return _get(client or _ssm(settings), name)
+        except (BotoConnectionError, HTTPClientError) as e:
+            if wait is None:
+                raise
+            _debug.warn("harness_auth", f"SSM 로그인 읽기 실패 — {wait}초 뒤 재시도: {type(e).__name__}: {e}")
+            sleep(wait)
+    raise AssertionError("unreachable")
 
 
 def _put(client, name: str, value: str) -> None:
@@ -80,23 +101,23 @@ def needs_claude_token(settings: Settings) -> bool:
     return "subscription" in (settings.author_provider, settings.judge_provider)
 
 
-def prepare(settings: Settings, *, client=None, warm_up=_warm_up_codex) -> None:
-    """run 시작 때 1회. SSM 을 못 읽으면 예외 — 로그인 없이 run 을 시작하지 않는다."""
+def prepare(settings: Settings, *, client=None, warm_up=_warm_up_codex, sleep=time.sleep) -> None:
+    """run 시작 때 1회. SSM 을 (재시도 뒤에도) 못 읽으면 예외 — 로그인 없이 run 을 시작하지 않는다."""
     global _saved_sha
     use_claude = needs_claude_token(settings)
     use_codex = settings.certifier_provider == "subscription"
     if not (use_claude or use_codex):
         return
-    client = client or _ssm(settings)
     if use_claude:
-        os.environ["CLAUDE_CODE_OAUTH_TOKEN"] = _get(client, PARAM_CLAUDE_TOKEN).strip()
+        os.environ["CLAUDE_CODE_OAUTH_TOKEN"] = _read_login(
+            settings, PARAM_CLAUDE_TOKEN, client=client, sleep=sleep).strip()
     if use_codex:
         path = codex_auth_path()
         if _saved_sha and _sha(path) not in ("", _saved_sha):
             # 같은 컨테이너의 앞 run 이 갱신된 파일을 저장하지 못했다 → SSM 의 옛 파일로 덮으면 로그인이 죽는다
             _debug.warn("harness_auth", "저장 안 된 codex 로그인 파일이 있다 — 복원을 건너뛰고 이 파일을 저장한다")
         else:
-            _write_private(path, _get(client, PARAM_CODEX_AUTH))
+            _write_private(path, _read_login(settings, PARAM_CODEX_AUTH, client=client, sleep=sleep))
             _saved_sha = _sha(path)
         warm_up()
         save(settings, client=client)
