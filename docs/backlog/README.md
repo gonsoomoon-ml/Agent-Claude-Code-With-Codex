@@ -48,6 +48,7 @@
 | B-013 | 공식 출시 글이 소스별 상한에 밀려 수집되지 않는다(Claude Blog "Introducing Claude Ship", 2026-11-24) | 중 | 배포됨 | 창 안 글이 6건 이상인 날에 6번째 글이 들어오는지 확인(첫 run 11-30 은 정상) | `docs/work_note/Nov-2026/261130-duplicate-articles-7days/README.md` 문제 2(Anthropic · Google 분야 상한 5→10 · main `60ce549` · runtime v74) |
 | B-014 | 재보도가 원문 사이트 대신 같은 회사의 다른 도메인을 링크하면 걸러지지 않는다(Claude artifacts 앱, 2026-11-25) | 중 | 배포됨 | 첫 정기 run(2026-12-01 20:00 UTC) 로그 확인 — 확인 항목은 근거 문서 | 같은 README 문제 1(Anthropic · Google · 원문 당일·전날 기사만 · main `0b5b024` · runtime v75) · `docs/deliveries/2026-10-28-cited-rereport-dedup-delivery.md` §9 |
 | B-015 | 원문을 수집하지 않는 발표를 2차 매체 둘이 차례로 다뤄 두 장이 나간다(Z.ai GLM-5.4 · PrismML, 2026-11-23~26) | — | 건너뜀 | 다음 중복 점검에서는 건수만 적는다 | 같은 README 문제 3(33회 발송에서 확인된 것 8건) |
+| B-016 | 국내 회사 기술 블로그가 소스에 없다 — 6곳 추가(네이버 D2 · 카카오 · 카카오페이 · 우아한형제들 · 토스 · LINE) | 중 | 구현됨 | 사용자의 commit · push · deploy 지시 → 배포 때 수신자 프로필에 새 키 6개 추가(별도 승인) → 첫 정기 run 확인 | `docs/work_note/Dec-2026/261224-adding-new-media/README.md`(약관 확인 · 실측 · 뺀 회사와 이유) |
 
 메모: 10-30 목록의 #8(`fetch stub` 노이즈)은 허브 관문으로 해소됐고, 남은 반복 경고는 B-007(스텁 3 · offsite 1)과 B-008(Muse offsite 2)이 맡는다.
 
@@ -92,6 +93,7 @@
 | 2026-10-30 | 분야 라벨 다수결(3회 호출) | 분야 흔들림이 핵심 3 을 자주 바꿀 때 | `docs/work_note/Oct-2026/261030-improve-today-briefing/README.md` #3 |
 | 2026-10-31 | PyTorch KR 캡 3 + 새 글끼리만 선별 | 캡의 뜻이 "사용자당 상한"이 아니게 되는 점을 받아들일 때 — 코드는 브랜치 `draft/4b-fresh-first-cap3` | 같은 README #4b |
 | 2026-11-02 | 창 밖 페이지를 경고 없이 버리기(B-007 의 B안) | B-008(날짜 추출)을 고친 뒤 — 지금 하면 날짜 오류가 로그에서 사라진다 | B-007 |
+| 2026-12-24 | 소스 추가: 삼성전자 Tech Blog · LG CNS · 삼성 SDS(재사용 제한 고지) · 무신사 · 여기어때 · 당근(Medium — 글 페이지 403 · AI 수집기 차단) | 회사의 이용 허락을 받을 때(Medium 은 이용 조건을 확인할 수 있을 때도) | B-016 근거 문서 §2 |
 
 ## 닫힌 항목
 

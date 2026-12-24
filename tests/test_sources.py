@@ -1,4 +1,5 @@
 """sources — CATALOG 로드/검증 + per-user 선택."""
+import json
 import tempfile
 from pathlib import Path
 
@@ -109,7 +110,7 @@ def test_catalog_section_order_publishers_then_news():
     (헤드라인 칸 AI Times 는 카탈로그 순서와 무관하게 메일 맨 위.)"""
     order = list(dict.fromkeys(s.category for s in CATALOG))
     assert order == ["Amazon (AWS)", "Anthropic", "Google", "AI Labs", "News & Media",
-                     "Engineering Blogs", "Independent Voices", "Community"]
+                     "Engineering Blogs", "Korea Tech Blogs", "Independent Voices", "Community"]
 
 
 def test_catalog_window_hours_default_and_html_override():
@@ -916,3 +917,87 @@ def test_catalog_marks_only_hugging_face_as_low_interest():
 def test_catalog_rejects_non_bool_low_interest():
     with pytest.raises(ValueError):   # 'yes' 같은 문자열이 조용히 True 가 되지 않게(headlines_only 와 같은 이유)
         _load_catalog(_yaml("- {key: x, name: X, url: u, kind: rss, lang: en, category: C, low_interest: 'yes'}"))
+
+
+# ── 국내 회사 기술 블로그 (2026-12-24 사용자 결정, 백로그 B-016) ─────────────────────────
+_KOREA_TECH = ("naver-d2", "kakao-tech", "kakaopay-tech", "woowahan-tech", "toss-tech", "lycorp-tech")
+
+
+def test_catalog_korea_tech_blogs():
+    """6곳 · 한 블록 · AI 글만 · 상한 3 + Haiku 선별(후보를 넓게 받아 AI 글을 거른 뒤 고른다)."""
+    block = [s for s in CATALOG if s.category == "Korea Tech Blogs"]
+    assert tuple(s.key for s in block) == _KOREA_TECH
+    idx = [i for i, s in enumerate(CATALOG) if s.category == "Korea Tech Blogs"]
+    assert idx == list(range(idx[0], idx[0] + len(_KOREA_TECH)))   # 섹션이 둘로 갈리지 않게
+    for s in block:
+        assert (s.kind, s.lang, s.require_ai, s.max_items, s.select) == ("rss", "ko", True, 3, "llm"), s.key
+    # 피드 시각이 날짜·정시뿐인 두 곳만 48h — 나머지는 분 단위라 기본 24h
+    assert {s.key for s in block if s.window_hours == 48} == {"kakao-tech", "kakaopay-tech"}
+    assert all(s.window_hours in (0, 48) for s in block)
+
+
+def test_catalog_leaves_out_blogs_with_reuse_restrictions():
+    """재사용 제한 고지(삼성전자 · 삼성 SDS · LG CNS)와 Medium(글 페이지 403 · AI 수집기 차단)은 넣지 않는다 — 허락을 받으면 다시 본다."""
+    blocked = ("techblog.samsung.com", "samsungsds.com", "lgcns.com", "medium.com", "techblog.musinsa.com",
+               "techblog.gccompany.co.kr")
+    assert [s.key for s in CATALOG if any(h in s.url for h in blocked)] == []
+
+
+def test_catalog_feed_full_text_only_naver_d2():
+    assert [s.key for s in CATALOG if s.feed_full_text] == ["naver-d2"]
+
+
+@pytest.mark.parametrize("bad", [
+    "- {key: x, name: X, url: u, kind: rss, lang: ko, category: C, feed_full_text: 'yes'}",   # 불리언 아님
+    "- {key: x, name: X, url: u, kind: html, lang: ko, category: C, feed_full_text: true}",   # 피드가 없는 종류
+])
+def test_catalog_rejects_bad_feed_full_text(bad):
+    with pytest.raises(ValueError, match="feed_full_text"):
+        _load_catalog(_yaml(bad))
+
+
+def test_fetch_clean_rss_feed_full_text_never_opens_the_page(monkeypatch):
+    """★ NAVER D2: 페이지에서는 글쓴이 소개가 500자를 넘겨 스텁 관문을 통과한다 → 페이지를 아예 열지 않고 피드 전문을 쓴다."""
+    from briefing.core.retrieval import sources as s
+    entry = {"title": "T", "link": "https://d2.example/1", "summary": f"<p>{_ARTICLE}</p>", "published_parsed": None}
+    monkeypatch.setattr("feedparser.parse", lambda _u: types.SimpleNamespace(entries=[entry]))
+    opened: list[str] = []
+    monkeypatch.setattr(s, "_http_get", lambda u: opened.append(u) or "<html>bio</html>")
+    monkeypatch.setattr(s, "_extract_body", lambda _h: ("T", "글쓴이 소개. " * 100, "", ""))
+    src = s.Source("d2", "D2", "https://d2.example/feed", "rss", "ko", feed_full_text=True)
+    arts = s.fetch_clean_rss(src, window_hours=0)
+    assert opened == [] and arts[0].raw_text.startswith("기사 본문.")
+    # 표시가 없는 소스는 종전대로 페이지를 연다
+    arts = s.fetch_clean_rss(s.Source("x", "X", "https://d2.example/feed", "rss", "ko"), window_hours=0)
+    assert opened == ["https://d2.example/1"] and arts[0].raw_text.startswith("글쓴이 소개.")
+
+
+def _nuxt_page(payload: str, visible: str = "<p>메뉴</p>") -> str:
+    return (f"<html><head><title>카카오 글</title></head><body><article><h1>카카오 글</h1>{visible}</article>"
+            f'<script type="application/json" data-nuxt-data="x" id="__NUXT_DATA__">{payload}</script></body></html>')
+
+
+def test_extract_body_reads_article_embedded_in_nuxt_payload():
+    """tech.kakao.com — 정적 HTML 엔 제목뿐이고 본문은 같은 응답의 JSON 문자열에 있다. 가장 긴 문단 HTML 을 본문으로."""
+    from briefing.core.retrieval.sources import _extract_body, _is_stub
+    body_html = "<p>첫 문단입니다.</p>" + "".join(f"<p>{i}번째 문단은 KV 캐시 오프로딩을 설명합니다.</p>" for i in range(40))
+    payload = json.dumps([{"title": 1}, "카카오 글", "<p>짧은 소개</p>", body_html, "x" * 5000], ensure_ascii=False)
+    body = _extract_body(_nuxt_page(payload))[1]
+    assert not _is_stub(body)
+    assert "첫 문단입니다." in body and "39번째 문단" in body
+    assert "<p>" not in body and "xxxxx" not in body   # 태그 없는 평문 · 문단 태그 없는 긴 문자열은 본문이 아니다
+
+
+@pytest.mark.parametrize("payload", ["{not json", '{"a": 1}', '["<p>짧다</p>"]', "[1, 2, null]"])
+def test_extract_body_embedded_payload_failures_stay_stub(payload):
+    """깨진 JSON · 배열 아님 · 짧은 본문이면 스텁으로 남아 관문이 거른다(예외 없음)."""
+    from briefing.core.retrieval.sources import _extract_body, _is_stub
+    assert _is_stub(_extract_body(_nuxt_page(payload))[1])
+
+
+def test_extract_body_ignores_payload_when_page_already_has_the_article():
+    """정상 추출되는 사이트는 무변경 — JSON 은 본문이 모자랄 때만 본다."""
+    from briefing.core.retrieval.sources import _extract_body
+    page = _ARTICLE_HTML.replace("</body>", '<script id="__NUXT_DATA__">'
+                                 + json.dumps(["<p>" + "다른 글 " * 2000 + "</p>"], ensure_ascii=False) + "</script></body>")
+    assert _extract_body(page)[1] == _extract_body(_ARTICLE_HTML)[1]

@@ -8,8 +8,8 @@
 #      표 하나로 붙인다). 사용자 프로필엔 소스 키만 저장 → 이름을 바꿔도 데이터 이전 없음.
 #      소스 3개 이상 발행처 = 자기 섹션(AWS·Anthropic·Google), 나머지 = 성격별 묶음(Independent Voices 등).
 #   ⚠️ 섹션 순서 = 이 파일의 첫 등장 순서(build_catalog 이 CATALOG 순서 보존) → 같은 발행처를 인접 배치해 순서를 통제한다.
-#   현재 순서(2026-10-20 사용자 결정): AWS → Anthropic → Google → AI Labs → News & Media → Engineering Blogs →
-#   Independent Voices → Community — 원 발표처(공식 채널)를 먼저, 매체 보도(The Decoder)는 그 뒤. 메일은 AI Times
+#   현재 순서(2026-10-20 사용자 결정, 2026-12-24 Korea Tech Blogs 추가): AWS → Anthropic → Google → AI Labs → News & Media →
+#   Engineering Blogs → Korea Tech Blogs → Independent Voices → Community — 원 발표처(공식 채널)를 먼저, 매체 보도(The Decoder)는 그 뒤. 메일은 AI Times
 #   헤드라인 칸 → 오늘의 핵심 3 → 주제 밴드 6칸(각 칸 안은 AWS → … 카탈로그 순) 로 이어진다(2026-10-24; 헤드라인 칸은 맨 위).
 #   (이전 2026-10-18: News & Media 가 맨 앞이었다.)
 # kind: rss=피드 직접 / html=리스팅→trafilatura 추출(피드 발견 안 함) / auto=피드 자동발견 후 폴백 / sitemap=사이트맵 urlset→글 페이지 추출.
@@ -283,6 +283,85 @@
   #   "reproduce, republish … proprietary materials" 금지만). ⚠️ 절반이 다른 회사 모델 출시 소개 → The Decoder·AWS·
   #   PyTorch KR 과 같은 소식이 겹친다(Muse Spark Open·LFM2.5) — 중복 처리는 별도 과제. 실측 19/19 추출.
   # last-verified: 2026-10-18
+
+# ── Korea Tech Blogs ── 국내 회사의 공식 기술 블로그(2026-12-24 사용자 결정, 백로그 B-016) ──────────────
+# 여섯 곳 공통: 공식 RSS · robots 허용 · AI 아닌 글(인프라·프런트엔드·디자인)이 절반 안팎 → require_ai. 글이 하루에 몰리는
+#   날이 있어(D2 24시간 최대 5편) 상한 3 + Haiku 선별 — select: llm 이라야 후보를 12건까지 받아 AI 글을 거른 *뒤* 3건을 고른다
+#   (상한만 두면 비AI 글이 자리를 먼저 차지한다). 여섯 곳 합쳐 AI 글 월 약 25건(제목으로 센 추정).
+# 적법성(2026-12-24, 근거 work_note 261224): A = 글 페이지에서 약관·재사용 금지 고지를 못 찾음 / B = 전사 약관의 일반 금지 문구, robots 허용.
+# 넣지 않은 곳(이유는 같은 README): 삼성전자 Tech Blog · LG CNS · 삼성 SDS(재사용 제한 고지) · 무신사 · 여기어때 · 당근(Medium).
+- key: naver-d2
+  name: NAVER D2
+  url: https://d2.naver.com/d2.atom
+  kind: rss
+  lang: ko
+  category: Korea Tech Blogs
+  require_ai: true
+  max_items: 3
+  select: llm
+  feed_full_text: true   # 글 페이지는 본문을 JS 로 그려 글쓴이 소개만 뽑힌다(863자 vs 피드 20,421자) → 피드 전문 사용. 20/20 확인
+  # 적법성 B(네이버 이용약관: 허락 없는 자동 수집 금지 일반 문구 — D2 글 페이지에는 이 약관 링크가 없다; robots.txt 404).
+  # ⚠️ 절반은 사내 행사(NAVER Engineering Day) 발표 영상의 소개 글(700~1,900자) — 1,010자 글로 시험한 카드는 claim 8개 모두 확인됨. last-verified: 2026-12-24
+
+- key: kakao-tech
+  name: Kakao Tech
+  url: https://tech.kakao.com/feed/
+  kind: rss
+  lang: ko
+  category: Korea Tech Blogs
+  require_ai: true
+  window_hours: 48   # pubDate 가 그날 00:00 KST 고정(실제 발행 11:40~18:00) — 24h 창이면 다음 날 05:00 KST 발송 때 이미 29시간 전
+  max_items: 3       # 48h 최대 2편 → 선별이 돌 일이 거의 없다
+  select: llm
+  # 본문은 페이지 안 JSON(__NUXT_DATA__)에서 읽는다(sources._embedded_article_html). 피드 요약은 257자라 폴백 불가.
+  # 적법성 B(카카오 통합서비스약관: 서비스에서 얻은 정보의 승낙 없는 복제·유통·상업적 이용 금지; robots 전부 허용). last-verified: 2026-12-24
+
+- key: kakaopay-tech
+  name: Kakao Pay Tech
+  url: https://tech.kakaopay.com/rss
+  kind: rss
+  lang: ko
+  category: Korea Tech Blogs
+  require_ai: true
+  window_hours: 48   # pubDate 가 손으로 적은 정시(10:00·11:00 …) — 실제 발행이 늦으면 24h 창에서 빠진다
+  max_items: 3
+  select: llm
+  # 적법성 A. 월 2~3편, 글이 길다(1만 2천~2만 자). last-verified: 2026-12-24
+
+- key: woowahan-tech
+  name: Woowahan Tech (우아한형제들)
+  url: https://techblog.woowahan.com/feed/
+  kind: rss
+  lang: ko
+  category: Korea Tech Blogs
+  require_ai: true
+  max_items: 3
+  select: llm
+  # 적법성 A(개인정보처리방침만 있음). 발행 시각 분 단위 → 기본 24h 창. last-verified: 2026-12-24
+
+- key: toss-tech
+  name: Toss Tech
+  url: https://toss.tech/rss.xml
+  kind: rss
+  lang: ko
+  category: Korea Tech Blogs
+  require_ai: true   # 디자인·업무 도구 글이 많다
+  max_items: 3
+  select: llm
+  # 적법성 B(토스 서비스 이용약관 제26조 ②: 얻은 정보의 영리 이용·제3자 제공 금지 — 금융 서비스 회원용 약관; robots.txt 404).
+  # 발행 시각 분 단위 → 기본 24h 창. last-verified: 2026-12-24
+
+- key: lycorp-tech
+  name: LY Corporation Tech (LINE)
+  url: https://techblog.lycorp.co.jp/ko/feed/index.xml
+  kind: rss
+  lang: ko
+  category: Korea Tech Blogs
+  homepage: https://techblog.lycorp.co.jp/ko   # 호스트 대문은 일본어판 → 한국어판 명시
+  require_ai: true
+  max_items: 3
+  select: llm
+  # 적법성 A. 한국어판 피드. 발행 시각 분 단위(대개 11:00 KST 예약) → 기본 24h 창. last-verified: 2026-12-24
 
 # ── Independent Voices ── 회사가 아니라 개인 이름으로 쓰는 블로그·뉴스레터 ─────────────
 - key: simon-willison

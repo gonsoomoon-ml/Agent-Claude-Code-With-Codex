@@ -59,6 +59,9 @@ class Source:
     low_interest: bool = False  # True = 관심 낮음 소스 — 수집·요약·발행은 그대로, **보여 주는 무게만** 낮춘다: 오늘의 핵심 후보에서
     #                             빼고(top_picks.pick_top), 깊이 `focus` 에서는 어느 칸이든 작은 카드(render). 2026-12-05 사용자 결정
     #                             (백로그 B-001: "usually, huggingface.co media is less interested") — 18일 31장 · 핵심 3 에 3번
+    feed_full_text: bool = False  # True = 피드가 전문을 싣고 글 페이지는 본문을 JS 로 그린다(rss 전용) — 페이지를 열지 않고 피드 본문만 쓴다.
+    #                               2026-12-24 NAVER D2: 페이지 추출이 글쓴이 소개·코멘트만 뽑아 863자(피드 20,421자) — 500자를 넘어
+    #                               스텁 관문을 통과하므로 저자 소개로 카드가 만들어진다(백로그 B-016)
 
 
 _KINDS = frozenset({"rss", "html", "auto", "sitemap"})
@@ -117,6 +120,9 @@ def _load_catalog(path: Path = _CATALOG_PATH) -> tuple[Source, ...]:
         li = e.get("low_interest", False)
         if not isinstance(li, bool):  # 'yes' 같은 문자열이 조용히 True 가 되면 그 소스가 핵심 후보에서 말없이 빠진다
             raise ValueError(f"catalog[{i}] '{e['key']}': low_interest 는 true|false (got {li!r})")
+        fft = e.get("feed_full_text", False)
+        if not isinstance(fft, bool) or (fft and e["kind"] != "rss"):  # 피드가 없는 종류에 켜면 조용히 무시된다 — 거부
+            raise ValueError(f"catalog[{i}] '{e['key']}': feed_full_text 는 true|false, kind: rss 전용 (got {fft!r}, {e['kind']})")
         out.append(
             Source(
                 key=e["key"],
@@ -138,6 +144,7 @@ def _load_catalog(path: Path = _CATALOG_PATH) -> tuple[Source, ...]:
                 listing_urls=tuple(lu),
                 extra_article_prefixes=tuple(xp),
                 low_interest=li,
+                feed_full_text=fft,
             )
         )
     return tuple(out)
@@ -305,8 +312,12 @@ def _fetch_feed(
 
 
 def fetch_clean_rss(source: Source, *, window_hours: int = 24, max_items: int = 5) -> list[FetchedArticle]:
-    """클린 RSS 페치 — _fetch_feed(source.url) 위임. window_hours 이내·최신 max_items cap."""
-    return _fetch_feed(source.url, source.key, window_hours=window_hours, max_items=max_items)
+    """클린 RSS 페치 — _fetch_feed(source.url) 위임. window_hours 이내·최신 max_items cap.
+
+    feed_full_text 소스는 글 페이지를 열지 않고 피드에 실린 전문을 쓴다(페이지가 본문을 JS 로 그리는 사이트).
+    """
+    return _fetch_feed(source.url, source.key, window_hours=window_hours, max_items=max_items,
+                       full_text=not source.feed_full_text)
 
 
 # ── 제너릭 HTML/auto 출처 페치 (사이트별 코드 0; trafilatura 범용 추출 + 피드 자동발견) ──
@@ -478,10 +489,33 @@ def _strip_boilerplate(text: str) -> str:
     return _BOILER_RE.sub("", text).strip()
 
 
+_NUXT_DATA_RE = re.compile(r"""<script\b[^>]*\bid=["']__NUXT_DATA__["'][^>]*>(.*?)</script>""", re.I | re.S)
+
+
+def _embedded_article_html(html_text: str) -> str:
+    """Nuxt(웹 프레임워크) 페이지가 화면용으로 함께 실어 보낸 JSON 에서 본문 HTML 조각을 꺼낸다. 없으면 "".
+
+    tech.kakao.com 은 본문을 브라우저에서 JS 로 그려 정적 HTML 에는 제목·메뉴(118~187자)뿐이지만, 같은 응답 안의
+    `__NUXT_DATA__` 배열에 본문 HTML 이 문자열 하나로 들어 있다(2026-12-24 실측 4편, 4천~1만 4천 자). 추가 요청 없이
+    이미 받은 페이지를 읽을 뿐이라 접근통제 우회가 아니다. 본문 = 문단 태그가 있는 문자열 중 가장 긴 것(사이트별 코드 0).
+    """
+    m = _NUXT_DATA_RE.search(html_text)
+    if m is None:
+        return ""
+    try:
+        payload = json.loads(m.group(1))
+    except ValueError:
+        return ""
+    if not isinstance(payload, list):
+        return ""
+    return max((x for x in payload if isinstance(x, str) and "</p>" in x), key=len, default="")
+
+
 def _extract_body(html_text: str) -> tuple[str, str, str, str]:
     """trafilatura 로 임의 HTML → (title, 본문(부트플레이트 제거 + 상한), date, canonical). 실패 시 빈값 4개.
 
     canonical = `<link rel=canonical>`/`og:url`(trafilatura doc.url) — 없으면 "". RSS 전문·HTML 공용.
+    본문이 기사 길이에 못 미칠 때만 페이지 안 JSON 의 본문을 본다(`_embedded_article_html`) — 정상 추출되는 사이트는 무변경.
     """
     import trafilatura
     doc = trafilatura.bare_extraction(html_text, with_metadata=True)
@@ -489,6 +523,9 @@ def _extract_body(html_text: str) -> tuple[str, str, str, str]:
         return ("", "", "", "")
     title = (getattr(doc, "title", "") or "").strip()
     body = _excerpt(_strip_boilerplate((getattr(doc, "text", "") or "").strip()))
+    if _is_stub(body) and (embedded := _embedded_article_html(html_text)):
+        inner = trafilatura.extract(f"<html><body><article>{embedded}</article></body></html>") or ""
+        body = max(body, _excerpt(_strip_boilerplate(inner.strip())), key=len)
     date = (getattr(doc, "date", "") or "").strip()
     canonical = (getattr(doc, "url", "") or "").strip()
     return (title, body, date, canonical)
