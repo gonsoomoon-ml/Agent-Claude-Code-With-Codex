@@ -70,15 +70,25 @@ AI Times 는 비슷한 고지 때문에 제목만 싣는다(2026-10-17). LG CNS 
 - **Haiku 는 가끔 흔들린다.** AI 와 무관한 우아한형제들 DocumentDB 글을 36번 중 2번 AI 로 판정했다(응답 파싱 문제는 아니다).
 - 돌리지 않은 것: 관점별 해석층 · 메일 렌더 · 배포된 런타임에서의 수집.
 
-## 6. 남은 일
+## 6. 배포와 시험 발송 (2026-12-24)
 
-- 커밋 · 배포(사용자 지시 대기).
-- **수신자 프로필에 새 키 6개 추가** — 프로필이 소스를 명시적으로 고르므로 배포만으로는 메일에 나오지 않는다.
-- 첫 정기 run 뒤: 새 소스별 수집 · 발행 수, `fetch stub` 경고 여부, D2 카드 품질, 카카오 카드의 "미확인" 표시 빈도.
+- **커밋 · 배포:** `3099731`(브랜치 `migration/private-account`, main 병합 안 함) → 개인 계정 runtime v5 → **v6** READY. 환경 변수 · 스케줄러 무변경, smoke 통과.
+- **수신자:** 1명의 소스 목록 19 → **25개**(`tools/b016_recipient.py add --apply`). 되돌리기 = `remove --apply`(재배포 없음).
+- **시험 발송:** 08:47Z 접수 → 08:53Z 기록 확인. 임시 수신자 `tmp-b016-korea-test`(관리자 주소로만 · 접수 직후 행 삭제) — sent · 발행 17 · 격리 0 · 230초 ·
+  $1.03(검증 AI 비용은 단가 미상이라 빠진 값). 매체별 = The Decoder 5 · AWS ML Blog 4 · PyTorch Korea 4 · Google Research 1 · Anthropic Research 1 · Google Cloud 1 · **NAVER D2 1**.
+- **새 소스 중 서버 수집이 확인된 곳은 NAVER D2 뿐이다.** 토스는 24시간 안에 2건이 있었지만 둘 다 AI 글이 아니고(로컬 Haiku 판정),
+  나머지 넷은 24시간(카카오 · 카카오페이는 48시간) 안에 새 글이 없었다.
+  ⚠️ 새 소스의 경고 로그도 없지만 이것은 정상의 증거가 아니다 — 피드가 403 등으로 막히면 `_fetch_feed` 는 경고 없이 0건을 돌려준다.
+
+## 7. 남은 일
+
+- 첫 정기 run(2026-12-24 20:00 UTC = 12-25 05:00 KST) 메일 확인.
+- D2 를 뺀 5곳: AI 글이 처음 나온 다음 날 메일에 실렸는지 본다. 빠졌으면 서버 IP 차단부터 의심한다.
+- 이후 볼 것: `fetch stub` 경고 여부, D2 카드 품질, 카카오 카드의 "미확인" 표시 빈도.
 
 ## 도구 (`tools/`)
 
-모두 운영 데이터를 바꾸지 않으며 저장소 루트에서 `uv run python <경로>` 로 돌린다.
+저장소 루트에서 `uv run python <경로>` 로 돌린다. `b016_recipient.py` 만 운영 데이터를 바꾼다.
 
 - `probe_feeds.py <out.json>` — 후보 40곳의 피드 상태 · 발행 빈도 · 본문 길이
 - `probe_html.py` — RSS 없는 곳(삼성 SDS · LG CNS 등)의 본문 · 날짜 · 고지문
@@ -86,3 +96,4 @@ AI Times 는 비슷한 고지 때문에 제목만 싣는다(2026-10-17). LG CNS 
 - `live_new.py <일수>` — 새 6곳을 운영 수집 함수로 받아 보기(발행 없음)
 - `judge_live.py <judged.json>` → `draft_live.py <judged.json> <폴더>` → `certify_live.py <폴더>` — §5 의 세 단계. AI 를 실제로 부른다(Claude 구독).
   마지막 단계는 PATH 의 `codex` 와 로그인이 필요하다.
+- `b016_recipient.py add|remove [--apply]` · `tmp-create|tmp-delete` — 수신자 소스 목록 변경과 시험 발송용 임시 수신자(운영 DB `briefing-users`)

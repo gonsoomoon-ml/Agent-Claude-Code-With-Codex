@@ -135,7 +135,7 @@
 | 문서 | 상태 |
 |---|---|
 | (스펙 없음 — 백로그 B-001 을 대화로 설계) work_note `Dec-2026/261201-b001-reading-load` | 문제 정의(평일 메일 카드 18장 · 약 35분) → 조사(중요도 점수는 3번 라벨에 72% 만 일치 — 분야 칸이 더 안정적) → 사용자 결정 6건 → 설계 · 재생 검증. 측정 · 재생 도구와 데이터 |
-| (스펙 없음 — 백로그 B-016 을 대화로 설계) work_note `Dec-2026/261224-adding-new-media` | **구현됨 · 미배포** — 국내 회사 기술 블로그 6곳(섹션 `Korea Tech Blogs`). 후보 40곳 실측 · 약관 확인 · 뺀 회사와 이유 · 카카오와 D2 의 본문 추출 문제. 실측 도구 |
+| (스펙 없음 — 백로그 B-016 을 대화로 설계) work_note `Dec-2026/261224-adding-new-media` | **SHIPPED**(2026-12-24 · 개인 계정 runtime v6) — 국내 회사 기술 블로그 6곳(섹션 `Korea Tech Blogs`). 후보 40곳 실측 · 약관 확인 · 뺀 회사와 이유 · 카카오와 D2 의 본문 추출 문제. 실측 도구 |
 | deliveries `2026-12-05-focus-depth-delivery` | **LIVE** — 깊이 `focus`(큰 카드 = 오늘의 핵심 · AI Agents · Applied AI · Safety · 5대 기업 큰 발표 / 작은 카드 = Industry & Business · Models & Releases · Inference & Hardware · Hugging Face 글) · `brief`(핵심만 큰 카드) · 칸 순서 변경(전 메일) · Hugging Face 핵심 후보 제외(전 메일). 재생: 평일 약 36분 → `focus` 약 28분. ★웹 폼은 아직 새 값을 모른다(2단계 — 사용자 결정 대기) · 되돌리기 = 깊이 값을 `full` 로 |
 
 > 색인 갱신 시점: 스펙/플랜/전달 기록이 생기거나 상태가 바뀔 때, 해당 커밋에서 함께.
